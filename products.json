@@ -1,0 +1,129 @@
+{
+  "config": {
+    "whatsapp": "201000000000"
+  },
+  "heroSlides": [
+    {
+      "id": 101,
+      "tag": "حصري HM",
+      "title": "إصدارات صوتيات وصبات جديدة",
+      "sub": "قوة صوت وتصميم عصري متوفر الآن",
+      "cat": "صبات كهرباء",
+      "img": "https://placehold.co/900x400/3f2328/f8fafc?text=HM+Exclusive+Audio"
+    },
+    {
+      "id": 102,
+      "tag": "وصل حديثاً",
+      "title": "أدوات تصوير وجيمينج",
+      "sub": "تجهيزات كاملة للمحتوى والألعاب",
+      "cat": "أدوات تصوير",
+      "img": "https://placehold.co/900x400/5a1d24/fee2e2?text=New+Arrivals+HM"
+    },
+    {
+      "id": 103,
+      "tag": "الأكثر طلباً",
+      "title": "شواحن سريعة وباور بانك",
+      "sub": "اعتمادية يومية بأفضل سعر",
+      "cat": "شواحن وكابلات",
+      "img": "https://placehold.co/900x400/2d2429/f8fafc?text=Fast+Power+HM"
+    }
+  ],
+  "categoryImages": {
+    "شواحن وكابلات": "https://placehold.co/900x420/3f2328/f8fafc?text=Chargers+%26+Cables",
+    "صبات كهرباء": "https://placehold.co/900x420/2d2429/f8fafc?text=AC+Speakers",
+    "صبات شحن": "https://placehold.co/900x420/4a252b/f8fafc?text=Portable+Speakers",
+    "الراديوهات": "https://placehold.co/900x420/36282c/f8fafc?text=Radios",
+    "أدوات تصوير": "https://placehold.co/900x420/2b2629/f8fafc?text=Photography+Gear",
+    "جيمينج": "https://placehold.co/900x420/5a1d24/fee2e2?text=Gaming",
+    "بلايستيشن": "https://placehold.co/900x420/2e262b/f8fafc?text=PlayStation",
+    "شنط": "https://placehold.co/900x420/3d2a30/f8fafc?text=Bags",
+    "باور بانك": "https://placehold.co/900x420/33252a/f8fafc?text=Power+Banks",
+    "سماعات": "https://placehold.co/900x420/2a2529/f8fafc?text=Headsets",
+    "إكسسوارات": "https://placehold.co/900x420/44262c/f8fafc?text=Accessories"
+  },
+  "products": [
+    {
+      "id": 1,
+      "title": "شاحن سريع 65W",
+      "price": 550,
+      "category": "شواحن وكابلات",
+      "images": [
+        "https://placehold.co/900x520/f4f1f1/141418?text=Charger+1",
+        "https://placehold.co/900x520/ece6e6/141418?text=Charger+2"
+      ],
+      "features": ["شحن سريع آمن", "حماية من الحرارة"],
+      "specs": { "القدرة": "65W", "المنافذ": "USB-C + USB-A" },
+      "desc": "شاحن عملي متوافق مع أغلب الهواتف الحديثة."
+    },
+    {
+      "id": 2,
+      "title": "كابل Type-C مضفر",
+      "price": 220,
+      "category": "شواحن وكابلات",
+      "images": ["https://placehold.co/900x520/f4f1f1/141418?text=Cable"],
+      "features": ["مقاوم للقطع", "نقل بيانات سريع"],
+      "specs": { "الطول": "1.2 متر", "الخامة": "نايلون مضفر" },
+      "desc": "كابل متين للاستخدام اليومي."
+    },
+    {
+      "id": 3,
+      "title": "صب كهرباء صوت قوي",
+      "price": 1450,
+      "category": "صبات كهرباء",
+      "images": ["https://placehold.co/900x520/f4f1f1/141418?text=Speaker"],
+      "features": ["بيس عميق", "تحكم كامل في الصوت"],
+      "specs": { "التشغيل": "كهرباء", "الاستخدام": "غرف وجلسات" },
+      "desc": "مناسب للغرف والجلسات."
+    },
+    {
+      "id": 4,
+      "title": "صب شحن محمول",
+      "price": 1150,
+      "category": "صبات شحن",
+      "images": ["https://placehold.co/900x520/f4f1f1/141418?text=Portable"],
+      "features": ["بطارية مدمجة", "بلوتوث مستقر"],
+      "specs": { "الاتصال": "Bluetooth", "الحمل": "سهل التنقل" },
+      "desc": "سهل الحمل في الرحلات."
+    },
+    {
+      "id": 5,
+      "title": "ذراع بلايستيشن لاسلكي",
+      "price": 1850,
+      "category": "بلايستيشن",
+      "images": ["https://placehold.co/900x520/f4f1f1/141418?text=PS"],
+      "features": ["استجابة سريعة", "اهتزاز واقعي"],
+      "specs": { "الاتصال": "لاسلكي", "التوافق": "PS4 / PS5" },
+      "desc": "أداء ممتاز للألعاب التنافسية."
+    },
+    {
+      "id": 6,
+      "title": "شنطة لابتوب وإكسسوارات",
+      "price": 690,
+      "category": "شنط",
+      "images": ["https://placehold.co/900x520/f4f1f1/141418?text=Bag"],
+      "features": ["مقاومة للرذاذ", "جيوب منظمة"],
+      "specs": { "المقاس": "حتى 15.6 بوصة", "البطانة": "مضادة للصدمات" },
+      "desc": "تحمي أجهزتك أثناء التنقل."
+    },
+    {
+      "id": 7,
+      "title": "باور بانك 20000mAh",
+      "price": 1250,
+      "category": "باور بانك",
+      "images": ["https://placehold.co/900x520/f4f1f1/141418?text=PowerBank"],
+      "features": ["يشحن أكثر من مرة", "منافذ متعددة"],
+      "specs": { "السعة": "20000mAh", "الشحن": "سريع" },
+      "desc": "رفيقك في السفر واليوم الطويل."
+    },
+    {
+      "id": 8,
+      "title": "سماعة رأس عازلة",
+      "price": 950,
+      "category": "سماعات",
+      "images": ["https://placehold.co/900x520/f4f1f1/141418?text=Headset"],
+      "features": ["وسائد مريحة", "مايك واضح"],
+      "specs": { "النوع": "Over-Ear", "الاستخدام": "مكالمات وموسيقى" },
+      "desc": "مناسبة للمكالمات والموسيقى."
+    }
+  ]
+}
