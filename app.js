@@ -1,7 +1,18 @@
-const ADMIN_PIN = "2026";
+const ADMIN_PIN = "MB.AN";
 const TRASH_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const PRODUCTS_JSON_URL = "./products.json";
 const KEY = "hykaya_store_hm_v8";
+
+const FALLBACK_SVG =
+  "data:image/svg+xml;charset=UTF-8," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">' +
+      '<rect width="900" height="520" fill="#18181c"/>' +
+      '<rect x="24" y="24" width="852" height="472" rx="22" fill="none" stroke="#dc2626" stroke-width="4"/>' +
+      '<text x="450" y="245" text-anchor="middle" fill="#f8fafc" font-size="46" font-weight="900" font-family="Tahoma, sans-serif">hykaya store</text>' +
+      '<text x="450" y="302" text-anchor="middle" fill="#fca5a5" font-size="26" font-family="Tahoma, sans-serif">HM Radio &amp; Gear</text>' +
+    "</svg>"
+  );
 
 const CATEGORIES = [
   "شواحن وكابلات", "صبات كهرباء", "صبات شحن",
@@ -24,11 +35,11 @@ const SUB_CATEGORIES = {
 };
 
 const DEFAULT_HERO_SLIDES = [
-  { id: 101, tag: "حصري HM", title: "إصدارات صوتيات وصبات جديدة", sub: "قوة صوت وتصميم عصري متوفر الآن", cat: "صبات كهرباء", img: "https://placehold.co/900x400/3f2328/f8fafc?text=HM+Exclusive+Audio" }
+  { id: 101, tag: "حصري HM", title: "راديو كلاسيكي GOLON RX-BT89SQ", sub: "FM / AM / SW1-2 مع USB وTF وبلوتوث TWS", cat: "الراديوهات", img: "images/golon-rx-bt89sq.jpg" }
 ];
 
 const DEFAULT_CATEGORY_IMAGES = Object.fromEntries(
-  CATEGORIES.map(c => [c, `https://placehold.co/900x420/3f2328/f8fafc?text=${encodeURIComponent(c)}`])
+  CATEGORIES.map(c => [c, c === "الراديوهات" ? "images/golon-rx-bt89sq.jpg" : FALLBACK_SVG])
 );
 
 const DEFAULT_DATA = {
@@ -69,6 +80,26 @@ function observeCards() {
   });
 }
 
+function resolveAssetUrl(src) {
+  if (!src) return FALLBACK_SVG;
+  if (/^(https?:|data:|blob:|\/)/i.test(src)) return src;
+  const basePath = window.location.pathname.endsWith("/")
+    ? window.location.pathname
+    : window.location.pathname.replace(/[^/]+$/, "");
+  return `${window.location.origin}${basePath}${src.replace(/^\.\//, "")}`;
+}
+
+function handleImgError(imgEl, fallbackList) {
+  const list = Array.isArray(fallbackList) ? fallbackList : [];
+  const step = Number(imgEl.dataset.fbStep || "0");
+  if (step < list.length) {
+    imgEl.dataset.fbStep = String(step + 1);
+    imgEl.src = resolveAssetUrl(list[step]);
+  } else if (imgEl.src !== FALLBACK_SVG) {
+    imgEl.src = FALLBACK_SVG;
+  }
+}
+
 function cloneDefault() { return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
 
 function purgeExpiredTrash() {
@@ -81,9 +112,7 @@ function normalizeProducts(list, deletedIds = []) {
     .filter(p => !deletedIds.includes(p.id))
     .map(p => ({
       ...p,
-      images: Array.isArray(p.images) && p.images.length
-        ? p.images
-        : [p.image || "https://placehold.co/900x520/f4f1f1/141418?text=hykaya"]
+      images: Array.isArray(p.images) && p.images.length ? p.images : [p.image || FALLBACK_SVG]
     }));
 }
 
@@ -99,7 +128,8 @@ function loadLocalState() {
       products: normalizeProducts(raw.products, deletedIds),
       trash: Array.isArray(raw.trash) ? raw.trash : [],
       deletedIds,
-      cart: Array.isArray(raw.cart) ? raw.cart : []
+      cart: Array.isArray(raw.cart) ? raw.cart : [],
+      hasLocalEdits: Boolean(raw.hasLocalEdits)
     };
   } catch { return cloneDefault(); }
 }
@@ -107,21 +137,32 @@ function loadLocalState() {
 async function initStore() {
   purgeExpiredTrash();
   let jsonData = null;
-  try {
-    const res = await fetch(`${PRODUCTS_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
-    if (res.ok) jsonData = await res.json();
-  } catch {}
+
+  for (const url of ["./products.json", "products.json"]) {
+    try {
+      const res = await fetch(`${url}?v=${Date.now()}`, { cache: "no-store" });
+      if (res.ok) {
+        jsonData = await res.json();
+        break;
+      }
+    } catch {}
+  }
 
   if (jsonData) {
     catalogBase = JSON.parse(JSON.stringify(jsonData));
     const localRaw = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
     const hasLocalEdits = Boolean(localRaw.hasLocalEdits);
+    const jsonProducts = normalizeProducts(jsonData.products, state.deletedIds);
 
     if (!hasLocalEdits) {
       state.config = { ...DEFAULT_DATA.config, ...(jsonData.config || {}) };
       state.heroSlides = Array.isArray(jsonData.heroSlides) && jsonData.heroSlides.length ? jsonData.heroSlides : DEFAULT_HERO_SLIDES.map(s => ({ ...s }));
       state.categoryImages = { ...DEFAULT_CATEGORY_IMAGES, ...(jsonData.categoryImages || {}) };
-      state.products = normalizeProducts(jsonData.products, state.deletedIds);
+      state.products = jsonProducts;
+    } else {
+      const existingIds = new Set(state.products.map(p => p.id));
+      const missing = jsonProducts.filter(p => !existingIds.has(p.id));
+      if (missing.length) state.products = [...missing, ...state.products];
     }
   }
 
@@ -137,8 +178,7 @@ async function initStore() {
 
 function saveState(markLocalEdits = true) {
   purgeExpiredTrash();
-  const payload = { ...state, hasLocalEdits: markLocalEdits };
-  localStorage.setItem(KEY, JSON.stringify(payload));
+  localStorage.setItem(KEY, JSON.stringify({ ...state, hasLocalEdits: markLocalEdits }));
 }
 
 function saveStoreExplicit() {
@@ -213,16 +253,19 @@ function renderHeroSlider() {
   const wrap = document.querySelector(".hero-wrap");
   const list = state.heroSlides || [];
   wrap.style.display = list.length ? "block" : "none";
-  document.getElementById("heroSlider").innerHTML = list.map(s => `
-    <article class="hero-slide" onclick="selectCat('${s.cat}')">
-      <img src="${s.img}" alt="${s.title}" onerror="this.src='${DEFAULT_HERO_SLIDES[0].img}'" />
-      <div class="hero-overlay">
-        <span class="hero-tag">${s.tag || "حصري HM"}</span>
-        <h4 class="hero-title">${s.title}</h4>
-        <p class="hero-sub">${s.sub || ""}</p>
-      </div>
-    </article>
-  `).join("");
+  document.getElementById("heroSlider").innerHTML = list.map(s => {
+    const fbs = JSON.stringify([DEFAULT_HERO_SLIDES[0].img, FALLBACK_SVG]);
+    return `
+      <article class="hero-slide" onclick="selectCat('${s.cat}')">
+        <img src="${resolveAssetUrl(s.img)}" alt="${s.title}" data-fb-step="0" onerror='handleImgError(this, ${fbs})' />
+        <div class="hero-overlay">
+          <span class="hero-tag">${s.tag || "حصري HM"}</span>
+          <h4 class="hero-title">${s.title}</h4>
+          <p class="hero-sub">${s.sub || ""}</p>
+        </div>
+      </article>
+    `;
+  }).join("");
 }
 
 function goHome() {
@@ -250,9 +293,10 @@ function renderCatsPanel(cat) {
   const subs = SUB_CATEGORIES[cat] || [];
   const panel = document.getElementById("catsPanel");
   panel.style.animation = "none"; void panel.offsetWidth; panel.style.animation = "";
+  const fbs = JSON.stringify([FALLBACK_SVG]);
   panel.innerHTML = `
     <div class="cat-banner">
-      <img src="${cover}" alt="${cat}" onerror="this.src='${DEFAULT_CATEGORY_IMAGES[cat]}'" />
+      <img src="${resolveAssetUrl(cover)}" alt="${cat}" data-fb-step="0" onerror='handleImgError(this, ${fbs})' />
       <div class="cat-banner-overlay">
         <div>
           <div style="font-size:1.08rem; font-weight:900;">${cat}</div>
@@ -301,11 +345,13 @@ function renderProducts() {
     return matchCat && (!searchQuery || hay.includes(searchQuery));
   });
   document.getElementById("productsGrid").innerHTML = list.length ? list.map(p => {
-    const imgs = p.images || [p.image];
+    const imgs = (p.images && p.images.length ? p.images : [p.image]).filter(Boolean);
+    const primarySrc = resolveAssetUrl(imgs[0]);
+    const fallbacks = JSON.stringify([...imgs.slice(1), FALLBACK_SVG]);
     return `
       <article class="card">
         <div class="card-media" onclick="openDetail(${p.id})">
-          <img src="${imgs[0]}" alt="${p.title}" onerror="this.src='https://placehold.co/900x520/f4f1f1/141418?text=hykaya'" />
+          <img src="${primarySrc}" alt="${p.title}" data-fb-step="0" onerror='handleImgError(this, ${fallbacks})' />
           ${imgs.length > 1 ? `<span class="photo-badge">${imgs.length} صور</span>` : ""}
         </div>
         <div class="card-body">
@@ -325,20 +371,21 @@ function renderProducts() {
 function openDetail(id) {
   const p = state.products.find(x => x.id === id);
   if (!p) return;
-  currentGallery = { images: p.images || [p.image], idx: 0 };
+  currentGallery = { images: (p.images && p.images.length ? p.images : [p.image]).map(resolveAssetUrl), idx: 0 };
   const feats = (p.features || []).map(f => `<li>${f}</li>`).join("");
   const specsRows = Object.entries(p.specs || {}).map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
+  const fbs = JSON.stringify([FALLBACK_SVG]);
   document.getElementById("detailContent").innerHTML = `
     <div class="modal-head"><h3>${p.title}</h3><button onclick="closeModal('detailModal')">إغلاق</button></div>
     <div class="gallery-stage">
-      <img id="galMainImg" src="${currentGallery.images[0]}" alt="${p.title}" />
+      <img id="galMainImg" src="${currentGallery.images[0]}" alt="${p.title}" data-fb-step="0" onerror='handleImgError(this, ${fbs})' />
       ${currentGallery.images.length > 1 ? `
         <button type="button" class="gal-nav gal-prev" onclick="moveGallery(-1)">›</button>
         <button type="button" class="gal-nav gal-next" onclick="moveGallery(1)">‹</button>
       ` : ""}
     </div>
     <div class="thumbs" id="galThumbs">
-      ${currentGallery.images.map((src, i) => `<img src="${src}" class="${i === 0 ? "active" : ""}" onclick="setGallery(${i})" />`).join("")}
+      ${currentGallery.images.map((src, i) => `<img src="${src}" class="${i === 0 ? "active" : ""}" onclick="setGallery(${i})" onerror='handleImgError(this, ${fbs})' />`).join("")}
     </div>
     <p class="price" style="font-size:1.2rem; margin:12px 0 4px;">${Number(p.price).toLocaleString("ar-EG")} ج.م • <span style="color:var(--muted); font-size:0.86rem;">${p.category}</span></p>
     <p style="font-size:0.9rem; color:#334155; line-height:1.6;">${p.desc || ""}</p>
@@ -355,7 +402,9 @@ function setGallery(idx) {
   currentGallery.idx = (idx + imgs.length) % imgs.length;
   const mainImg = document.getElementById("galMainImg");
   mainImg.classList.remove("swapping"); void mainImg.offsetWidth;
-  mainImg.src = imgs[currentGallery.idx]; mainImg.classList.add("swapping");
+  mainImg.dataset.fbStep = "0";
+  mainImg.src = imgs[currentGallery.idx];
+  mainImg.classList.add("swapping");
   document.querySelectorAll("#galThumbs img").forEach((el, i) => el.classList.toggle("active", i === currentGallery.idx));
 }
 function moveGallery(delta) { setGallery(currentGallery.idx + delta); }
@@ -405,307 +454,4 @@ function checkoutWhatsApp() {
     return p ? `- ${p.title} × ${item.qty} = ${p.price * item.qty} ج.م` : "";
   }).filter(Boolean).join("\n");
   const msg = [
-    "طلب جديد - hykaya store (HM)",
-    `الاسم الثلاثي: ${name}`, `العنوان: ${address}`, `رقم التواصل: ${phone}`,
-    "المنتجات:", itemsText, `الإجمالي: ${getSubtotal()} ج.م`,
-    "ملاحظة: الاتفاق على الشحن يتم على واتساب."
-  ].join("\n");
-  window.open(`https://wa.me/${state.config.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
-}
-
-function switchAdminTab(tab) {
-  ["products", "hero", "categories", "trash", "settings"].forEach(t => {
-    const cap = t[0].toUpperCase() + t.slice(1);
-    const panel = document.getElementById("adminTab" + cap);
-    const active = t === tab;
-    panel.style.display = active ? "block" : "none";
-    if (active) panel.style.animation = "fadeSlideUp 0.22s var(--ease-out)";
-    document.getElementById("tab" + cap + "Btn").classList.toggle("active", active);
-  });
-}
-function refreshAdminUI() {
-  document.getElementById("cfgWa").value = state.config.whatsapp;
-  renderAdminProducts(); renderAdminHero(); renderAdminCategories(); renderTrash();
-}
-function saveConfigAndStore() {
-  if (!adminUnlocked) return;
-  state.config.whatsapp = document.getElementById("cfgWa").value.replace(/\D/g, "") || DEFAULT_DATA.config.whatsapp;
-  state.hasLocalEdits = true;
-  saveState(true); syncWaFloat(); toast("تم حفظ الإعدادات");
-}
-function resetStore() {
-  if (!adminUnlocked) return;
-  localStorage.removeItem(KEY);
-  state = cloneDefault();
-  if (catalogBase) {
-    state.config = { ...DEFAULT_DATA.config, ...(catalogBase.config || {}) };
-    state.heroSlides = catalogBase.heroSlides || DEFAULT_HERO_SLIDES.map(s => ({ ...s }));
-    state.categoryImages = { ...DEFAULT_CATEGORY_IMAGES, ...(catalogBase.categoryImages || {}) };
-    state.products = normalizeProducts(catalogBase.products, []);
-  }
-  cancelEditProduct(); cancelEditHero(); renderHeroSlider(); renderProducts(); refreshAdminUI(); updateCartBadge(); syncWaFloat();
-  toast("تمت المزامنة مع products.json");
-}
-
-function compressImage(file, maxW = 900, quality = 0.74) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const scale = Math.min(1, maxW / img.width);
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.max(1, Math.round(img.width * scale));
-        canvas.height = Math.max(1, Math.round(img.height * scale));
-        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL("image/jpeg", quality));
-      };
-      img.onerror = reject; img.src = reader.result;
-    };
-    reader.onerror = reject; reader.readAsDataURL(file);
-  });
-}
-async function onFilesPicked(input) {
-  pickedImages = [];
-  const files = Array.from(input.files || []);
-  document.getElementById("pFilesName").textContent = files.length ? `${files.length} صورة مختارة` : "لم يتم اختيار صور";
-  for (const f of files.slice(0, 6)) { try { pickedImages.push(await compressImage(f)); } catch {} }
-  document.getElementById("pPreviewStrip").innerHTML = pickedImages.map(src => `<img src="${src}" />`).join("");
-}
-async function onHeroFilePicked(input) {
-  pickedHeroImage = "";
-  const file = input.files && input.files[0];
-  if (!file) return;
-  try {
-    pickedHeroImage = await compressImage(file, 960, 0.76);
-    document.getElementById("hFileName").textContent = file.name;
-    document.getElementById("hPreviewStrip").innerHTML = `<img src="${pickedHeroImage}" />`;
-  } catch { toast("تعذر قراءة الصورة"); }
-}
-function startEditHero(id) {
-  if (!adminUnlocked) return;
-  const s = state.heroSlides.find(x => x.id === id);
-  if (!s) return;
-  switchAdminTab("hero"); editingHeroId = id; pickedHeroImage = "";
-  document.getElementById("hTag").value = s.tag || "";
-  document.getElementById("hTitle").value = s.title || "";
-  document.getElementById("hSub").value = s.sub || "";
-  document.getElementById("hCat").value = s.cat || CATEGORIES[0];
-  document.getElementById("hImg").value = (s.img || "").startsWith("data:") ? "" : (s.img || "");
-  document.getElementById("hFile").value = "";
-  document.getElementById("hFileName").textContent = "الصورة الحالية محفوظة";
-  document.getElementById("hPreviewStrip").innerHTML = s.img ? `<img src="${s.img}" />` : "";
-  document.getElementById("heroEditBanner").style.display = "flex";
-  document.getElementById("heroEditBannerText").textContent = `تعديل بانر: ${s.title}`;
-  document.getElementById("saveHeroBtn").textContent = "حفظ التعديلات";
-}
-function cancelEditHero() {
-  editingHeroId = null; pickedHeroImage = "";
-  document.getElementById("heroEditBanner").style.display = "none";
-  document.getElementById("saveHeroBtn").textContent = "إضافة بانر";
-  ["hTag","hTitle","hSub","hImg"].forEach(id => (document.getElementById(id).value = ""));
-  document.getElementById("hFile").value = "";
-  document.getElementById("hFileName").textContent = "لم يتم اختيار صورة";
-  document.getElementById("hPreviewStrip").innerHTML = "";
-}
-function saveHeroSlide() {
-  if (!adminUnlocked) return;
-  const title = document.getElementById("hTitle").value.trim();
-  if (!title) return toast("اكتب عنوان البانر");
-  const tag = document.getElementById("hTag").value.trim() || "حصري HM";
-  const sub = document.getElementById("hSub").value.trim();
-  const cat = document.getElementById("hCat").value;
-  const urlVal = document.getElementById("hImg").value.trim();
-  const existing = editingHeroId ? state.heroSlides.find(x => x.id === editingHeroId) : null;
-  const img = pickedHeroImage || urlVal || existing?.img || DEFAULT_HERO_SLIDES[0].img;
-  const payload = { tag, title, sub, cat, img };
-  if (existing) { Object.assign(existing, payload); toast("تم تعديل البانر"); }
-  else { state.heroSlides.unshift({ id: Date.now(), ...payload }); toast("تمت إضافة البانر"); }
-  state.hasLocalEdits = true;
-  saveState(true); renderHeroSlider(); renderAdminHero(); cancelEditHero();
-}
-function deleteHeroSlide(id) {
-  if (!adminUnlocked) return;
-  state.heroSlides = state.heroSlides.filter(x => x.id !== id);
-  if (editingHeroId === id) cancelEditHero();
-  state.hasLocalEdits = true;
-  saveState(true); renderHeroSlider(); renderAdminHero(); toast("تم حذف البانر");
-}
-function resetHeroSlides() {
-  if (!adminUnlocked) return;
-  state.heroSlides = (catalogBase?.heroSlides || DEFAULT_HERO_SLIDES).map(s => ({ ...s }));
-  cancelEditHero(); state.hasLocalEdits = true; saveState(true); renderHeroSlider(); renderAdminHero();
-}
-function renderAdminHero() {
-  const box = document.getElementById("adminHeroList");
-  if (!state.heroSlides.length) { box.innerHTML = `<p style="color:var(--muted);">لا توجد بانرات حالياً.</p>`; return; }
-  box.innerHTML = state.heroSlides.map(s => `
-    <div class="admin-item">
-      <div style="display:flex; align-items:center; gap:9px;">
-        <img class="admin-thumb" style="width:76px; height:48px;" src="${s.img}" alt="${s.title}" />
-        <div><strong>${s.title}</strong><br><span style="color:var(--muted); font-size:0.76rem;">${s.tag} • ${s.cat}</span></div>
-      </div>
-      <div style="display:flex; gap:6px;">
-        <button onclick="startEditHero(${s.id})">تعديل</button>
-        <button class="danger" onclick="deleteHeroSlide(${s.id})">حذف</button>
-      </div>
-    </div>
-  `).join("");
-}
-function parseSpecs(text) {
-  const specs = {};
-  text.split("\n").map(s => s.trim()).filter(Boolean).forEach(line => {
-    const [k, ...rest] = line.split(/[:：]/);
-    if (k && rest.length) specs[k.trim()] = rest.join(":").trim();
-  });
-  return specs;
-}
-function startEditProduct(id) {
-  if (!adminUnlocked) return;
-  const p = state.products.find(x => x.id === id);
-  if (!p) return;
-  switchAdminTab("products"); editingProductId = id; pickedImages = [];
-  document.getElementById("pTitle").value = p.title;
-  document.getElementById("pPrice").value = p.price;
-  document.getElementById("pCat").value = p.category;
-  document.getElementById("pImgs").value = (p.images || []).filter(u => !u.startsWith("data:")).join("\n");
-  document.getElementById("pFiles").value = "";
-  document.getElementById("pFilesName").textContent = `${(p.images || []).length} صورة حالية`;
-  document.getElementById("pPreviewStrip").innerHTML = (p.images || []).map(src => `<img src="${src}" />`).join("");
-  document.getElementById("pFeatures").value = (p.features || []).join("\n");
-  document.getElementById("pSpecs").value = Object.entries(p.specs || {}).map(([k, v]) => `${k}: ${v}`).join("\n");
-  document.getElementById("pDesc").value = p.desc || "";
-  document.getElementById("editBanner").style.display = "flex";
-  document.getElementById("editBannerText").textContent = `تعديل المنتج: ${p.title}`;
-  document.getElementById("saveProductBtn").textContent = "حفظ التعديلات";
-}
-function cancelEditProduct() {
-  editingProductId = null; pickedImages = [];
-  document.getElementById("editBanner").style.display = "none";
-  document.getElementById("saveProductBtn").textContent = "إضافة المنتج";
-  ["pTitle","pPrice","pImgs","pFeatures","pSpecs","pDesc"].forEach(id => (document.getElementById(id).value = ""));
-  document.getElementById("pFiles").value = "";
-  document.getElementById("pFilesName").textContent = "لم يتم اختيار صور";
-  document.getElementById("pPreviewStrip").innerHTML = "";
-}
-async function saveProduct() {
-  if (!adminUnlocked) return;
-  const title = document.getElementById("pTitle").value.trim();
-  const price = Number(document.getElementById("pPrice").value);
-  if (!title || !price) return toast("اكتب اسم المنتج والسعر");
-  const urlList = document.getElementById("pImgs").value.split("\n").map(s => s.trim()).filter(Boolean);
-  const existing = editingProductId ? state.products.find(x => x.id === editingProductId) : null;
-  let images = [...pickedImages, ...urlList];
-  if (!images.length) images = existing?.images || ["https://placehold.co/900x520/f4f1f1/141418?text=hykaya"];
-  const payload = {
-    title, price, category: document.getElementById("pCat").value, images,
-    features: document.getElementById("pFeatures").value.split("\n").map(s => s.trim()).filter(Boolean),
-    specs: parseSpecs(document.getElementById("pSpecs").value),
-    desc: document.getElementById("pDesc").value.trim()
-  };
-  if (existing) { Object.assign(existing, payload); toast("تم تعديل المنتج"); }
-  else { state.products.unshift({ id: Date.now(), ...payload }); toast("تمت إضافة المنتج"); }
-  state.hasLocalEdits = true;
-  saveState(true); renderProducts(); renderAdminProducts(); cancelEditProduct();
-}
-function deleteProduct(id) {
-  if (!adminUnlocked) return;
-  const p = state.products.find(x => x.id === id);
-  if (!p) return;
-  state.products = state.products.filter(x => x.id !== id);
-  state.cart = state.cart.filter(i => i.id !== id);
-  if (!state.deletedIds.includes(id)) state.deletedIds.push(id);
-  state.trash.unshift({ ...p, deletedAt: Date.now() });
-  if (editingProductId === id) cancelEditProduct();
-  state.hasLocalEdits = true;
-  saveState(true); renderProducts(); refreshAdminUI(); updateCartBadge(); toast("اتنقل لسلة المهملات");
-}
-function restoreFromTrash(id) {
-  if (!adminUnlocked) return;
-  const item = state.trash.find(x => x.id === id);
-  if (!item) return;
-  state.trash = state.trash.filter(x => x.id !== id);
-  state.deletedIds = state.deletedIds.filter(x => x !== id);
-  const { deletedAt, ...product } = item;
-  state.products.unshift(product);
-  state.hasLocalEdits = true;
-  saveState(true); renderProducts(); refreshAdminUI(); toast("تمت الاستعادة");
-}
-function deleteTrashForever(id) {
-  if (!adminUnlocked) return;
-  state.trash = state.trash.filter(x => x.id !== id);
-  saveState(true); renderTrash(); toast("تم الحذف نهائياً");
-}
-function renderAdminProducts() {
-  document.getElementById("adminProductsList").innerHTML = state.products.map(p => `
-    <div class="admin-item">
-      <div style="display:flex; align-items:center; gap:9px;">
-        <img class="admin-thumb" src="${(p.images || [])[0]}" alt="${p.title}" />
-        <div><strong>${p.title}</strong><br><span style="color:var(--muted); font-size:0.76rem;">${Number(p.price).toLocaleString("ar-EG")} ج.م • ${p.category}</span></div>
-      </div>
-      <div style="display:flex; gap:6px;">
-        <button onclick="startEditProduct(${p.id})">تعديل</button>
-        <button class="danger" onclick="deleteProduct(${p.id})">حذف</button>
-      </div>
-    </div>
-  `).join("");
-}
-function renderAdminCategories() {
-  document.getElementById("adminCategoriesList").innerHTML = CATEGORIES.map(cat => {
-    const key = encodeURIComponent(cat);
-    const img = state.categoryImages[cat] || DEFAULT_CATEGORY_IMAGES[cat];
-    return `
-      <div class="admin-item" style="flex-direction:column; align-items:stretch; gap:8px;">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <img class="admin-thumb" style="width:84px; height:52px;" src="${img}" alt="${cat}" onerror="this.src='${DEFAULT_CATEGORY_IMAGES[cat]}'" />
-          <div style="flex:1;"><strong>${cat}</strong></div>
-          <input type="file" accept="image/*" id="catFile_${key}" style="display:none;" onchange="onCategoryFilePicked('${key}', this)" />
-          <button type="button" class="primary" onclick="document.getElementById('catFile_${key}').click()">تغيير الصورة</button>
-        </div>
-        <div style="display:flex; gap:6px;">
-          <input id="catUrl_${key}" placeholder="أو ضع رابط صورة للمصنف..." value="${img.startsWith("data:") ? "" : img}" />
-          <button type="button" class="save-btn" onclick="saveCategoryUrl('${key}')">حفظ</button>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-function resetCategoryImages() {
-  if (!adminUnlocked) return;
-  state.categoryImages = { ...DEFAULT_CATEGORY_IMAGES, ...(catalogBase?.categoryImages || {}) };
-  state.hasLocalEdits = true; saveState(true); renderAdminCategories(); toast("تمت استعادة صور المصنفات");
-}
-async function onCategoryFilePicked(encodedCat, input) {
-  if (!adminUnlocked) return;
-  const cat = decodeURIComponent(encodedCat);
-  const file = input.files && input.files[0];
-  if (!file) return;
-  try {
-    state.categoryImages[cat] = await compressImage(file, 960, 0.76);
-    state.hasLocalEdits = true; saveState(true); renderAdminCategories(); toast(`تم تحديث صورة ${cat}`);
-  } catch { toast("تعذر قراءة الصورة"); }
-}
-function saveCategoryUrl(encodedCat) {
-  if (!adminUnlocked) return;
-  const cat = decodeURIComponent(encodedCat);
-  const val = document.getElementById("catUrl_" + encodedCat).value.trim();
-  state.categoryImages[cat] = val || DEFAULT_CATEGORY_IMAGES[cat];
-  state.hasLocalEdits = true; saveState(true); renderAdminCategories(); toast(`تم حفظ صورة ${cat}`);
-}
-function renderTrash() {
-  purgeExpiredTrash();
-  document.getElementById("trashCount").textContent = state.trash.length;
-  const box = document.getElementById("trashList");
-  if (!state.trash.length) { box.innerHTML = `<p style="color:var(--muted);">سلة المهملات فارغة.</p>`; return; }
-  box.innerHTML = state.trash.map(p => {
-    const daysLeft = Math.max(1, Math.ceil((TRASH_TTL_MS - (Date.now() - (p.deletedAt || Date.now()))) / (24*60*60*1000)));
-    return `<div class="admin-item"><div><strong>${p.title}</strong><br><span style="color:var(--muted); font-size:0.76rem;">يُحذف خلال ${daysLeft} يوم</span></div><div style="display:flex; gap:6px;"><button class="primary" onclick="restoreFromTrash(${p.id})">استعادة</button><button class="danger" onclick="deleteTrashForever(${p.id})">حذف نهائي</button></div></div>`;
-  }).join("");
-}
-function syncWaFloat() {
-  const url = `https://wa.me/${state.config.whatsapp}`;
-  document.getElementById("waFloat").href = url;
-  document.getElementById("navSupport").href = url;
-}
-
-initStore();
+    "طلب جديد - hykaya store (HM
