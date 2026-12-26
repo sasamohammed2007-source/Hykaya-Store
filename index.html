@@ -6,61 +6,57 @@
   <title>hykaya store</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #faf8f8;
       --card: #ffffff;
-      --surface: #f1f5f9;
-      --surface-2: #e2e8f0;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --accent: #0f172a;
-      --hm-red: #b91c1c;
-      --hm-dark: #111827;
+      --surface: #f4f1f1;
+      --surface-2: #ece6e6;
+      --ink: #141418;
+      --muted: #64626a;
+      --line: #e6dfdf;
+      --accent: #141418;
+      --hm-red: #dc2626;
+      --hm-red-dark: #b91c1c;
+      --hm-soft: #fef2f2;
+      --hm-dark: #18181c;
       --wa: #16a34a;
       --danger: #dc2626;
       --ok: #0f766e;
-      --shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+      --shadow: 0 6px 18px rgba(20, 20, 24, 0.06);
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 92px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 88px; }
 
     header {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(255,255,255,0.92); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-      padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(254,242,242,0.95));
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(220, 38, 38, 0.16);
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
     }
-    .header-top { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+    .header-top { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
     .brand {
-      font-weight: 900; font-size: 1.08rem; cursor: pointer; user-select: none;
-      display: flex; align-items: center; gap: 10px;
+      font-weight: 900; font-size: 1.02rem; cursor: pointer; user-select: none;
+      display: flex; align-items: center; gap: 9px;
     }
     .hm-badge {
       width: 44px; height: 44px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #27272a, var(--hm-dark));
-      border: 2px solid #27272a;
-      box-shadow: 0 6px 16px rgba(17, 24, 39, 0.22), inset 0 0 0 2px rgba(255,255,255,0.12);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      line-height: 1; flex-shrink: 0;
+      background: #0b0b0d;
+      border: 1.5px solid var(--hm-red);
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; overflow: hidden;
     }
-    .hm-letters {
-      font-weight: 900; font-size: 0.92rem; letter-spacing: -0.04em;
-      color: var(--hm-red); transform: rotate(-10deg);
-    }
-    .hm-sub {
-      font-size: 0.56rem; font-weight: 800; color: #f8fafc;
-      margin-top: 1px; letter-spacing: 0.02em;
-    }
+    .hm-badge svg { width: 100%; height: 100%; display: block; }
     .brand-meta { display: flex; flex-direction: column; line-height: 1.15; }
-    .brand-meta small { font-size: 0.7rem; color: var(--muted); font-weight: 700; }
+    .brand-meta small { font-size: 0.68rem; color: var(--hm-red-dark); font-weight: 800; }
 
     .search-wrap { position: relative; display: flex; align-items: center; }
     .search-input {
-      width: 100%; padding: 10px 38px 10px 36px; border: 1px solid var(--line);
-      border-radius: 14px; background: var(--card); font-size: 0.88rem; color: var(--ink);
-      box-shadow: 0 2px 10px rgba(15,23,42,0.03);
+      width: 100%; padding: 9px 36px 9px 34px; border: 1px solid var(--line);
+      border-radius: 10px; background: var(--card); font-size: 0.85rem; color: var(--ink);
     }
-    .search-ico { position: absolute; right: 12px; color: var(--muted); pointer-events: none; display: flex; }
+    .search-input:focus { outline: none; border-color: var(--hm-red); box-shadow: 0 0 0 3px rgba(220,38,38,0.1); }
+    .search-ico { position: absolute; right: 11px; color: var(--muted); pointer-events: none; display: flex; }
     .search-clear {
       position: absolute; left: 8px; border: none; background: transparent;
       color: var(--muted); padding: 4px 6px; font-size: 0.78rem;
@@ -68,178 +64,176 @@
 
     button {
       border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-      padding: 8px 12px; border-radius: 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: transform 0.12s ease, background 0.15s ease;
+      padding: 8px 11px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
     button:active { transform: scale(0.97); }
-    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.primary { background: var(--hm-red-dark); color: #fff; border-color: var(--hm-red-dark); }
     button.wa-btn { background: var(--wa); color: #fff; border-color: var(--wa); }
     button.danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
     button.save-btn { background: var(--ok); color: #fff; border-color: var(--ok); }
 
     .active-filter-bar {
-      max-width: 980px; margin: 12px auto 0; padding: 0 14px;
-      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      max-width: 1120px; margin: 10px auto 0; padding: 0 12px;
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
     }
     .active-filter-bar.show { display: flex; }
     .filter-pill {
-      background: var(--card); border: 1px solid var(--line); border-radius: 999px;
-      padding: 6px 14px; font-size: 0.8rem; font-weight: 800;
-      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--hm-soft); border: 1px solid #fecaca; color: var(--hm-red-dark);
+      border-radius: 999px; padding: 5px 12px; font-size: 0.78rem; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 7px;
     }
     .filter-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hm-red); }
 
-    /* عرض بطول الصفحة بشكل عصري */
     .feed {
-      display: grid; grid-template-columns: minmax(0, 1fr);
-      gap: 14px; padding: 14px; max-width: 920px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; padding: 10px 12px; max-width: 1120px; margin: 0 auto;
     }
     @media (min-width: 820px) {
-      .feed { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .feed { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     }
 
     .card {
-      border: 1px solid var(--line); border-radius: 20px; background: var(--card);
+      border: 1px solid var(--line); border-radius: 12px; background: var(--card);
       overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow);
     }
     .card-media { position: relative; background: var(--surface); cursor: pointer; }
-    .card-media img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .card-media img { width: 100%; height: 152px; object-fit: cover; display: block; }
     .photo-badge {
-      position: absolute; left: 10px; bottom: 10px;
-      background: rgba(15,23,42,0.82); color: #fff; font-size: 0.72rem; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px;
+      position: absolute; left: 7px; bottom: 7px;
+      background: rgba(20, 20, 24, 0.82); border: 1px solid rgba(220, 38, 38, 0.55);
+      color: #fff; font-size: 0.66rem; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
     }
-    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .card-body { padding: 9px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
     .cat-tag {
-      font-size: 0.72rem; color: var(--hm-red); font-weight: 800;
-      background: #fef2f2; border: 1px solid #fecaca;
-      align-self: flex-start; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.65rem; color: var(--hm-red-dark); font-weight: 800;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .title { font-size: 1rem; font-weight: 900; line-height: 1.35; cursor: pointer; }
-    .desc-mini {
-      font-size: 0.82rem; color: var(--muted); line-height: 1.45;
+    .title {
+      font-size: 0.84rem; font-weight: 800; line-height: 1.3; cursor: pointer;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      min-height: 2.15em;
     }
-    .price-row { display: flex; align-items: center; justify-content: space-between; margin-top: 2px; }
-    .price { font-size: 1.08rem; font-weight: 900; color: var(--ok); }
-    .card-foot { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
-    .card-foot button { flex: 1; padding: 10px; font-size: 0.82rem; border-radius: 12px; }
+    .price { font-size: 0.94rem; font-weight: 900; color: var(--ink); margin-top: 2px; }
+    .card-foot { display: flex; gap: 5px; margin-top: auto; padding-top: 5px; }
+    .card-foot button { flex: 1; padding: 7px 6px; font-size: 0.74rem; border-radius: 8px; }
 
-    /* قائمة المصنفات بطول الصفحة */
-    .shelf-list { display: flex; flex-direction: column; gap: 12px; }
+    .shelf-list { display: flex; flex-direction: column; gap: 11px; }
     .shelf-card {
-      position: relative; width: 100%; height: 148px; border-radius: 18px;
-      overflow: hidden; border: 1px solid var(--line); cursor: pointer;
-      background: var(--hm-dark); text-align: right; padding: 0;
+      position: relative; width: 100%; height: 142px; border-radius: 16px;
+      overflow: hidden; border: 1.5px solid #e4d4d4; cursor: pointer;
+      background: linear-gradient(135deg, #2a2427 0%, #3f2328 100%);
+      text-align: right; padding: 0;
     }
     .shelf-card img {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; opacity: 0.72; transition: transform 0.25s ease;
+      object-fit: cover; opacity: 0.92; transition: transform 0.25s ease;
     }
     .shelf-card:hover img { transform: scale(1.03); }
     .shelf-overlay {
       position: relative; z-index: 2; height: 100%; width: 100%;
-      background: linear-gradient(90deg, rgba(17,24,39,0.22) 0%, rgba(17,24,39,0.86) 100%);
+      background: linear-gradient(90deg, rgba(24, 24, 28, 0.14) 0%, rgba(153, 27, 27, 0.62) 55%, rgba(20, 20, 24, 0.84) 100%);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 18px; color: #fff;
+      padding: 16px; color: #fff;
     }
-    .shelf-title { font-size: 1.15rem; font-weight: 900; margin: 0 0 4px; }
-    .shelf-count { font-size: 0.8rem; color: #e2e8f0; font-weight: 700; }
+    .shelf-title { font-size: 1.12rem; font-weight: 900; margin: 0 0 3px; text-shadow: 0 2px 8px rgba(0,0,0,0.45); }
+    .shelf-count { font-size: 0.78rem; color: #fee2e2; font-weight: 700; text-shadow: 0 1px 6px rgba(0,0,0,0.45); }
     .shelf-chip {
-      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
-      backdrop-filter: blur(6px); padding: 8px 14px; border-radius: 999px;
-      font-size: 0.8rem; font-weight: 800; color: #fff;
+      background: rgba(220, 38, 38, 0.88); border: 1px solid rgba(254, 202, 202, 0.55);
+      backdrop-filter: blur(6px); padding: 7px 13px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; color: #fff; flex-shrink: 0;
     }
-    .shelf-card.active { border-color: var(--hm-red); box-shadow: 0 0 0 2px rgba(185,28,28,0.35); }
+    .shelf-card.active { border-color: var(--hm-red); box-shadow: 0 0 0 2px rgba(220,38,38,0.4); }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.58); backdrop-filter: blur(5px);
+      position: fixed; inset: 0; background: rgba(20,20,24,0.55); backdrop-filter: blur(4px);
       display: none; align-items: flex-end; justify-content: center; z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%; max-width: 760px; max-height: 92vh; overflow-y: auto;
-      background: #fff; border-radius: 24px 24px 0 0; padding: 18px; border-top: 1px solid var(--line);
+      background: #fff; border-radius: 22px 22px 0 0; padding: 16px; border-top: 2px solid rgba(220,38,38,0.22);
     }
     .modal-head {
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 14px; position: sticky; top: -18px; background: #fff;
-      padding: 6px 0 12px; z-index: 5; border-bottom: 1px solid var(--surface-2);
+      margin-bottom: 12px; position: sticky; top: -16px; background: #fff;
+      padding: 6px 0 10px; z-index: 5; border-bottom: 1px solid var(--surface-2);
     }
-    .modal-head h3 { margin: 0; font-size: 1.06rem; font-weight: 900; }
+    .modal-head h3 { margin: 0; font-size: 1.02rem; font-weight: 900; }
 
-    .gallery-stage { position: relative; border-radius: 18px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
-    .gallery-stage img { width: 100%; height: 280px; object-fit: cover; display: block; }
+    .gallery-stage { position: relative; border-radius: 16px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+    .gallery-stage img { width: 100%; height: 270px; object-fit: cover; display: block; }
     .gal-nav {
       position: absolute; top: 50%; transform: translateY(-50%);
-      width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.94);
-      border: 1px solid var(--line); font-weight: 900; font-size: 1.05rem;
+      width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.94);
+      border: 1px solid var(--line); font-weight: 900; font-size: 1rem;
     }
     .gal-prev { right: 10px; }
     .gal-next { left: 10px; }
     .thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 4px; }
-    .thumbs img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; border: 2px solid transparent; cursor: pointer; opacity: 0.72; flex-shrink: 0; }
-    .thumbs img.active { border-color: var(--accent); opacity: 1; }
+    .thumbs img { width: 62px; height: 62px; object-fit: cover; border-radius: 10px; border: 2px solid transparent; cursor: pointer; opacity: 0.72; flex-shrink: 0; }
+    .thumbs img.active { border-color: var(--hm-red); opacity: 1; }
 
-    .spec-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.85rem; }
+    .spec-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.84rem; }
     .spec-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); }
     .spec-table td:first-child { color: var(--muted); font-weight: 700; width: 34%; background: var(--surface); }
 
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.8rem; font-weight: 800; margin-bottom: 5px; }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 4px; }
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--line);
-      border-radius: 12px; font-size: 0.88rem; background: #fff; color: var(--ink);
+      width: 100%; padding: 9px 11px; border: 1px solid var(--line);
+      border-radius: 10px; font-size: 0.86rem; background: #fff; color: var(--ink);
     }
     .preview-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .preview-strip img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+    .preview-strip img { width: 60px; height: 60px; object-fit: cover; border-radius: 9px; border: 1px solid var(--line); }
 
     .cart-row, .admin-item {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.85rem;
+      padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.84rem;
     }
-    .admin-thumb { width: 54px; height: 54px; border-radius: 12px; object-fit: cover; background: var(--surface); flex-shrink: 0; }
+    .admin-thumb { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: var(--surface); flex-shrink: 0; }
     .qty-box { display: flex; align-items: center; gap: 7px; }
     .summary-box {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      padding: 13px; margin: 12px 0; font-size: 0.88rem;
+      background: var(--hm-soft); border: 1px solid #fecaca; border-radius: 12px;
+      padding: 12px; margin: 12px 0; font-size: 0.86rem;
       display: flex; justify-content: space-between; align-items: center;
     }
-    ul.features { margin: 8px 0; padding-right: 18px; font-size: 0.88rem; line-height: 1.6; }
+    ul.features { margin: 8px 0; padding-right: 18px; font-size: 0.86rem; line-height: 1.6; }
 
     .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab-btn.active { background: var(--hm-red-dark); color: #fff; border-color: var(--hm-red-dark); }
     .edit-banner {
-      background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8;
-      padding: 9px 12px; border-radius: 11px; font-size: 0.8rem; font-weight: 800;
+      background: #fef2f2; border: 1px solid #fecaca; color: var(--hm-red-dark);
+      padding: 8px 11px; border-radius: 10px; font-size: 0.78rem; font-weight: 800;
       margin-bottom: 10px; display: none; justify-content: space-between; align-items: center; gap: 8px;
     }
 
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
-      background: rgba(255,255,255,0.97); backdrop-filter: blur(12px);
-      border-top: 1px solid var(--line);
+      background: rgba(255,255,255,0.98); backdrop-filter: blur(12px);
+      border-top: 2px solid rgba(220, 38, 38, 0.16);
       display: grid; grid-template-columns: repeat(3, 1fr);
       padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
     }
     .nav-item {
       border: none; background: transparent; color: var(--muted);
-      flex-direction: column; gap: 3px; padding: 6px 4px; font-size: 0.74rem;
+      flex-direction: column; gap: 3px; padding: 5px 4px; font-size: 0.72rem;
     }
-    .nav-item.active { color: var(--ink); font-weight: 900; }
+    .nav-item.active { color: var(--hm-red-dark); font-weight: 900; }
 
     .wa-float {
-      position: fixed; left: 16px; bottom: 78px; z-index: 40;
-      width: 54px; height: 54px; border-radius: 50%;
+      position: fixed; left: 14px; bottom: 76px; z-index: 40;
+      width: 52px; height: 52px; border-radius: 50%;
       background: var(--wa); color: #fff; border: none;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 10px 26px rgba(22,163,74,0.35); text-decoration: none;
+      box-shadow: 0 8px 22px rgba(22,163,74,0.32); text-decoration: none;
     }
     .toast {
-      position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
-      background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 999px;
-      font-size: 0.82rem; font-weight: 700; display: none; z-index: 80;
+      position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%);
+      background: var(--hm-dark); border: 1px solid var(--hm-red); color: #fff;
+      padding: 8px 15px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; display: none; z-index: 80;
     }
   </style>
 </head>
@@ -248,23 +242,28 @@
     <div class="header-top">
       <div class="brand" id="brandName" onclick="brandTap()">
         <div class="hm-badge" aria-label="HM حكاية">
-          <span class="hm-letters">HM</span>
-          <span class="hm-sub">حكاية</span>
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="58" fill="#0b0b0d" />
+            <path d="M34 28h10v16h16V28h10v34H60V52H44v10H34z" fill="#f8fafc" />
+            <path d="M68 35l9 8 10-10v30H78V49l-6 5-4-4z" fill="#dc2626" />
+            <path d="M34 24c16-6 36-3 53 10-15-7-34-8-53-5z" fill="#dc2626" />
+            <text x="60" y="88" text-anchor="middle" fill="#f8fafc"
+                  font-size="25" font-weight="900" font-family="Tahoma, system-ui, sans-serif">حكاية</text>
+            <line x1="22" y1="96" x2="98" y2="96" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round" />
+          </svg>
         </div>
         <div class="brand-meta">
           <span>hykaya store</span>
           <small>إكسسوارات • صوتيات • جيمينج</small>
         </div>
       </div>
-      <div style="display:flex; gap:6px;">
-        <button class="primary" onclick="openModal('cartModal')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-          </svg>
-          <span>السلة (<span id="cartCount">0</span>)</span>
-        </button>
-      </div>
+      <button class="primary" onclick="openModal('cartModal')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span>السلة (<span id="cartCount">0</span>)</span>
+      </button>
     </div>
 
     <div class="search-wrap">
@@ -288,12 +287,10 @@
 
   <main class="feed" id="productsGrid"></main>
 
-  <!-- تفاصيل المنتج -->
   <div class="modal-backdrop" id="detailModal" onclick="backdropClose(event, 'detailModal')">
     <div class="modal" id="detailContent"></div>
   </div>
 
-  <!-- قائمة المصنفات بطول الصفحة -->
   <div class="modal-backdrop" id="catsModal" onclick="backdropClose(event, 'catsModal')">
     <div class="modal">
       <div class="modal-head">
@@ -304,7 +301,6 @@
     </div>
   </div>
 
-  <!-- السلة (بدون شحن) -->
   <div class="modal-backdrop" id="cartModal" onclick="backdropClose(event, 'cartModal')">
     <div class="modal">
       <div class="modal-head">
@@ -333,7 +329,6 @@
     </div>
   </div>
 
-  <!-- قفل الإدارة -->
   <div class="modal-backdrop" id="pinModal" onclick="backdropClose(event, 'pinModal')">
     <div class="modal">
       <div class="modal-head">
@@ -348,14 +343,20 @@
     </div>
   </div>
 
-  <!-- الإدارة -->
   <div class="modal-backdrop" id="adminModal" onclick="backdropClose(event, 'adminModal')">
     <div class="modal">
       <div class="modal-head">
         <div style="display:flex; align-items:center; gap:8px;">
-          <div class="hm-badge" style="width:34px; height:34px;">
-            <span class="hm-letters" style="font-size:0.72rem;">HM</span>
-            <span class="hm-sub" style="font-size:0.44rem;">حكاية</span>
+          <div class="hm-badge" style="width:36px; height:36px;">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="58" fill="#0b0b0d" />
+              <path d="M34 28h10v16h16V28h10v34H60V52H44v10H34z" fill="#f8fafc" />
+              <path d="M68 35l9 8 10-10v30H78V49l-6 5-4-4z" fill="#dc2626" />
+              <path d="M34 24c16-6 36-3 53 10-15-7-34-8-53-5z" fill="#dc2626" />
+              <text x="60" y="88" text-anchor="middle" fill="#f8fafc"
+                    font-size="25" font-weight="900" font-family="Tahoma, system-ui, sans-serif">حكاية</text>
+              <line x1="22" y1="96" x2="98" y2="96" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
           </div>
           <h3>إدارة المتجر</h3>
         </div>
@@ -400,9 +401,12 @@
       </div>
 
       <div id="adminTabCategories" style="display:none;">
-        <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">
-          عدّل الصورة الخارجية لكل مصنف من جهازك أو حط رابط صورة، ولما العميل يضغط عليه هيلاقي كل منتجاته.
-        </p>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <p style="font-size:0.82rem; color:var(--muted); margin:0; flex:1;">
+            عدّل الصورة الخارجية لكل مصنف من جهازك أو حط رابط صورة، ولما العميل يضغط عليه هيلاقي كل منتجاته.
+          </p>
+          <button type="button" onclick="resetCategoryImages()">استعادة الصور الافتراضية</button>
+        </div>
         <div id="adminCategoriesList"></div>
       </div>
 
@@ -419,7 +423,6 @@
     </div>
   </div>
 
-  <!-- شريط تنقل سفلي -->
   <nav class="bottom-nav">
     <button class="nav-item active" id="navHome" onclick="goHome()">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -442,7 +445,6 @@
     </a>
   </nav>
 
-  <!-- أيقونة واتساب عائمة (لوجو فقط) -->
   <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="واتساب">
     <svg width="28" height="28" viewBox="0 0 32 32" fill="currentColor">
       <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.67-1.72A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.54 18.42c-.32.9-1.85 1.72-2.58 1.83-.66.1-1.5.14-2.43-.15-.56-.18-1.28-.42-2.2-.82-3.87-1.67-6.4-5.57-6.6-5.83-.2-.26-1.58-2.1-1.58-4 0-1.9 1-2.83 1.35-3.22.35-.39.77-.49 1.03-.49.26 0 .52 0 .75.01.24.01.56-.09.88.67.32.78 1.1 2.68 1.2 2.88.1.2.16.43.03.69-.13.26-.2.42-.39.65-.2.23-.41.51-.59.69-.2.2-.4.41-.17.8.23.39 1.02 1.68 2.19 2.72 1.5 1.34 2.77 1.76 3.16 1.96.39.2.62.16.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.33.88-.2.36.13 2.29 1.08 2.68 1.28.39.2.65.29.75.46.1.16.1.95-.22 1.85z"/>
@@ -460,34 +462,31 @@
       "بلايستيشن", "شنط", "باور بانك", "سماعات", "إكسسوارات"
     ];
     const DEFAULT_CATEGORY_IMAGES = {
-      "شواحن وكابلات": "https://placehold.co/900x420/111827/f8fafc?text=Chargers+%26+Cables",
-      "صبات كهرباء": "https://placehold.co/900x420/1e293b/f8fafc?text=AC+Speakers",
-      "صبات شحن": "https://placehold.co/900x420/0f172a/f8fafc?text=Portable+Speakers",
-      "الراديوهات": "https://placehold.co/900x420/27272a/f8fafc?text=Radios",
-      "أدوات تصوير": "https://placehold.co/900x420/18181b/f8fafc?text=Photography+Gear",
-      "جيمينج": "https://placehold.co/900x420/111827/ef4444?text=Gaming",
-      "بلايستيشن": "https://placehold.co/900x420/0f172a/f8fafc?text=PlayStation",
-      "شنط": "https://placehold.co/900x420/1e293b/f8fafc?text=Bags",
-      "باور بانك": "https://placehold.co/900x420/111827/f8fafc?text=Power+Banks",
-      "سماعات": "https://placehold.co/900x420/18181b/f8fafc?text=Headsets",
-      "إكسسوارات": "https://placehold.co/900x420/27272a/f8fafc?text=Accessories"
+      "شواحن وكابلات": "https://placehold.co/900x420/3f2328/f8fafc?text=Chargers+%26+Cables",
+      "صبات كهرباء": "https://placehold.co/900x420/2d2429/f8fafc?text=AC+Speakers",
+      "صبات شحن": "https://placehold.co/900x420/4a252b/f8fafc?text=Portable+Speakers",
+      "الراديوهات": "https://placehold.co/900x420/36282c/f8fafc?text=Radios",
+      "أدوات تصوير": "https://placehold.co/900x420/2b2629/f8fafc?text=Photography+Gear",
+      "جيمينج": "https://placehold.co/900x420/5a1d24/fee2e2?text=Gaming",
+      "بلايستيشن": "https://placehold.co/900x420/2e262b/f8fafc?text=PlayStation",
+      "شنط": "https://placehold.co/900x420/3d2a30/f8fafc?text=Bags",
+      "باور بانك": "https://placehold.co/900x420/33252a/f8fafc?text=Power+Banks",
+      "سماعات": "https://placehold.co/900x420/2a2529/f8fafc?text=Headsets",
+      "إكسسوارات": "https://placehold.co/900x420/44262c/f8fafc?text=Accessories"
     };
     const KEY = "hykaya_store_hm_v8";
     const DEFAULT_DATA = {
       config: { whatsapp: "201000000000" },
       categoryImages: { ...DEFAULT_CATEGORY_IMAGES },
       products: [
-        { id: 1, title: "شاحن سريع 65W", price: 550, category: "شواحن وكابلات", images: ["https://placehold.co/900x520/f1f5f9/0f172a?text=Charger+1", "https://placehold.co/900x520/e2e8f0/0f172a?text=Charger+2"], features: ["شحن سريع آمن", "حماية من الحرارة"], specs: { "القدرة": "65W", "المنافذ": "USB-C + USB-A" }, desc: "شاحن عملي متوافق مع أغلب الهواتف الحديثة." },
-        { id: 2, title: "كابل Type-C مضفر", price: 220, category: "شواحن وكابلات", images: ["https://placehold.co/900x520/f1f5f9/0f172a?text=Cable"], features: ["مقاوم للقطع", "نقل بيانات سريع"], specs: { "الطول": "1.2 متر", "الخامة": "نايلون مضفر" }, desc: "كابل متين للاستخدام اليومي." },
-        { id: 3, title: "صب كهرباء صوت قوي", price: 1450, category: "صبات كهرباء", images: ["https://placehold.co/900x520/f1f5f9/0f172a?text=Speaker"], features: ["بيس عميق", "تحكم كامل في الصوت"], specs: { "التشغيل": "كهرباء", "الاستخدام": "غرف وجلسات" }, desc: "مناسب للغرف والجلسات." },
-        { id: 4, title: "صب شحن محمول", price: 1150, category: "صبات شحن", images: ["https://placehold.co/900x520/f1f5f9/0f172a?text=Portable"], features: ["بطارية مدمجة", "بلوتوث مستقر"], specs: { "الاتصال": "Bluetooth", "الحمل": "سهل التنقل" }, desc: "سهل الحمل في الرحلات." },
-        { id: 5, title: "ذراع بلايستيشن لاسلكي", price: 1850, category: "بلايستيشن", images: ["https://placehold.co/900x520/f1f5f9/0f172a?text=PS"], features: ["استجابة سريعة", "اهتزاز واقعي"], specs: { "الاتصال": "لاسلكي", "التوافق": "PS4 / PS5" }, desc: "أداء ممتاز للألعاب التنافسية." },
-        { id: 6, title: "شنطة لابتوب وإكسسوارات", price: 690, category: "شنط", images: ["https://placehold.co/900x520/f1f5f9/0f172a?text=Bag"], features: ["مقاومة للرذاذ", "جيوب منظمة"], specs: { "المقاس": "حتى 15.6 بوصة", "البطانة": "مضادة للصدمات" }, desc: "تحمي أجهزتك أثناء التنقل." },
-        { id: 7, title: "باور بانك 20000mAh", price: 1250, category: "باور بانك", images: ["https://placehold.co/900x520/f1f5f9/0f172a?text=PowerBank"], features: ["يشحن أكثر من مرة", "منافذ متعددة"], specs: { "السعة": "20000mAh", "الشحن": "سريع" }, desc: "رفيقك في السفر واليوم الطويل." },
-        { id: 8, title: "سماعة رأس عازلة", price: 950, category: "سماعات", images: ["https://placehold.co/900x520/f1f5f9/0f172a?text=Headset"], features: ["وسائد مريحة", "مايك واضح"], specs: { "النوع": "Over-Ear", "الاستخدام": "مكالمات وموسيقى" }, desc: "مناسبة للمكالمات والموسيقى." },
-        { id: 9, title: "راديو كلاسيكي متعدد الموجات", price: 780, category: "الراديوهات", images: ["https://placehold.co/900x520/f1f5f9/0f172a?text=Radio"], features: ["التقاط FM/AM/SW", "مدخل فلاش وميموري"], specs: { "التشغيل": "شحن + بطارية", "الصوت": "واضح ومباشر" }, desc: "راديو عملي بصوت نقي وسهل الاستخدام." },
-        { id: 10, title: "حامل تصوير ذكي 360°", price: 1650, category: "أدوات تصوير", images: ["https://placehold.co/900x520/f1f5f9/0f172a?text=Gimbal+360"], features: ["تتبع تلقائي للحركة", "دوران 360 درجة"], specs: { "الاستخدام": "تصوير وفيديوهات", "التحكم": "إيماءات + ريموت" }, desc: "مثالي لصناع المحتوى والتصوير الثابت والمتحرك." },
-        { id: 11, title: "ماوس وكيبورد جيمينج RGB", price: 1350, category: "جيمينج", images: ["https://placehold.co/900x520/f1f5f9/0f172a?text=Gaming+Set"], features: ["إضاءة قابلة للتخصيص", "استجابة سريعة"], specs: { "الفئة": "ألعاب PC/Console", "التصميم": "مريح للجلسات الطويلة" }, desc: "تجهيز جيمينج عملي للأداء السريع." }
+        { id: 1, title: "شاحن سريع 65W", price: 550, category: "شواحن وكابلات", images: ["https://placehold.co/900x520/f4f1f1/141418?text=Charger+1", "https://placehold.co/900x520/ece6e6/141418?text=Charger+2"], features: ["شحن سريع آمن", "حماية من الحرارة"], specs: { "القدرة": "65W", "المنافذ": "USB-C + USB-A" }, desc: "شاحن عملي متوافق مع أغلب الهواتف الحديثة." },
+        { id: 2, title: "كابل Type-C مضفر", price: 220, category: "شواحن وكابلات", images: ["https://placehold.co/900x520/f4f1f1/141418?text=Cable"], features: ["مقاوم للقطع", "نقل بيانات سريع"], specs: { "الطول": "1.2 متر", "الخامة": "نايلون مضفر" }, desc: "كابل متين للاستخدام اليومي." },
+        { id: 3, title: "صب كهرباء صوت قوي", price: 1450, category: "صبات كهرباء", images: ["https://placehold.co/900x520/f4f1f1/141418?text=Speaker"], features: ["بيس عميق", "تحكم كامل في الصوت"], specs: { "التشغيل": "كهرباء", "الاستخدام": "غرف وجلسات" }, desc: "مناسب للغرف والجلسات." },
+        { id: 4, title: "صب شحن محمول", price: 1150, category: "صبات شحن", images: ["https://placehold.co/900x520/f4f1f1/141418?text=Portable"], features: ["بطارية مدمجة", "بلوتوث مستقر"], specs: { "الاتصال": "Bluetooth", "الحمل": "سهل التنقل" }, desc: "سهل الحمل في الرحلات." },
+        { id: 5, title: "ذراع بلايستيشن لاسلكي", price: 1850, category: "بلايستيشن", images: ["https://placehold.co/900x520/f4f1f1/141418?text=PS"], features: ["استجابة سريعة", "اهتزاز واقعي"], specs: { "الاتصال": "لاسلكي", "التوافق": "PS4 / PS5" }, desc: "أداء ممتاز للألعاب التنافسية." },
+        { id: 6, title: "شنطة لابتوب وإكسسوارات", price: 690, category: "شنط", images: ["https://placehold.co/900x520/f4f1f1/141418?text=Bag"], features: ["مقاومة للرذاذ", "جيوب منظمة"], specs: { "المقاس": "حتى 15.6 بوصة", "البطانة": "مضادة للصدمات" }, desc: "تحمي أجهزتك أثناء التنقل." },
+        { id: 7, title: "باور بانك 20000mAh", price: 1250, category: "باور بانك", images: ["https://placehold.co/900x520/f4f1f1/141418?text=PowerBank"], features: ["يشحن أكثر من مرة", "منافذ متعددة"], specs: { "السعة": "20000mAh", "الشحن": "سريع" }, desc: "رفيقك في السفر واليوم الطويل." },
+        { id: 8, title: "سماعة رأس عازلة", price: 950, category: "سماعات", images: ["https://placehold.co/900x520/f4f1f1/141418?text=Headset"], features: ["وسائد مريحة", "مايك واضح"], specs: { "النوع": "Over-Ear", "الاستخدام": "مكالمات وموسيقى" }, desc: "مناسبة للمكالمات والموسيقى." }
       ],
       trash: [], deletedIds: [], cart: []
     };
@@ -508,7 +507,7 @@
         const deletedIds = Array.isArray(raw?.deletedIds) ? raw.deletedIds : [];
         const base = Array.isArray(raw?.products) ? raw.products : cloneDefault().products;
         const products = base.filter(p => !deletedIds.includes(p.id)).map(p => ({
-          ...p, images: Array.isArray(p.images) && p.images.length ? p.images : [p.image || "https://placehold.co/900x520/f1f5f9/0f172a?text=hykaya"]
+          ...p, images: Array.isArray(p.images) && p.images.length ? p.images : [p.image || "https://placehold.co/900x520/f4f1f1/141418?text=hykaya"]
         }));
         const categoryImages = { ...DEFAULT_CATEGORY_IMAGES, ...(raw?.categoryImages || {}) };
         return {
@@ -619,19 +618,16 @@
         return `
           <article class="card">
             <div class="card-media" onclick="openDetail(${p.id})">
-              <img src="${imgs[0]}" alt="${p.title}" onerror="this.src='https://placehold.co/900x520/f1f5f9/0f172a?text=hykaya'" />
+              <img src="${imgs[0]}" alt="${p.title}" onerror="this.src='https://placehold.co/900x520/f4f1f1/141418?text=hykaya'" />
               ${imgs.length > 1 ? `<span class="photo-badge">${imgs.length} صور</span>` : ""}
             </div>
             <div class="card-body">
               <div class="cat-tag">${p.category}</div>
               <div class="title" onclick="openDetail(${p.id})">${p.title}</div>
-              ${p.desc ? `<div class="desc-mini">${p.desc}</div>` : ""}
-              <div class="price-row">
-                <div class="price">${Number(p.price).toLocaleString("ar-EG")} ج.م</div>
-              </div>
+              <div class="price">${Number(p.price).toLocaleString("ar-EG")} ج.م</div>
               <div class="card-foot">
-                <button class="primary" onclick="addToCart(${p.id})">أضف للسلة</button>
-                <button onclick="openDetail(${p.id})">التفاصيل</button>
+                <button class="primary" onclick="addToCart(${p.id})">أضف</button>
+                <button onclick="openDetail(${p.id})">عرض</button>
               </div>
             </div>
           </article>
@@ -818,7 +814,7 @@
       const urlList = document.getElementById("pImgs").value.split("\n").map(s => s.trim()).filter(Boolean);
       const existing = editingProductId ? state.products.find(x => x.id === editingProductId) : null;
       let images = [...pickedImages, ...urlList];
-      if (!images.length) images = existing?.images || ["https://placehold.co/900x520/f1f5f9/0f172a?text=hykaya"];
+      if (!images.length) images = existing?.images || ["https://placehold.co/900x520/f4f1f1/141418?text=hykaya"];
       const payload = {
         title, price, category: document.getElementById("pCat").value, images,
         features: document.getElementById("pFeatures").value.split("\n").map(s => s.trim()).filter(Boolean),
@@ -889,6 +885,13 @@
         `;
       }).join("");
       document.getElementById("adminCategoriesList").innerHTML = encoded;
+    }
+    function resetCategoryImages() {
+      if (!adminUnlocked) return;
+      state.categoryImages = { ...DEFAULT_CATEGORY_IMAGES };
+      saveState();
+      renderAdminCategories();
+      toast("تمت استعادة الصور الافتراضية للمصنفات");
     }
     async function onCategoryFilePicked(encodedCat, input) {
       if (!adminUnlocked) return;
