@@ -1,6 +1,5 @@
-const ADMIN_PIN = "MB.AN";
+const ADMIN_PIN = "2026";
 const TRASH_TTL_MS = 30 * 24 * 60 * 60 * 1000;
-const PRODUCTS_JSON_URL = "./products.json";
 const KEY = "hykaya_store_hm_v8";
 
 const FALLBACK_SVG =
@@ -10,7 +9,7 @@ const FALLBACK_SVG =
       '<rect width="900" height="520" fill="#18181c"/>' +
       '<rect x="24" y="24" width="852" height="472" rx="22" fill="none" stroke="#dc2626" stroke-width="4"/>' +
       '<text x="450" y="245" text-anchor="middle" fill="#f8fafc" font-size="46" font-weight="900" font-family="Tahoma, sans-serif">hykaya store</text>' +
-      '<text x="450" y="302" text-anchor="middle" fill="#fca5a5" font-size="26" font-family="Tahoma, sans-serif">HM Radio &amp; Gear</text>' +
+      '<text x="450" y="302" text-anchor="middle" fill="#fca5a5" font-size="26" font-family="Tahoma, sans-serif">HM Radio and Gear</text>' +
     "</svg>"
   );
 
@@ -32,7 +31,7 @@ const SUB_CATEGORIES = {
   "باور بانك": ["10000mAh", "20000mAh", "شحن سريع"],
   "سماعات": ["سماعات رأس", "سماعات بلوتوث", "سماعات ألعاب"],
   "إكسسوارات": ["قواعد موبايل", "محولات", "حافظات"]
-};
+];
 
 const DEFAULT_HERO_SLIDES = [
   { id: 101, tag: "حصري HM", title: "راديو كلاسيكي GOLON RX-BT89SQ", sub: "FM / AM / SW1-2 مع USB وTF وبلوتوث TWS", cat: "الراديوهات", img: "images/golon-rx-bt89sq.jpg" }
@@ -42,14 +41,32 @@ const DEFAULT_CATEGORY_IMAGES = Object.fromEntries(
   CATEGORIES.map(c => [c, c === "الراديوهات" ? "images/golon-rx-bt89sq.jpg" : FALLBACK_SVG])
 );
 
+const DEFAULT_PRODUCTS = [
+  {
+    id: 9,
+    title: "راديو كلاسيكي GOLON RX-BT89SQ",
+    price: 850,
+    category: "الراديوهات",
+    images: ["images/golon-rx-bt89sq.jpg", FALLBACK_SVG],
+    features: [
+      "راديو كلاسيكي بموجات FM / AM / SW1-2",
+      "تشغيل USB وبطاقة TF مع بلوتوث TWS",
+      "أنتينا خارجية وحزام حمل"
+    ],
+    specs: { "الموديل": "RX-BT89SQ", "الموجات": "FM / AM / SW1-2", "المداخل": "USB / TF / BT" },
+    desc: "راديو كلاسيكي بتصميم خشبي أنيق."
+  }
+];
+
 const DEFAULT_DATA = {
   config: { whatsapp: "201000000000" },
   heroSlides: DEFAULT_HERO_SLIDES.map(s => ({ ...s })),
   categoryImages: { ...DEFAULT_CATEGORY_IMAGES },
-  products: [],
+  products: DEFAULT_PRODUCTS.map(p => ({ ...p })),
   trash: [],
   deletedIds: [],
-  cart: []
+  cart: [],
+  hasLocalEdits: false
 };
 
 let catalogBase = null;
@@ -58,27 +75,6 @@ let pickedImages = [], pickedHeroImage = "";
 let currentGallery = { images: [], idx: 0 };
 let adminUnlocked = sessionStorage.getItem("hykaya_admin_ok") === "1";
 let state = loadLocalState(), _taps = 0, _tapTimer = null;
-
-const revealObserver = ("IntersectionObserver" in window)
-  ? new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const delay = Math.min(Number(entry.target.dataset.stagger || 0) * 55, 280);
-          entry.target.style.transitionDelay = `${delay}ms`;
-          entry.target.classList.add("in-view");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px 40px 0px" })
-  : null;
-
-function observeCards() {
-  document.querySelectorAll("#productsGrid .card").forEach((card, i) => {
-    card.dataset.stagger = String(i % 4);
-    if (!revealObserver) { card.classList.add("in-view"); return; }
-    revealObserver.observe(card);
-  });
-}
 
 function resolveAssetUrl(src) {
   if (!src) return FALLBACK_SVG;
@@ -89,15 +85,10 @@ function resolveAssetUrl(src) {
   return `${window.location.origin}${basePath}${src.replace(/^\.\//, "")}`;
 }
 
-function handleImgError(imgEl, fallbackList) {
-  const list = Array.isArray(fallbackList) ? fallbackList : [];
-  const step = Number(imgEl.dataset.fbStep || "0");
-  if (step < list.length) {
-    imgEl.dataset.fbStep = String(step + 1);
-    imgEl.src = resolveAssetUrl(list[step]);
-  } else if (imgEl.src !== FALLBACK_SVG) {
-    imgEl.src = FALLBACK_SVG;
-  }
+function onImgErr(el, fallbackSrc) {
+  if (el.dataset.done === "1") return;
+  el.dataset.done = "1";
+  el.src = fallbackSrc || FALLBACK_SVG;
 }
 
 function cloneDefault() { return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
@@ -141,10 +132,7 @@ async function initStore() {
   for (const url of ["./products.json", "products.json"]) {
     try {
       const res = await fetch(`${url}?v=${Date.now()}`, { cache: "no-store" });
-      if (res.ok) {
-        jsonData = await res.json();
-        break;
-      }
+      if (res.ok) { jsonData = await res.json(); break; }
     } catch {}
   }
 
@@ -158,10 +146,10 @@ async function initStore() {
       state.config = { ...DEFAULT_DATA.config, ...(jsonData.config || {}) };
       state.heroSlides = Array.isArray(jsonData.heroSlides) && jsonData.heroSlides.length ? jsonData.heroSlides : DEFAULT_HERO_SLIDES.map(s => ({ ...s }));
       state.categoryImages = { ...DEFAULT_CATEGORY_IMAGES, ...(jsonData.categoryImages || {}) };
-      state.products = jsonProducts;
+      state.products = jsonProducts.length ? jsonProducts : DEFAULT_PRODUCTS;
     } else {
-      const existingIds = new Set(state.products.map(p => p.id));
-      const missing = jsonProducts.filter(p => !existingIds.has(p.id));
+      const ids = new Set(state.products.map(p => p.id));
+      const missing = jsonProducts.filter(p => !ids.has(p.id));
       if (missing.length) state.products = [...missing, ...state.products];
     }
   }
@@ -198,21 +186,15 @@ function exportProductsJson() {
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = url;
-  a.download = "products.json";
-  a.click();
+  a.href = url; a.download = "products.json"; a.click();
   URL.revokeObjectURL(url);
-  toast("تم تحميل products.json — ارفعه بجانب index.html");
+  toast("تم تحميل products.json");
 }
 
 function toast(msg) {
   const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.style.display = "none";
-  void el.offsetWidth;
-  el.style.display = "block";
-  clearTimeout(window._t);
-  window._t = setTimeout(() => (el.style.display = "none"), 1800);
+  el.textContent = msg; el.style.display = "none"; void el.offsetWidth; el.style.display = "block";
+  clearTimeout(window._t); window._t = setTimeout(() => (el.style.display = "none"), 1800);
 }
 
 function openModal(id) {
@@ -253,19 +235,16 @@ function renderHeroSlider() {
   const wrap = document.querySelector(".hero-wrap");
   const list = state.heroSlides || [];
   wrap.style.display = list.length ? "block" : "none";
-  document.getElementById("heroSlider").innerHTML = list.map(s => {
-    const fbs = JSON.stringify([DEFAULT_HERO_SLIDES[0].img, FALLBACK_SVG]);
-    return `
-      <article class="hero-slide" onclick="selectCat('${s.cat}')">
-        <img src="${resolveAssetUrl(s.img)}" alt="${s.title}" data-fb-step="0" onerror='handleImgError(this, ${fbs})' />
-        <div class="hero-overlay">
-          <span class="hero-tag">${s.tag || "حصري HM"}</span>
-          <h4 class="hero-title">${s.title}</h4>
-          <p class="hero-sub">${s.sub || ""}</p>
-        </div>
-      </article>
-    `;
-  }).join("");
+  document.getElementById("heroSlider").innerHTML = list.map(s => `
+    <article class="hero-slide" onclick="selectCat('${s.cat}')">
+      <img src="${resolveAssetUrl(s.img)}" alt="${s.title}" onerror="onImgErr(this, '${FALLBACK_SVG}')" />
+      <div class="hero-overlay">
+        <span class="hero-tag">${s.tag || "حصري HM"}</span>
+        <h4 class="hero-title">${s.title}</h4>
+        <p class="hero-sub">${s.sub || ""}</p>
+      </div>
+    </article>
+  `).join("");
 }
 
 function goHome() {
@@ -291,12 +270,9 @@ function renderCatsPanel(cat) {
   const cover = state.categoryImages[cat] || DEFAULT_CATEGORY_IMAGES[cat];
   const count = state.products.filter(p => p.category === cat).length;
   const subs = SUB_CATEGORIES[cat] || [];
-  const panel = document.getElementById("catsPanel");
-  panel.style.animation = "none"; void panel.offsetWidth; panel.style.animation = "";
-  const fbs = JSON.stringify([FALLBACK_SVG]);
-  panel.innerHTML = `
+  document.getElementById("catsPanel").innerHTML = `
     <div class="cat-banner">
-      <img src="${resolveAssetUrl(cover)}" alt="${cat}" data-fb-step="0" onerror='handleImgError(this, ${fbs})' />
+      <img src="${resolveAssetUrl(cover)}" alt="${cat}" onerror="onImgErr(this, '${FALLBACK_SVG}')" />
       <div class="cat-banner-overlay">
         <div>
           <div style="font-size:1.08rem; font-weight:900;">${cat}</div>
@@ -323,10 +299,8 @@ function filterBySub(cat, sub) {
 }
 function updateFilterBar() {
   const bar = document.getElementById("activeFilterBar");
-  if (activeCat) {
-    bar.classList.add("show");
-    document.getElementById("activeFilterLabel").textContent = `المصنف: ${activeCat}`;
-  } else { bar.classList.remove("show"); }
+  if (activeCat) { bar.classList.add("show"); document.getElementById("activeFilterLabel").textContent = `المصنف: ${activeCat}`; }
+  else { bar.classList.remove("show"); }
 }
 function renderCatSelects() {
   const opts = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join("");
@@ -347,11 +321,11 @@ function renderProducts() {
   document.getElementById("productsGrid").innerHTML = list.length ? list.map(p => {
     const imgs = (p.images && p.images.length ? p.images : [p.image]).filter(Boolean);
     const primarySrc = resolveAssetUrl(imgs[0]);
-    const fallbacks = JSON.stringify([...imgs.slice(1), FALLBACK_SVG]);
+    const fallbackSrc = imgs[1] ? resolveAssetUrl(imgs[1]) : FALLBACK_SVG;
     return `
-      <article class="card">
+      <article class="card in-view">
         <div class="card-media" onclick="openDetail(${p.id})">
-          <img src="${primarySrc}" alt="${p.title}" data-fb-step="0" onerror='handleImgError(this, ${fallbacks})' />
+          <img src="${primarySrc}" alt="${p.title}" onerror="onImgErr(this, '${fallbackSrc}')" />
           ${imgs.length > 1 ? `<span class="photo-badge">${imgs.length} صور</span>` : ""}
         </div>
         <div class="card-body">
@@ -366,7 +340,6 @@ function renderProducts() {
       </article>
     `;
   }).join("") : `<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:28px;">لا توجد منتجات مطابقة.</p>`;
-  observeCards();
 }
 function openDetail(id) {
   const p = state.products.find(x => x.id === id);
@@ -374,18 +347,17 @@ function openDetail(id) {
   currentGallery = { images: (p.images && p.images.length ? p.images : [p.image]).map(resolveAssetUrl), idx: 0 };
   const feats = (p.features || []).map(f => `<li>${f}</li>`).join("");
   const specsRows = Object.entries(p.specs || {}).map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
-  const fbs = JSON.stringify([FALLBACK_SVG]);
   document.getElementById("detailContent").innerHTML = `
     <div class="modal-head"><h3>${p.title}</h3><button onclick="closeModal('detailModal')">إغلاق</button></div>
     <div class="gallery-stage">
-      <img id="galMainImg" src="${currentGallery.images[0]}" alt="${p.title}" data-fb-step="0" onerror='handleImgError(this, ${fbs})' />
+      <img id="galMainImg" src="${currentGallery.images[0]}" alt="${p.title}" onerror="onImgErr(this, '${FALLBACK_SVG}')" />
       ${currentGallery.images.length > 1 ? `
         <button type="button" class="gal-nav gal-prev" onclick="moveGallery(-1)">›</button>
         <button type="button" class="gal-nav gal-next" onclick="moveGallery(1)">‹</button>
       ` : ""}
     </div>
     <div class="thumbs" id="galThumbs">
-      ${currentGallery.images.map((src, i) => `<img src="${src}" class="${i === 0 ? "active" : ""}" onclick="setGallery(${i})" onerror='handleImgError(this, ${fbs})' />`).join("")}
+      ${currentGallery.images.map((src, i) => `<img src="${src}" class="${i === 0 ? "active" : ""}" onclick="setGallery(${i})" onerror="onImgErr(this, '${FALLBACK_SVG}')" />`).join("")}
     </div>
     <p class="price" style="font-size:1.2rem; margin:12px 0 4px;">${Number(p.price).toLocaleString("ar-EG")} ج.م • <span style="color:var(--muted); font-size:0.86rem;">${p.category}</span></p>
     <p style="font-size:0.9rem; color:#334155; line-height:1.6;">${p.desc || ""}</p>
@@ -401,10 +373,8 @@ function setGallery(idx) {
   const imgs = currentGallery.images;
   currentGallery.idx = (idx + imgs.length) % imgs.length;
   const mainImg = document.getElementById("galMainImg");
-  mainImg.classList.remove("swapping"); void mainImg.offsetWidth;
-  mainImg.dataset.fbStep = "0";
+  mainImg.dataset.done = "0";
   mainImg.src = imgs[currentGallery.idx];
-  mainImg.classList.add("swapping");
   document.querySelectorAll("#galThumbs img").forEach((el, i) => el.classList.toggle("active", i === currentGallery.idx));
 }
 function moveGallery(delta) { setGallery(currentGallery.idx + delta); }
@@ -454,4 +424,26 @@ function checkoutWhatsApp() {
     return p ? `- ${p.title} × ${item.qty} = ${p.price * item.qty} ج.م` : "";
   }).filter(Boolean).join("\n");
   const msg = [
-    "طلب جديد - hykaya store (HM
+    "طلب جديد - hykaya store (HM)",
+    `الاسم الثلاثي: ${name}`, `العنوان: ${address}`, `رقم التواصل: ${phone}`,
+    "المنتجات:", itemsText, `الإجمالي: ${getSubtotal()} ج.م`
+  ].join("\n");
+  window.open(`https://wa.me/${state.config.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+function switchAdminTab(tab) {
+  ["products", "hero", "categories", "trash", "settings"].forEach(t => {
+    const cap = t[0].toUpperCase() + t.slice(1);
+    const panel = document.getElementById("adminTab" + cap);
+    const active = t === tab;
+    panel.style.display = active ? "block" : "none";
+    document.getElementById("tab" + cap + "Btn").classList.toggle("active", active);
+  });
+}
+function refreshAdminUI() {
+  document.getElementById("cfgWa").value = state.config.whatsapp;
+  renderAdminProducts(); renderAdminHero(); renderAdminCategories(); renderTrash();
+}
+function saveConfigAndStore() {
+  if (!adminUnlocked) return;
+  state.config.whatsapp = document.getElementById("cfgWa").value.replace(/\D/g, "") || DEFAULT_DATA.config.whats
