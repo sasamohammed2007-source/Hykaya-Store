@@ -13,6 +13,7 @@
       --line: #e5e7eb;
       --accent: #111827;
       --wa: #16a34a;
+      --danger: #dc2626;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 84px; }
@@ -31,6 +32,7 @@
     }
     button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     button.wa-btn { background: var(--wa); color: #fff; border-color: var(--wa); }
+    button.danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
 
     .note-bar {
       background: var(--surface); border-bottom: 1px solid var(--line);
@@ -45,7 +47,6 @@
     .cat-btn { white-space: nowrap; border-radius: 999px; padding: 6px 11px; font-size: 0.75rem; }
     .cat-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* 4 منتجات في شاشة الموبايل (منتجين جنب بعض في كل صف ضمن إطار مدمج أو 2 عمود حسب العرض) */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -71,7 +72,6 @@
     .card-foot { display: flex; gap: 4px; margin-top: auto; }
     .card-foot button { flex: 1; padding: 5px 6px; font-size: 0.7rem; border-radius: 7px; }
 
-    /* نوافذ منبثقة (تفاصيل / سلة / إدارة) */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(17,24,39,0.5);
       display: none; align-items: flex-end; justify-content: center; z-index: 50;
@@ -90,6 +90,7 @@
       width: 100%; padding: 9px 11px; border: 1px solid var(--line);
       border-radius: 10px; font-size: 0.86rem; background: #fff; color: var(--ink);
     }
+    .upload-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .radio-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .radio-card {
       border: 1px solid var(--line); border-radius: 10px; padding: 9px;
@@ -97,7 +98,7 @@
     }
     .radio-card input { width: auto; margin-top: 2px; }
 
-    .cart-row {
+    .cart-row, .admin-item {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.84rem;
     }
@@ -106,14 +107,13 @@
       background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
       padding: 12px; margin: 12px 0; font-size: 0.84rem;
     }
-    .summary-line { display: flex; justify-content: space-between; margin-bottom: 5px; }
+    .summary-line { display: flex; justify-content: space-between; margin-bottom: 5px; gap: 8px; }
     .pay-info {
       background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px;
       padding: 9px 11px; font-size: 0.78rem; margin-bottom: 10px;
     }
     ul.features { margin: 8px 0; padding-right: 18px; font-size: 0.86rem; }
 
-    /* أيقونة واتساب عائمة أسفل الشاشة */
     .wa-float {
       position: fixed; left: 16px; bottom: 16px; z-index: 40;
       width: 54px; height: 54px; border-radius: 50%;
@@ -143,12 +143,10 @@
   <nav class="cats" id="catsBar"></nav>
   <main class="grid" id="productsGrid"></main>
 
-  <!-- نافذة تفاصيل المنتج -->
   <div class="modal-backdrop" id="detailModal" onclick="backdropClose(event, 'detailModal')">
     <div class="modal" id="detailContent"></div>
   </div>
 
-  <!-- نافذة السلة وإتمام الطلب -->
   <div class="modal-backdrop" id="cartModal" onclick="backdropClose(event, 'cartModal')">
     <div class="modal">
       <div class="modal-head">
@@ -158,13 +156,21 @@
       <div id="cartList"></div>
 
       <div class="field" style="margin-top:12px;">
-        <label>المحافظة / البلد (لتحديد الشحن)</label>
+        <label>المحافظة / المنطقة (من كفر الشيخ)</label>
         <select id="governorate" onchange="renderCartSummary()">
-          <option value="كفر الشيخ|60">كفر الشيخ (60 ج.م)</option>
-          <option value="القاهرة والجيزة|75">القاهرة والجيزة (75 ج.م)</option>
-          <option value="الإسكندرية|70">الإسكندرية (70 ج.م)</option>
-          <option value="الدلتا والوجه البحري|65">الدلتا والوجه البحري (65 ج.م)</option>
-          <option value="الصعيد|95">الصعيد (95 ج.م)</option>
+          <option value="كفر الشيخ والدلتا|0|0">كفر الشيخ والدلتا (سعر عادي)</option>
+          <option value="القاهرة والجيزة والإسكندرية|0|0">القاهرة والجيزة والإسكندرية (سعر عادي)</option>
+          <option value="سوهاج والصعيد والمناطق البعيدة|45|1">سوهاج والصعيد والمناطق البعيدة (إضافي / يُراجع)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>حجم الطلب / نوع الشحن</label>
+        <select id="shippingTier" onchange="renderCartSummary()">
+          <option value="small|75">منتج صغير (سماعة / شاحن / كابل / إكسسوار) — 75 ج.م</option>
+          <option value="sub_med|160">صب متوسط — 160 ج.م</option>
+          <option value="sub_lg|260">صب كبير — 260 ج.م</option>
+          <option value="sub_xl|320">صب كبير جداً — 320 ج.م</option>
         </select>
       </div>
 
@@ -201,7 +207,6 @@
     </div>
   </div>
 
-  <!-- نافذة إدارة المتجر -->
   <div class="modal-backdrop" id="adminModal" onclick="backdropClose(event, 'adminModal')">
     <div class="modal">
       <div class="modal-head">
@@ -212,7 +217,10 @@
       <div class="field"><label>رقم واتساب (مع كود الدولة مثل 2010...)</label><input id="cfgWa" /></div>
       <div class="field"><label>رقم فودافون كاش</label><input id="cfgVf" /></div>
       <div class="field"><label>حساب إنستاباي</label><input id="cfgInsta" /></div>
-      <button class="primary" onclick="saveConfig()">حفظ بيانات التواصل والدفع</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="primary" onclick="saveConfig()">حفظ بيانات التواصل والدفع</button>
+        <button class="danger" onclick="resetStore()">إعادة ضبط المتجر</button>
+      </div>
 
       <hr style="border:0; border-top:1px solid var(--line); margin:16px 0;" />
 
@@ -222,10 +230,22 @@
         <label>القسم</label>
         <select id="pCat"></select>
       </div>
-      <div class="field"><label>رابط الصورة</label><input id="pImg" placeholder="https://..." /></div>
+      <div class="field">
+        <label>صورة المنتج من جهازك</label>
+        <input id="pFile" type="file" accept="image/*" style="display:none;" onchange="onFilePicked(this)" />
+        <div class="upload-row">
+          <button type="button" class="primary" onclick="document.getElementById('pFile').click()">اختر صورة من جهازك</button>
+          <span id="pFileName" style="font-size:0.78rem; color:var(--muted);">لم يتم اختيار صورة</span>
+        </div>
+      </div>
+      <div class="field"><label>أو رابط صورة (اختياري)</label><input id="pImg" placeholder="https://..." /></div>
       <div class="field"><label>المميزات (كل ميزة في سطر)</label><textarea id="pFeatures" rows="3" placeholder="بطارية قوية&#10;صوت نقي"></textarea></div>
       <div class="field"><label>الوصف</label><textarea id="pDesc" rows="2" placeholder="وصف تفصيلي للمنتج"></textarea></div>
       <button class="wa-btn" onclick="addProduct()">إضافة المنتج</button>
+
+      <hr style="border:0; border-top:1px solid var(--line); margin:16px 0;" />
+      <h4 style="margin:0 0 8px;">المنتجات الحالية</h4>
+      <div id="adminProductsList"></div>
     </div>
   </div>
 
@@ -245,7 +265,7 @@
       "إكسسوارات"
     ];
 
-    const KEY = "hykaya_store_white_v1";
+    const KEY = "hykaya_store_white_v2";
     const DEFAULT_DATA = {
       config: {
         whatsapp: "201000000000",
@@ -268,16 +288,20 @@
     let activeCat = "الكل";
     let state = loadState();
 
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
     function loadState() {
       try {
         const raw = JSON.parse(localStorage.getItem(KEY));
         return {
           config: { ...DEFAULT_DATA.config, ...(raw?.config || {}) },
-          products: Array.isArray(raw?.products) && raw.products.length ? raw.products : DEFAULT_DATA.products,
+          products: Array.isArray(raw?.products) && raw.products.length ? raw.products : cloneDefault().products,
           cart: Array.isArray(raw?.cart) ? raw.cart : []
         };
       } catch {
-        return structuredClone(DEFAULT_DATA);
+        return cloneDefault();
       }
     }
 
@@ -295,7 +319,7 @@
 
     function openModal(id) {
       if (id === "cartModal") { renderCart(); renderCartSummary(); }
-      if (id === "adminModal") fillAdmin();
+      if (id === "adminModal") { fillAdmin(); renderAdminProducts(); }
       document.getElementById(id).classList.add("open");
     }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
@@ -390,6 +414,32 @@
       }, 0);
     }
 
+    function getShippingInfo() {
+      if (!state.cart.length) return { shipping: 0, isRemote: false, gov: "", tierLabel: "", hasBigSub: false };
+
+      const [gov, extraStr, remoteFlag] = document.getElementById("governorate").value.split("|");
+      const tierSelect = document.getElementById("shippingTier");
+      const [, baseShipStr] = tierSelect.value.split("|");
+      const tierLabel = tierSelect.options[tierSelect.selectedIndex]?.text || "";
+      const isRemote = remoteFlag === "1";
+      const baseShip = Number(baseShipStr);
+      const extra = Number(extraStr);
+
+      const hasBigSub = state.cart.some(item => {
+        const p = state.products.find(x => x.id === item.id);
+        return p && (p.category === "صبات كهرباء" || p.category === "صبات شحن");
+      });
+
+      const effectiveBase = hasBigSub && baseShip < 160 ? 160 : baseShip;
+      return {
+        gov,
+        tierLabel,
+        shipping: effectiveBase + (isRemote ? extra : 0),
+        isRemote,
+        hasBigSub
+      };
+    }
+
     function renderCart() {
       const box = document.getElementById("cartList");
       if (!state.cart.length) {
@@ -417,8 +467,7 @@
 
     function renderCartSummary() {
       const subtotal = getSubtotal();
-      const [, shipCostStr] = document.getElementById("governorate").value.split("|");
-      const shipping = state.cart.length ? Number(shipCostStr) : 0;
+      const { shipping, isRemote, hasBigSub } = getShippingInfo();
       const mode = document.querySelector('input[name="payMode"]:checked')?.value || "shipping_only";
       const total = subtotal + shipping;
       const payNow = mode === "shipping_only" ? shipping : total;
@@ -429,7 +478,8 @@
 
       document.getElementById("cartSummary").innerHTML = `
         <div class="summary-line"><span>قيمة المنتجات</span><strong>${subtotal.toLocaleString("ar-EG")} ج.م</strong></div>
-        <div class="summary-line"><span>مصاريف الشحن (3 أيام)</span><strong>${shipping.toLocaleString("ar-EG")} ج.م</strong></div>
+        <div class="summary-line"><span>مصاريف الشحن (3 أيام)</span><strong>${shipping.toLocaleString("ar-EG")} ج.م${isRemote ? " (تأكيد للمناطق البعيدة)" : ""}</strong></div>
+        ${hasBigSub ? `<div class="summary-line" style="color:#0f766e;"><span>ملاحظة</span><strong>تم ضبط شحن الصبات تلقائياً</strong></div>` : ""}
         <div class="summary-line"><span>الإجمالي الكلي</span><strong>${total.toLocaleString("ar-EG")} ج.م</strong></div>
         <div class="summary-line"><span>المطلوب تحويله الآن</span><strong>${payNow.toLocaleString("ar-EG")} ج.م</strong></div>
         <div class="summary-line"><span>عند الاستلام</span><strong>${codRest.toLocaleString("ar-EG")} ج.م</strong></div>
@@ -443,8 +493,7 @@
       const phone = document.getElementById("custPhone").value.trim();
       if (!name || !address || !phone) return toast("أكمل الاسم الثلاثي والعنوان ورقم التواصل");
 
-      const [gov, shipStr] = document.getElementById("governorate").value.split("|");
-      const shipping = Number(shipStr);
+      const { gov, tierLabel, shipping, isRemote } = getShippingInfo();
       const subtotal = getSubtotal();
       const mode = document.querySelector('input[name="payMode"]:checked').value;
       const modeLabel = mode === "shipping_only"
@@ -459,15 +508,17 @@
       const msg = [
         "طلب جديد - hykaya store",
         `الاسم الثلاثي: ${name}`,
-        `المحافظة: ${gov}`,
+        `المحافظة / المنطقة: ${gov}`,
+        `شريحة الشحن: ${tierLabel}`,
         `العنوان بالتفصيل: ${address}`,
         `رقم التواصل: ${phone}`,
         "المنتجات:",
         itemsText,
         `الشحن: ${shipping} ج.م (مدة التوصيل 3 أيام)`,
+        isRemote ? "تنبيه: الصعيد/سوهاج/المناطق البعيدة — يتم تأكيد الشحن النهائي قبل التحويل." : "",
         `نظام الدفع: ${modeLabel}`,
         `فودافون كاش: ${state.config.vodafone} | إنستاباي: ${state.config.instapay}`
-      ].join("\n");
+      ].filter(Boolean).join("\n");
 
       window.open(`https://wa.me/${state.config.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
     }
@@ -487,23 +538,123 @@
       toast("تم حفظ البيانات");
     }
 
-    function addProduct() {
+    function resetStore() {
+      state = cloneDefault();
+      saveState();
+      renderProducts();
+      renderAdminProducts();
+      fillAdmin();
+      updateCartBadge();
+      syncWaFloat();
+      toast("تمت إعادة ضبط المتجر");
+    }
+
+    function onFilePicked(input) {
+      const label = document.getElementById("pFileName");
+      label.textContent = input.files && input.files[0] ? input.files[0].name : "لم يتم اختيار صورة";
+    }
+
+    function compressImage(file, maxW = 700, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return reject(new Error("Canvas unavailable"));
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function addProduct() {
       const title = document.getElementById("pTitle").value.trim();
       const price = Number(document.getElementById("pPrice").value);
       if (!title || !price) return toast("اكتب اسم المنتج والسعر");
+
+      const fileInput = document.getElementById("pFile");
+      const urlInput = document.getElementById("pImg").value.trim();
+      let image = urlInput || "https://placehold.co/400x300/f7f8fa/111827?text=hykaya";
+
+      if (fileInput.files && fileInput.files[0]) {
+        try {
+          image = await compressImage(fileInput.files[0]);
+        } catch {
+          return toast("تعذر قراءة الصورة، جرّب صورة تانية");
+        }
+      }
+
       const features = document.getElementById("pFeatures").value.split("\n").map(s => s.trim()).filter(Boolean);
       state.products.unshift({
         id: Date.now(),
         title,
         price,
         category: document.getElementById("pCat").value,
-        image: document.getElementById("pImg").value.trim() || "https://placehold.co/400x300/f7f8fa/111827?text=hykaya",
+        image,
         features,
         desc: document.getElementById("pDesc").value.trim()
       });
       saveState();
       renderProducts();
+      renderAdminProducts();
+      document.getElementById("pTitle").value = "";
+      document.getElementById("pPrice").value = "";
+      fileInput.value = "";
+      document.getElementById("pFileName").textContent = "لم يتم اختيار صورة";
+      document.getElementById("pImg").value = "";
+      document.getElementById("pFeatures").value = "";
+      document.getElementById("pDesc").value = "";
       toast("تمت إضافة المنتج");
+    }
+
+    function editProductPrice(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const nextPrice = prompt("السعر الجديد (ج.م):", p.price);
+      if (nextPrice === null) return;
+      const num = Number(nextPrice);
+      if (!num || num <= 0) return toast("سعر غير صالح");
+      p.price = num;
+      saveState();
+      renderProducts();
+      renderAdminProducts();
+      toast("تم تحديث السعر");
+    }
+
+    function deleteProduct(id) {
+      state.products = state.products.filter(x => x.id !== id);
+      state.cart = state.cart.filter(i => i.id !== id);
+      saveState();
+      renderProducts();
+      renderAdminProducts();
+      updateCartBadge();
+      toast("تم حذف المنتج");
+    }
+
+    function renderAdminProducts() {
+      const box = document.getElementById("adminProductsList");
+      box.innerHTML = state.products.map(p => `
+        <div class="admin-item">
+          <div>
+            <strong>${p.title}</strong><br>
+            <span style="color:var(--muted); font-size:0.76rem;">${Number(p.price).toLocaleString("ar-EG")} ج.م • ${p.category}</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button onclick="editProductPrice(${p.id})">تعديل السعر</button>
+            <button class="danger" onclick="deleteProduct(${p.id})">حذف</button>
+          </div>
+        </div>
+      `).join("");
     }
 
     function syncWaFloat() {
