@@ -14,18 +14,10 @@
     {
       "id": 102,
       "tag": "وصل حديثاً",
-      "title": "أدوات تصوير وجيمينج",
-      "sub": "تجهيزات كاملة للمحتوى والألعاب",
-      "cat": "أدوات تصوير",
-      "img": "https://placehold.co/900x400/5a1d24/fee2e2?text=New+Arrivals+HM"
-    },
-    {
-      "id": 103,
-      "tag": "الأكثر طلباً",
-      "title": "شواحن سريعة وباور بانك",
-      "sub": "اعتمادية يومية بأفضل سعر",
-      "cat": "شواحن وكابلات",
-      "img": "https://placehold.co/900x400/2d2429/f8fafc?text=Fast+Power+HM"
+      "title": "راديوهات كلاسيكية وصوتيات",
+      "sub": "موجات FM/AM/SW مع USB وبلوتوث",
+      "cat": "الراديوهات",
+      "img": "https://placehold.co/900x400/5a1d24/fee2e2?text=Classic+Radio+HM"
     }
   ],
   "categoryImages": {
@@ -43,108 +35,22 @@
   },
   "products": [
     {
-      "id": 1,
-      "title": "شاحن سريع 65W",
-      "price": 550,
-      "category": "شواحن وكابلات",
+      "id": 9,
+      "title": "راديو كلاسيكي GOLON RX-BT89SQ",
+      "price": 850,
+      "category": "الراديوهات",
       "images": [
-        "https://placehold.co/900x520/f4f1f1/141418?text=Charger+1",
-        "https://placehold.co/900x520/ece6e6/141418?text=Charger+2"
+        "images/golon-rx-bt89sq.jpg",
+        "https://placehold.co/900x520/3f2328/f8fafc?text=GOLON+RX-BT89SQ"
       ],
-      "features": ["شحن سريع آمن", "حماية من الحرارة"],
-      "specs": { "القدرة": "65W", "المنافذ": "USB-C + USB-A" },
-      "desc": "شاحن عملي متوافق مع أغلب الهواتف الحديثة."
-    },
-    {
-      "id": 2,
-      "title": "كابل Type-C مضفر",
-      "price": 220,
-      "category": "شواحن وكابلات",
-      "images": ["https://placehold.co/900x520/f4f1f1/141418?text=Cable"],
-      "features": ["مقاوم للقطع", "نقل بيانات سريع"],
-      "specs": { "الطول": "1.2 متر", "الخامة": "نايلون مضفر" },
-      "desc": "كابل متين للاستخدام اليومي."
-    },
-    {
-      "id": 3,
-      "title": "صب كهرباء صوت قوي",
-      "price": 1450,
-      "category": "صبات كهرباء",
-      "images": ["https://placehold.co/900x520/f4f1f1/141418?text=Speaker"],
-      "features": ["بيس عميق", "تحكم كامل في الصوت"],
-      "specs": { "التشغيل": "كهرباء", "الاستخدام": "غرف وجلسات" },
-      "desc": "مناسب للغرف والجلسات."
-    },
-    {
-      "id": 4,
-      "title": "صب شحن محمول",
-      "price": 1150,
-      "category": "صبات شحن",
-      "images": ["https://placehold.co/900x520/f4f1f1/141418?text=Portable"],
-      "features": ["بطارية مدمجة", "بلوتوث مستقر"],
-      "specs": { "الاتصال": "Bluetooth", "الحمل": "سهل التنقل" },
-      "desc": "سهل الحمل في الرحلات."
-    },
-    {
-      "id": 5,
-      "title": "ذراع بلايستيشن لاسلكي",
-      "price": 1850,
-      "category": "بلايستيشن",
-      "images": ["https://placehold.co/900x520/f4f1f1/141418?text=PS"],
-      "features": ["استجابة سريعة", "اهتزاز واقعي"],
-      "specs": { "الاتصال": "لاسلكي", "التوافق": "PS4 / PS5" },
-      "desc": "أداء ممتاز للألعاب التنافسية."
-    },
-    {
-      "id": 6,
-      "title": "شنطة لابتوب وإكسسوارات",
-      "price": 690,
-      "category": "شنط",
-      "images": ["https://placehold.co/900x520/f4f1f1/141418?text=Bag"],
-      "features": ["مقاومة للرذاذ", "جيوب منظمة"],
-      "specs": { "المقاس": "حتى 15.6 بوصة", "البطانة": "مضادة للصدمات" },
-      "desc": "تحمي أجهزتك أثناء التنقل."
-    },
-    {
-      "id": 7,
-      "title": "باور بانك 20000mAh",
-      "price": 1250,
-      "category": "باور بانك",
-      "images": ["https://placehold.co/900x520/f4f1f1/141418?text=PowerBank"],
-      "features": ["يشحن أكثر من مرة", "منافذ متعددة"],
-      "specs": { "السعة": "20000mAh", "الشحن": "سريع" },
-      "desc": "رفيقك في السفر واليوم الطويل."
-    },
-    {
-      "id": 8,
-      "title": "سماعة رأس عازلة",
-      "price": 950,
-      "category": "سماعات",
-      "images": ["https://placehold.co/900x520/f4f1f1/141418?text=Headset"],
-      "features": ["وسائد مريحة", "مايك واضح"],
-      "specs": { "النوع": "Over-Ear", "الاستخدام": "مكالمات وموسيقى" },
-      "desc": "مناسبة للمكالمات والموسيقى."
-    }
-  ]
-}
-
-{
-  "id": 9,
-  "title": "راديو كلاسيكي GOLON RX-BT89SQ",
-  "price": 0,
-  "category": "الراديوهات",
-  "images": [
-    "./images/golon-rx-bt89sq.jpg"
-  ],
-  "features": [
-    "راديو كلاسيكي بموجات FM / AM / SW1-2",
-    "تشغيل USB وبطاقة TF / بلوتوث TWS",
-    "أنتينا خارجية وحزام حمل"
-  ],
-  "specs": {
-    "الموديل": "RX-BT89SQ",
-    "الموجات": "FM / AM / SW1-2",
-    "المداخل": "USB / TF / BT"
-  },
-  "desc": "راديو كلاسيكي بتصميم خشبي أنيق مناسب للاستخدام المنزلي والرحلات."
-}
+      "features": [
+        "راديو كلاسيكي بموجات FM / AM / SW1-2",
+        "تشغيل USB وبطاقة TF / بلوتوث TWS",
+        "أنتينا خارجية وحزام حمل"
+      ],
+      "specs": {
+        "الموديل": "RX-BT89SQ",
+        "الموجات": "FM / AM / SW1-2",
+        "المداخل": "USB / TF / BT"
+      },
+      "desc": "راديو كلاسيكي بت
