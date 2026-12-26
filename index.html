@@ -24,11 +24,10 @@
       border-bottom: 1px solid var(--line);
       padding: 10px 12px; display: flex; gap: 8px; align-items: center; justify-content: space-between;
     }
-    .brand { font-weight: 800; font-size: 1rem; white-space: nowrap; }
-    .hdr-actions { display: flex; gap: 6px; }
+    .brand { font-weight: 800; font-size: 1rem; white-space: nowrap; cursor: pointer; user-select: none; }
     button {
       border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-      padding: 7px 10px; border-radius: 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      padding: 7px 12px; border-radius: 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
     button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     button.wa-btn { background: var(--wa); color: #fff; border-color: var(--wa); }
@@ -102,6 +101,7 @@
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.84rem;
     }
+    .admin-thumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--surface); flex-shrink: 0; }
     .qty-box { display: flex; align-items: center; gap: 6px; }
     .summary-box {
       background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
@@ -113,6 +113,11 @@
       padding: 9px 11px; font-size: 0.78rem; margin-bottom: 10px;
     }
     ul.features { margin: 8px 0; padding-right: 18px; font-size: 0.86rem; }
+    .edit-banner {
+      background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8;
+      padding: 8px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 700;
+      margin-bottom: 10px; display: none; justify-content: space-between; align-items: center; gap: 8px;
+    }
 
     .wa-float {
       position: fixed; left: 16px; bottom: 16px; z-index: 40;
@@ -131,11 +136,8 @@
 </head>
 <body>
   <header>
-    <div class="brand" id="brandName">hykaya store</div>
-    <div class="hdr-actions">
-      <button onclick="openModal('adminModal')">إدارة</button>
-      <button class="primary" onclick="openModal('cartModal')">السلة (<span id="cartCount">0</span>)</button>
-    </div>
+    <div class="brand" id="brandName" onclick="brandTap()">hykaya store</div>
+    <button class="primary" onclick="openModal('cartModal')">السلة (<span id="cartCount">0</span>)</button>
   </header>
 
   <div class="note-bar">التوصيل خلال 3 أيام • اختيار الدفع: كامل أونلاين أو مصاريف الشحن فقط والدفع عند الاستلام</div>
@@ -207,11 +209,28 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="pinModal" onclick="backdropClose(event, 'pinModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>دخول إدارة المتجر</h3>
+        <button onclick="closeModal('pinModal')">إغلاق</button>
+      </div>
+      <div class="field">
+        <label>الرقم السري الخاص بالمالك</label>
+        <input id="pinInput" type="password" inputmode="numeric" placeholder="أدخل الرقم السري" onkeydown="if(event.key==='Enter') verifyAdminPin()" />
+      </div>
+      <button class="primary" style="width:100%; padding:11px;" onclick="verifyAdminPin()">فتح الإدارة</button>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="adminModal" onclick="backdropClose(event, 'adminModal')">
     <div class="modal">
       <div class="modal-head">
         <h3>إدارة المتجر والمنتجات</h3>
-        <button onclick="closeModal('adminModal')">إغلاق</button>
+        <div style="display:flex; gap:6px;">
+          <button onclick="lockAdmin()">قفل</button>
+          <button onclick="closeModal('adminModal')">إغلاق</button>
+        </div>
       </div>
 
       <div class="field"><label>رقم واتساب (مع كود الدولة مثل 2010...)</label><input id="cfgWa" /></div>
@@ -223,6 +242,11 @@
       </div>
 
       <hr style="border:0; border-top:1px solid var(--line); margin:16px 0;" />
+
+      <div class="edit-banner" id="editBanner">
+        <span id="editBannerText">وضع تعديل منتج</span>
+        <button type="button" onclick="cancelEditProduct()">إلغاء التعديل</button>
+      </div>
 
       <div class="field"><label>اسم المنتج</label><input id="pTitle" placeholder="مثال: سماعة بلوتوث..." /></div>
       <div class="field"><label>السعر (ج.م)</label><input id="pPrice" type="number" placeholder="750" /></div>
@@ -241,7 +265,7 @@
       <div class="field"><label>أو رابط صورة (اختياري)</label><input id="pImg" placeholder="https://..." /></div>
       <div class="field"><label>المميزات (كل ميزة في سطر)</label><textarea id="pFeatures" rows="3" placeholder="بطارية قوية&#10;صوت نقي"></textarea></div>
       <div class="field"><label>الوصف</label><textarea id="pDesc" rows="2" placeholder="وصف تفصيلي للمنتج"></textarea></div>
-      <button class="wa-btn" onclick="addProduct()">إضافة المنتج</button>
+      <button class="wa-btn" id="saveProductBtn" onclick="saveProduct()">إضافة المنتج</button>
 
       <hr style="border:0; border-top:1px solid var(--line); margin:16px 0;" />
       <h4 style="margin:0 0 8px;">المنتجات الحالية</h4>
@@ -253,6 +277,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const ADMIN_PIN = "2026";
     const CATEGORIES = [
       "الكل",
       "شواحن وكابلات",
@@ -265,7 +290,7 @@
       "إكسسوارات"
     ];
 
-    const KEY = "hykaya_store_white_v2";
+    const KEY = "hykaya_store_white_v5";
     const DEFAULT_DATA = {
       config: {
         whatsapp: "201000000000",
@@ -286,7 +311,11 @@
     };
 
     let activeCat = "الكل";
+    let editingProductId = null;
+    let adminUnlocked = sessionStorage.getItem("hykaya_admin_ok") === "1";
     let state = loadState();
+    let _taps = 0;
+    let _tapTimer = null;
 
     function cloneDefault() {
       return JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -319,11 +348,51 @@
 
     function openModal(id) {
       if (id === "cartModal") { renderCart(); renderCartSummary(); }
-      if (id === "adminModal") { fillAdmin(); renderAdminProducts(); }
       document.getElementById(id).classList.add("open");
     }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
+
+    function brandTap() {
+      _taps++;
+      clearTimeout(_tapTimer);
+      _tapTimer = setTimeout(() => (_taps = 0), 1200);
+      if (_taps >= 5) {
+        _taps = 0;
+        openAdminGate();
+      }
+    }
+
+    function openAdminGate() {
+      if (adminUnlocked) {
+        fillAdmin();
+        renderAdminProducts();
+        openModal("adminModal");
+        return;
+      }
+      document.getElementById("pinInput").value = "";
+      openModal("pinModal");
+    }
+
+    function verifyAdminPin() {
+      const pin = document.getElementById("pinInput").value.trim();
+      if (pin !== ADMIN_PIN) return toast("الرقم السري غير صحيح");
+      adminUnlocked = true;
+      sessionStorage.setItem("hykaya_admin_ok", "1");
+      closeModal("pinModal");
+      fillAdmin();
+      renderAdminProducts();
+      openModal("adminModal");
+      toast("تم فتح الإدارة");
+    }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      sessionStorage.removeItem("hykaya_admin_ok");
+      cancelEditProduct();
+      closeModal("adminModal");
+      toast("تم قفل الإدارة");
+    }
 
     function renderCats() {
       const bar = document.getElementById("catsBar");
@@ -530,6 +599,7 @@
     }
 
     function saveConfig() {
+      if (!adminUnlocked) return;
       state.config.whatsapp = document.getElementById("cfgWa").value.replace(/\D/g, "") || DEFAULT_DATA.config.whatsapp;
       state.config.vodafone = document.getElementById("cfgVf").value.trim() || DEFAULT_DATA.config.vodafone;
       state.config.instapay = document.getElementById("cfgInsta").value.trim() || DEFAULT_DATA.config.instapay;
@@ -539,7 +609,9 @@
     }
 
     function resetStore() {
+      if (!adminUnlocked) return;
       state = cloneDefault();
+      cancelEditProduct();
       saveState();
       renderProducts();
       renderAdminProducts();
@@ -577,14 +649,48 @@
       });
     }
 
-    async function addProduct() {
+    function startEditProduct(id) {
+      if (!adminUnlocked) return;
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      editingProductId = id;
+      document.getElementById("pTitle").value = p.title;
+      document.getElementById("pPrice").value = p.price;
+      document.getElementById("pCat").value = p.category;
+      document.getElementById("pImg").value = p.image.startsWith("data:") ? "" : p.image;
+      document.getElementById("pFile").value = "";
+      document.getElementById("pFileName").textContent = p.image.startsWith("data:") ? "صورة محفوظة حالياً (اختر لتغييرها)" : "لم يتم اختيار صورة";
+      document.getElementById("pFeatures").value = (p.features || []).join("\n");
+      document.getElementById("pDesc").value = p.desc || "";
+      document.getElementById("editBanner").style.display = "flex";
+      document.getElementById("editBannerText").textContent = `تعديل المنتج: ${p.title}`;
+      document.getElementById("saveProductBtn").textContent = "حفظ التعديلات";
+      document.querySelector("#adminModal .modal").scrollTop = 180;
+    }
+
+    function cancelEditProduct() {
+      editingProductId = null;
+      document.getElementById("editBanner").style.display = "none";
+      document.getElementById("saveProductBtn").textContent = "إضافة المنتج";
+      document.getElementById("pTitle").value = "";
+      document.getElementById("pPrice").value = "";
+      document.getElementById("pFile").value = "";
+      document.getElementById("pFileName").textContent = "لم يتم اختيار صورة";
+      document.getElementById("pImg").value = "";
+      document.getElementById("pFeatures").value = "";
+      document.getElementById("pDesc").value = "";
+    }
+
+    async function saveProduct() {
+      if (!adminUnlocked) return;
       const title = document.getElementById("pTitle").value.trim();
       const price = Number(document.getElementById("pPrice").value);
       if (!title || !price) return toast("اكتب اسم المنتج والسعر");
 
       const fileInput = document.getElementById("pFile");
       const urlInput = document.getElementById("pImg").value.trim();
-      let image = urlInput || "https://placehold.co/400x300/f7f8fa/111827?text=hykaya";
+      const existing = editingProductId ? state.products.find(x => x.id === editingProductId) : null;
+      let image = urlInput || existing?.image || "https://placehold.co/400x300/f7f8fa/111827?text=hykaya";
 
       if (fileInput.files && fileInput.files[0]) {
         try {
@@ -595,45 +701,34 @@
       }
 
       const features = document.getElementById("pFeatures").value.split("\n").map(s => s.trim()).filter(Boolean);
-      state.products.unshift({
-        id: Date.now(),
+      const payload = {
         title,
         price,
         category: document.getElementById("pCat").value,
         image,
         features,
         desc: document.getElementById("pDesc").value.trim()
-      });
-      saveState();
-      renderProducts();
-      renderAdminProducts();
-      document.getElementById("pTitle").value = "";
-      document.getElementById("pPrice").value = "";
-      fileInput.value = "";
-      document.getElementById("pFileName").textContent = "لم يتم اختيار صورة";
-      document.getElementById("pImg").value = "";
-      document.getElementById("pFeatures").value = "";
-      document.getElementById("pDesc").value = "";
-      toast("تمت إضافة المنتج");
-    }
+      };
 
-    function editProductPrice(id) {
-      const p = state.products.find(x => x.id === id);
-      if (!p) return;
-      const nextPrice = prompt("السعر الجديد (ج.م):", p.price);
-      if (nextPrice === null) return;
-      const num = Number(nextPrice);
-      if (!num || num <= 0) return toast("سعر غير صالح");
-      p.price = num;
+      if (existing) {
+        Object.assign(existing, payload);
+        toast("تم تعديل المنتج");
+      } else {
+        state.products.unshift({ id: Date.now(), ...payload });
+        toast("تمت إضافة المنتج");
+      }
+
       saveState();
       renderProducts();
       renderAdminProducts();
-      toast("تم تحديث السعر");
+      cancelEditProduct();
     }
 
     function deleteProduct(id) {
+      if (!adminUnlocked) return;
       state.products = state.products.filter(x => x.id !== id);
       state.cart = state.cart.filter(i => i.id !== id);
+      if (editingProductId === id) cancelEditProduct();
       saveState();
       renderProducts();
       renderAdminProducts();
@@ -645,12 +740,15 @@
       const box = document.getElementById("adminProductsList");
       box.innerHTML = state.products.map(p => `
         <div class="admin-item">
-          <div>
-            <strong>${p.title}</strong><br>
-            <span style="color:var(--muted); font-size:0.76rem;">${Number(p.price).toLocaleString("ar-EG")} ج.م • ${p.category}</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <img class="admin-thumb" src="${p.image}" alt="${p.title}" onerror="this.src='https://placehold.co/400x300/f7f8fa/111827?text=hykaya'" />
+            <div>
+              <strong>${p.title}</strong><br>
+              <span style="color:var(--muted); font-size:0.76rem;">${Number(p.price).toLocaleString("ar-EG")} ج.م • ${p.category}</span>
+            </div>
           </div>
           <div style="display:flex; gap:6px;">
-            <button onclick="editProductPrice(${p.id})">تعديل السعر</button>
+            <button onclick="startEditProduct(${p.id})">تعديل</button>
             <button class="danger" onclick="deleteProduct(${p.id})">حذف</button>
           </div>
         </div>
@@ -665,6 +763,10 @@
     renderProducts();
     updateCartBadge();
     syncWaFloat();
+
+    if (new URLSearchParams(location.search).get("admin") === ADMIN_PIN) {
+      openAdminGate();
+    }
   </script>
 </body>
 </html>
