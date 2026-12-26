@@ -13,7 +13,6 @@
       --ink: #141418;
       --muted: #64626a;
       --line: #e6dfdf;
-      --accent: #141418;
       --hm-red: #dc2626;
       --hm-red-dark: #b91c1c;
       --hm-soft: #fef2f2;
@@ -28,263 +27,98 @@
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 88px; }
 
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(14px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes fadeSlideSide {
-      from { opacity: 0; transform: translateX(-10px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes gallerySwap {
-      from { opacity: 0.25; transform: scale(0.975); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    @keyframes sheetIn {
-      from { opacity: 0; transform: translateY(28px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes badgePop {
-      0% { transform: scale(1); }
-      45% { transform: scale(1.24); }
-      100% { transform: scale(1); }
-    }
-    @keyframes toastIn {
-      from { opacity: 0; transform: translate(-50%, 10px) scale(0.96); }
-      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
-    }
-    @keyframes floatPulse {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
-    }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes fadeSlideSide { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes gallerySwap { from { opacity: 0.25; transform: scale(0.975); } to { opacity: 1; transform: scale(1); } }
+    @keyframes sheetIn { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes badgePop { 0% { transform: scale(1); } 45% { transform: scale(1.24); } 100% { transform: scale(1); } }
+    @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px) scale(0.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+    @keyframes floatPulse { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 
     header {
       position: sticky; top: 0; z-index: 30;
       background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(254,242,242,0.95));
-      backdrop-filter: blur(12px);
-      border-bottom: 2px solid rgba(220, 38, 38, 0.16);
+      backdrop-filter: blur(12px); border-bottom: 2px solid rgba(220, 38, 38, 0.16);
       padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
     }
     .header-top { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
-    .brand {
-      font-weight: 900; font-size: 1.02rem; cursor: pointer; user-select: none;
-      display: flex; align-items: center; gap: 9px;
-      transition: transform 0.22s var(--ease-out);
-    }
-    .brand:active { transform: scale(0.97); }
-    .hm-badge {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: #0b0b0d;
-      border: 1.5px solid var(--hm-red);
-      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; overflow: hidden;
-      transition: transform 0.35s var(--ease-spring), box-shadow 0.25s ease;
-    }
-    .brand:hover .hm-badge { transform: rotate(-5deg) scale(1.04); box-shadow: 0 6px 16px rgba(220, 38, 38, 0.32); }
+    .brand { font-weight: 900; font-size: 1.02rem; cursor: pointer; user-select: none; display: flex; align-items: center; gap: 9px; }
+    .hm-badge { width: 44px; height: 44px; border-radius: 50%; background: #0b0b0d; border: 1.5px solid var(--hm-red); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
     .hm-badge svg { width: 100%; height: 100%; display: block; }
     .brand-meta { display: flex; flex-direction: column; line-height: 1.15; }
     .brand-meta small { font-size: 0.68rem; color: var(--hm-red-dark); font-weight: 800; }
 
     .search-wrap { position: relative; display: flex; align-items: center; }
-    .search-input {
-      width: 100%; padding: 9px 36px 9px 34px; border: 1px solid var(--line);
-      border-radius: 10px; background: var(--card); font-size: 0.85rem; color: var(--ink);
-      transition: border-color 0.2s ease, box-shadow 0.25s var(--ease-out);
-    }
-    .search-input:focus { outline: none; border-color: var(--hm-red); box-shadow: 0 0 0 3px rgba(220,38,38,0.12); }
+    .search-input { width: 100%; padding: 9px 36px 9px 34px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-size: 0.85rem; }
     .search-ico { position: absolute; right: 11px; color: var(--muted); pointer-events: none; display: flex; }
-    .search-clear {
-      position: absolute; left: 8px; border: none; background: transparent;
-      color: var(--muted); padding: 4px 6px; font-size: 0.78rem;
-      transition: transform 0.2s var(--ease-out), color 0.2s ease;
-    }
-    .search-clear:hover { color: var(--hm-red-dark); transform: scale(1.1); }
+    .search-clear { position: absolute; left: 8px; border: none; background: transparent; color: var(--muted); padding: 4px 6px; }
 
-    button {
-      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-      padding: 8px 11px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    button:hover { transform: translateY(-1px); }
+    button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 11px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: transform 0.2s var(--ease-spring); }
     button:active { transform: scale(0.95); }
     button.primary { background: var(--hm-red-dark); color: #fff; border-color: var(--hm-red-dark); }
-    button.primary:hover { background: var(--hm-red); box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25); }
     button.wa-btn { background: var(--wa); color: #fff; border-color: var(--wa); }
     button.danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
     button.save-btn { background: var(--ok); color: #fff; border-color: var(--ok); }
-
     .cart-pop { animation: badgePop 0.36s var(--ease-spring); display: inline-block; }
 
     .hero-wrap { max-width: 1120px; margin: 10px auto 0; padding: 0 12px; }
-    .hero-slider {
-      display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
-      scroll-behavior: smooth; scrollbar-width: none; padding-bottom: 2px;
-    }
+    .hero-slider { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
     .hero-slider::-webkit-scrollbar { display: none; }
-    .hero-slide {
-      position: relative; flex: 0 0 84%; height: 152px; border-radius: 16px;
-      overflow: hidden; scroll-snap-align: start; cursor: pointer;
-      border: 1.5px solid #e6dfdf; background: #18181c;
-      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.25s ease;
-    }
+    .hero-slide { position: relative; flex: 0 0 84%; height: 152px; border-radius: 16px; overflow: hidden; scroll-snap-align: start; cursor: pointer; border: 1.5px solid #e6dfdf; background: #18181c; }
     @media (min-width: 768px) { .hero-slide { flex: 0 0 49%; height: 185px; } }
-    .hero-slide:hover { transform: translateY(-2px); border-color: rgba(220,38,38,0.45); box-shadow: 0 10px 24px rgba(20,20,24,0.12); }
-    .hero-slide img { width: 100%; height: 100%; object-fit: cover; opacity: 0.88; display: block; transition: transform 0.45s var(--ease-out); }
-    .hero-slide:hover img { transform: scale(1.04); }
-    .hero-overlay {
-      position: absolute; inset: 0; padding: 14px;
-      background: linear-gradient(90deg, rgba(20,20,24,0.18) 0%, rgba(153,27,27,0.72) 60%, rgba(20,20,24,0.88) 100%);
-      display: flex; flex-direction: column; justify-content: flex-end; color: #fff;
-    }
-    .hero-tag {
-      align-self: flex-start; background: var(--hm-red); color: #fff;
-      font-size: 0.68rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px;
-      transition: transform 0.25s var(--ease-spring);
-    }
-    .hero-slide:hover .hero-tag { transform: translateX(-3px); }
+    .hero-slide img { width: 100%; height: 100%; object-fit: cover; opacity: 0.88; display: block; }
+    .hero-overlay { position: absolute; inset: 0; padding: 14px; background: linear-gradient(90deg, rgba(20,20,24,0.18) 0%, rgba(153,27,27,0.72) 60%, rgba(20,20,24,0.88) 100%); display: flex; flex-direction: column; justify-content: flex-end; color: #fff; }
+    .hero-tag { align-self: flex-start; background: var(--hm-red); color: #fff; font-size: 0.68rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px; }
     .hero-title { font-size: 1.05rem; font-weight: 900; margin: 0; }
     .hero-sub { font-size: 0.78rem; color: #fee2e2; margin-top: 2px; }
 
-    .active-filter-bar {
-      max-width: 1120px; margin: 10px auto 0; padding: 0 12px;
-      display: none; align-items: center; justify-content: space-between; gap: 8px;
-    }
+    .active-filter-bar { max-width: 1120px; margin: 10px auto 0; padding: 0 12px; display: none; align-items: center; justify-content: space-between; gap: 8px; }
     .active-filter-bar.show { display: flex; animation: fadeSlideUp 0.28s var(--ease-out); }
-    .filter-pill {
-      background: var(--hm-soft); border: 1px solid #fecaca; color: var(--hm-red-dark);
-      border-radius: 999px; padding: 5px 12px; font-size: 0.78rem; font-weight: 800;
-      display: inline-flex; align-items: center; gap: 7px;
-    }
+    .filter-pill { background: var(--hm-soft); border: 1px solid #fecaca; color: var(--hm-red-dark); border-radius: 999px; padding: 5px 12px; font-size: 0.78rem; font-weight: 800; display: inline-flex; align-items: center; gap: 7px; }
     .filter-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hm-red); }
 
-    .feed {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px; padding: 10px 12px; max-width: 1120px; margin: 0 auto;
-    }
-    @media (min-width: 820px) {
-      .feed { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    }
-
-    .card {
-      border: 1px solid var(--line); border-radius: 12px; background: var(--card);
-      overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow);
-      opacity: 0; transform: translateY(14px) scale(0.985);
-      transition: opacity 0.42s var(--ease-out), transform 0.45s var(--ease-out), box-shadow 0.25s ease, border-color 0.25s ease;
-      will-change: transform, opacity;
-    }
+    .feed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 10px 12px; max-width: 1120px; margin: 0 auto; }
+    @media (min-width: 820px) { .feed { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
+    .card { border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); opacity: 0; transform: translateY(14px) scale(0.985); transition: opacity 0.42s var(--ease-out), transform 0.45s var(--ease-out); }
     .card.in-view { opacity: 1; transform: translateY(0) scale(1); }
-    .card:hover { transform: translateY(-3px); border-color: rgba(220,38,38,0.28); box-shadow: 0 12px 24px rgba(20,20,24,0.1); }
     .card-media { position: relative; background: var(--surface); cursor: pointer; overflow: hidden; }
-    .card-media img { width: 100%; height: 152px; object-fit: cover; display: block; transition: transform 0.4s var(--ease-out); }
-    .card:hover .card-media img { transform: scale(1.04); }
-    .photo-badge {
-      position: absolute; left: 7px; bottom: 7px;
-      background: rgba(20, 20, 24, 0.82); border: 1px solid rgba(220, 38, 38, 0.55);
-      color: #fff; font-size: 0.66rem; font-weight: 700;
-      padding: 2px 7px; border-radius: 999px;
-    }
+    .card-media img { width: 100%; height: 152px; object-fit: cover; display: block; }
+    .photo-badge { position: absolute; left: 7px; bottom: 7px; background: rgba(20, 20, 24, 0.82); color: #fff; font-size: 0.66rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
     .card-body { padding: 9px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-    .cat-tag {
-      font-size: 0.65rem; color: var(--hm-red-dark); font-weight: 800;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .title {
-      font-size: 0.84rem; font-weight: 800; line-height: 1.3; cursor: pointer;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-      min-height: 2.15em;
-    }
-    .price { font-size: 0.94rem; font-weight: 900; color: var(--ink); margin-top: 2px; }
+    .cat-tag { font-size: 0.65rem; color: var(--hm-red-dark); font-weight: 800; }
+    .title { font-size: 0.84rem; font-weight: 800; line-height: 1.3; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.15em; }
+    .price { font-size: 0.94rem; font-weight: 900; margin-top: 2px; }
     .card-foot { display: flex; gap: 5px; margin-top: auto; padding-top: 5px; }
     .card-foot button { flex: 1; padding: 7px 6px; font-size: 0.74rem; border-radius: 8px; }
 
-    .cats-modal-card {
-      width: 100%; max-width: 820px; height: 84vh; max-height: 84vh;
-      background: #fff; border-radius: 22px 22px 0 0; overflow: hidden;
-      display: flex; flex-direction: column; border-top: 2px solid rgba(220,38,38,0.22);
-      animation: sheetIn 0.34s var(--ease-out);
-    }
+    .cats-modal-card { width: 100%; max-width: 820px; height: 84vh; max-height: 84vh; background: #fff; border-radius: 22px 22px 0 0; overflow: hidden; display: flex; flex-direction: column; animation: sheetIn 0.34s var(--ease-out); }
     .cats-split { display: flex; flex: 1; min-height: 0; }
-    .cats-sidebar {
-      width: 122px; flex-shrink: 0; overflow-y: auto;
-      background: var(--surface); border-left: 1px solid var(--line);
-    }
-    .cats-tab {
-      width: 100%; border: none; border-bottom: 1px solid var(--line);
-      border-radius: 0; background: transparent; padding: 14px 10px;
-      font-size: 0.78rem; font-weight: 800; color: var(--muted);
-      text-align: right; justify-content: flex-start; line-height: 1.35;
-      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.25s var(--ease-out);
-    }
-    .cats-tab:hover { transform: none; background: rgba(255,255,255,0.65); }
-    .cats-tab.active {
-      background: #fff; color: var(--hm-red-dark);
-      box-shadow: inset -3px 0 0 var(--hm-red);
-    }
+    .cats-sidebar { width: 122px; flex-shrink: 0; overflow-y: auto; background: var(--surface); border-left: 1px solid var(--line); }
+    .cats-tab { width: 100%; border: none; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; padding: 14px 10px; font-size: 0.78rem; font-weight: 800; color: var(--muted); text-align: right; justify-content: flex-start; }
+    .cats-tab.active { background: #fff; color: var(--hm-red-dark); box-shadow: inset -3px 0 0 var(--hm-red); }
     .cats-panel { flex: 1; overflow-y: auto; padding: 14px; background: #fff; animation: fadeSlideSide 0.26s var(--ease-out); }
-    .cat-banner {
-      position: relative; width: 100%; height: 148px; border-radius: 14px;
-      overflow: hidden; border: 1px solid var(--line); margin-bottom: 14px;
-      background: #2b2427;
-    }
-    .cat-banner img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.92; transition: transform 0.4s var(--ease-out); }
-    .cat-banner:hover img { transform: scale(1.03); }
-    .cat-banner-overlay {
-      position: absolute; inset: 0; padding: 14px;
-      background: linear-gradient(90deg, rgba(20,20,24,0.12) 0%, rgba(153,27,27,0.68) 65%, rgba(20,20,24,0.86) 100%);
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; color: #fff;
-    }
+    .cat-banner { position: relative; width: 100%; height: 148px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 14px; }
+    .cat-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cat-banner-overlay { position: absolute; inset: 0; padding: 14px; background: linear-gradient(90deg, rgba(20,20,24,0.12) 0%, rgba(153,27,27,0.68) 65%, rgba(20,20,24,0.86) 100%); display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; color: #fff; }
     .sub-group { border-bottom: 1px solid var(--line); padding: 12px 0; }
-    .sub-group-head {
-      width: 100%; border: none; background: transparent; padding: 0;
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.9rem; font-weight: 900; color: var(--ink);
-    }
+    .sub-group-head { width: 100%; border: none; background: transparent; padding: 0; display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 900; }
     .sub-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-    .sub-chip {
-      background: var(--hm-soft); color: var(--hm-red-dark); border: 1px solid #fecaca;
-      border-radius: 999px; padding: 6px 12px; font-size: 0.76rem; font-weight: 800;
-    }
+    .sub-chip { background: var(--hm-soft); color: var(--hm-red-dark); border: 1px solid #fecaca; border-radius: 999px; padding: 6px 12px; font-size: 0.76rem; font-weight: 800; }
 
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(20,20,24,0); backdrop-filter: blur(0px);
-      display: none; align-items: flex-end; justify-content: center; z-index: 50;
-      transition: background-color 0.25s ease, backdrop-filter 0.25s ease;
-    }
-    .modal-backdrop.open { display: flex; background: rgba(20,20,24,0.55); backdrop-filter: blur(4px); }
-    .modal {
-      width: 100%; max-width: 760px; max-height: 92vh; overflow-y: auto;
-      background: #fff; border-radius: 22px 22px 0 0; padding: 16px; border-top: 2px solid rgba(220,38,38,0.22);
-      animation: sheetIn 0.34s var(--ease-out);
-    }
-    .modal-head {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px; position: sticky; top: 0; background: #fff;
-      padding: 12px 16px; margin: -16px -16px 12px; z-index: 5; border-bottom: 1px solid var(--surface-2);
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20,20,24,0.55); backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 760px; max-height: 92vh; overflow-y: auto; background: #fff; border-radius: 22px 22px 0 0; padding: 16px; animation: sheetIn 0.34s var(--ease-out); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; position: sticky; top: 0; background: #fff; padding: 12px 16px; margin: -16px -16px 12px; z-index: 5; border-bottom: 1px solid var(--surface-2); }
     .modal-head h3 { margin: 0; font-size: 1.02rem; font-weight: 900; }
 
     .gallery-stage { position: relative; border-radius: 16px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
     .gallery-stage img { width: 100%; height: 270px; object-fit: cover; display: block; }
     .gallery-stage img.swapping { animation: gallerySwap 0.28s var(--ease-out); }
-    .gal-nav {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.94);
-      border: 1px solid var(--line); font-weight: 900; font-size: 1rem;
-    }
-    .gal-nav:hover { transform: translateY(-50%) scale(1.08); }
-    .gal-nav:active { transform: translateY(-50%) scale(0.94); }
-    .gal-prev { right: 10px; }
-    .gal-next { left: 10px; }
+    .gal-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.94); font-weight: 900; }
+    .gal-prev { right: 10px; } .gal-next { left: 10px; }
     .thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 4px; }
-    .thumbs img {
-      width: 62px; height: 62px; object-fit: cover; border-radius: 10px;
-      border: 2px solid transparent; cursor: pointer; opacity: 0.72; flex-shrink: 0;
-      transition: transform 0.22s var(--ease-spring), opacity 0.2s ease, border-color 0.2s ease;
-    }
-    .thumbs img:hover { transform: translateY(-2px); opacity: 0.95; }
-    .thumbs img.active { border-color: var(--hm-red); opacity: 1; transform: scale(1.04); }
+    .thumbs img { width: 62px; height: 62px; object-fit: cover; border-radius: 10px; border: 2px solid transparent; cursor: pointer; opacity: 0.72; flex-shrink: 0; }
+    .thumbs img.active { border-color: var(--hm-red); opacity: 1; }
 
     .spec-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.84rem; }
     .spec-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); }
@@ -292,76 +126,23 @@
 
     .field { margin-bottom: 11px; }
     .field label { display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 4px; }
-    input, select, textarea {
-      width: 100%; padding: 9px 11px; border: 1px solid var(--line);
-      border-radius: 10px; font-size: 0.86rem; background: #fff; color: var(--ink);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--hm-red); box-shadow: 0 0 0 3px rgba(220,38,38,0.1); }
+    input, select, textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; font-size: 0.86rem; background: #fff; }
     .preview-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .preview-strip img { width: 60px; height: 60px; object-fit: cover; border-radius: 9px; border: 1px solid var(--line); animation: fadeSlideUp 0.24s var(--ease-out); }
-
-    .cart-row, .admin-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.84rem;
-    }
+    .preview-strip img { width: 60px; height: 60px; object-fit: cover; border-radius: 9px; border: 1px solid var(--line); }
+    .cart-row, .admin-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.84rem; }
     .admin-thumb { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: var(--surface); flex-shrink: 0; }
     .qty-box { display: flex; align-items: center; gap: 7px; }
-    .summary-box {
-      background: var(--hm-soft); border: 1px solid #fecaca; border-radius: 12px;
-      padding: 12px; margin: 12px 0; font-size: 0.86rem;
-      display: flex; justify-content: space-between; align-items: center;
-    }
+    .summary-box { background: var(--hm-soft); border: 1px solid #fecaca; border-radius: 12px; padding: 12px; margin: 12px 0; display: flex; justify-content: space-between; }
     ul.features { margin: 8px 0; padding-right: 18px; font-size: 0.86rem; line-height: 1.6; }
-
     .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
     .tab-btn.active { background: var(--hm-red-dark); color: #fff; border-color: var(--hm-red-dark); }
-    .edit-banner {
-      background: #fef2f2; border: 1px solid #fecaca; color: var(--hm-red-dark);
-      padding: 8px 11px; border-radius: 10px; font-size: 0.78rem; font-weight: 800;
-      margin-bottom: 10px; display: none; justify-content: space-between; align-items: center; gap: 8px;
-    }
+    .edit-banner { background: #fef2f2; border: 1px solid #fecaca; color: var(--hm-red-dark); padding: 8px 11px; border-radius: 10px; font-size: 0.78rem; font-weight: 800; margin-bottom: 10px; display: none; justify-content: space-between; align-items: center; gap: 8px; }
 
-    .bottom-nav {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
-      background: rgba(255,255,255,0.98); backdrop-filter: blur(12px);
-      border-top: 2px solid rgba(220, 38, 38, 0.16);
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-    }
-    .nav-item {
-      border: none; background: transparent; color: var(--muted);
-      flex-direction: column; gap: 3px; padding: 5px 4px; font-size: 0.72rem;
-      transition: transform 0.22s var(--ease-spring), color 0.2s ease;
-    }
-    .nav-item.active { color: var(--hm-red-dark); font-weight: 900; transform: translateY(-1px); }
-
-    .wa-float {
-      position: fixed; left: 14px; bottom: 76px; z-index: 40;
-      width: 52px; height: 52px; border-radius: 50%;
-      background: var(--wa); color: #fff; border: none;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 8px 22px rgba(22,163,74,0.32); text-decoration: none;
-      animation: floatPulse 3.2s ease-in-out infinite;
-      transition: transform 0.24s var(--ease-spring), box-shadow 0.24s ease;
-    }
-    .wa-float:hover { transform: scale(1.08); box-shadow: 0 12px 26px rgba(22,163,74,0.42); }
-    .toast {
-      position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%);
-      background: var(--hm-dark); border: 1px solid var(--hm-red); color: #fff;
-      padding: 8px 15px; border-radius: 999px;
-      font-size: 0.8rem; font-weight: 700; display: none; z-index: 80;
-      animation: toastIn 0.26s var(--ease-out);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-      .card { opacity: 1; transform: none; }
-    }
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; background: rgba(255,255,255,0.98); border-top: 2px solid rgba(220, 38, 38, 0.16); display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+    .nav-item { border: none; background: transparent; color: var(--muted); flex-direction: column; gap: 3px; padding: 5px 4px; font-size: 0.72rem; }
+    .nav-item.active { color: var(--hm-red-dark); font-weight: 900; }
+    .wa-float { position: fixed; left: 14px; bottom: 76px; z-index: 40; width: 52px; height: 52px; border-radius: 50%; background: var(--wa); color: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; animation: floatPulse 3.2s ease-in-out infinite; }
+    .toast { position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%); background: var(--hm-dark); border: 1px solid var(--hm-red); color: #fff; padding: 8px 15px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; display: none; z-index: 80; animation: toastIn 0.26s var(--ease-out); }
   </style>
 </head>
 <body>
@@ -374,8 +155,7 @@
             <path d="M34 28h10v16h16V28h10v34H60V52H44v10H34z" fill="#f8fafc" />
             <path d="M68 35l9 8 10-10v30H78V49l-6 5-4-4z" fill="#dc2626" />
             <path d="M34 24c16-6 36-3 53 10-15-7-34-8-53-5z" fill="#dc2626" />
-            <text x="60" y="88" text-anchor="middle" fill="#f8fafc"
-                  font-size="25" font-weight="900" font-family="Tahoma, system-ui, sans-serif">حكاية</text>
+            <text x="60" y="88" text-anchor="middle" fill="#f8fafc" font-size="25" font-weight="900" font-family="Tahoma, system-ui, sans-serif">حكاية</text>
             <line x1="22" y1="96" x2="98" y2="96" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round" />
           </svg>
         </div>
@@ -385,49 +165,31 @@
         </div>
       </div>
       <button class="primary" onclick="openModal('cartModal')">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-        </svg>
         <span>السلة (<span id="cartCount">0</span>)</span>
       </button>
     </div>
 
     <div class="search-wrap">
-      <span class="search-ico">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
-      </span>
+      <span class="search-ico">🔍</span>
       <input class="search-input" id="searchInput" placeholder="ابحث عن منتج، مصنف، أو مواصفات..." oninput="onSearchInput(this.value)" />
       <button class="search-clear" id="searchClear" style="display:none;" onclick="clearSearch()">✕</button>
     </div>
   </header>
 
-  <section class="hero-wrap">
-    <div class="hero-slider" id="heroSlider"></div>
-  </section>
+  <section class="hero-wrap"><div class="hero-slider" id="heroSlider"></div></section>
 
   <div class="active-filter-bar" id="activeFilterBar">
-    <div class="filter-pill">
-      <span class="filter-dot"></span>
-      <span id="activeFilterLabel"></span>
-    </div>
+    <div class="filter-pill"><span class="filter-dot"></span><span id="activeFilterLabel"></span></div>
     <button onclick="goHome()">عرض الكل</button>
   </div>
 
   <main class="feed" id="productsGrid"></main>
 
-  <div class="modal-backdrop" id="detailModal" onclick="backdropClose(event, 'detailModal')">
-    <div class="modal" id="detailContent"></div>
-  </div>
+  <div class="modal-backdrop" id="detailModal" onclick="backdropClose(event, 'detailModal')"><div class="modal" id="detailContent"></div></div>
 
   <div class="modal-backdrop" id="catsModal" onclick="backdropClose(event, 'catsModal')">
     <div class="cats-modal-card">
-      <div class="modal-head">
-        <h3>المصنفات</h3>
-        <button onclick="closeModal('catsModal')">إغلاق</button>
-      </div>
+      <div class="modal-head"><h3>المصنفات</h3><button onclick="closeModal('catsModal')">إغلاق</button></div>
       <div class="cats-split">
         <aside class="cats-sidebar" id="catsSidebar"></aside>
         <section class="cats-panel" id="catsPanel"></section>
@@ -437,42 +199,20 @@
 
   <div class="modal-backdrop" id="cartModal" onclick="backdropClose(event, 'cartModal')">
     <div class="modal">
-      <div class="modal-head">
-        <h3>سلة الطلبات</h3>
-        <button onclick="closeModal('cartModal')">إغلاق</button>
-      </div>
+      <div class="modal-head"><h3>سلة الطلبات</h3><button onclick="closeModal('cartModal')">إغلاق</button></div>
       <div id="cartList"></div>
-
-      <div class="field" style="margin-top:12px;">
-        <label>الاسم الثلاثي</label>
-        <input id="custName" placeholder="اكتب الاسم الثلاثي" />
-      </div>
-      <div class="field">
-        <label>العنوان بالتفصيل</label>
-        <input id="custAddress" placeholder="المحافظة / المدينة / الشارع / رقم العقار" />
-      </div>
-      <div class="field">
-        <label>رقم التواصل</label>
-        <input id="custPhone" type="tel" placeholder="01xxxxxxxxx" />
-      </div>
-
+      <div class="field" style="margin-top:12px;"><label>الاسم الثلاثي</label><input id="custName" /></div>
+      <div class="field"><label>العنوان بالتفصيل</label><input id="custAddress" /></div>
+      <div class="field"><label>رقم التواصل</label><input id="custPhone" type="tel" /></div>
       <div class="summary-box" id="cartSummary"></div>
-      <button class="wa-btn" style="width:100%; padding:13px; font-size:0.95rem;" onclick="checkoutWhatsApp()">
-        إرسال الطلب على واتساب (الاتفاق على الشحن هناك)
-      </button>
+      <button class="wa-btn" style="width:100%; padding:13px;" onclick="checkoutWhatsApp()">إرسال الطلب على واتساب</button>
     </div>
   </div>
 
   <div class="modal-backdrop" id="pinModal" onclick="backdropClose(event, 'pinModal')">
     <div class="modal">
-      <div class="modal-head">
-        <h3>دخول إدارة المتجر</h3>
-        <button onclick="closeModal('pinModal')">إغلاق</button>
-      </div>
-      <div class="field">
-        <label>الرقم السري الخاص بالمالك</label>
-        <input id="pinInput" type="password" inputmode="numeric" placeholder="أدخل الرقم السري" onkeydown="if(event.key==='Enter') verifyAdminPin()" />
-      </div>
+      <div class="modal-head"><h3>دخول الإدارة</h3><button onclick="closeModal('pinModal')">إغلاق</button></div>
+      <div class="field"><label>الرقم السري</label><input id="pinInput" type="password" onkeydown="if(event.key==='Enter') verifyAdminPin()" /></div>
       <button class="primary" style="width:100%; padding:12px;" onclick="verifyAdminPin()">فتح الإدارة</button>
     </div>
   </div>
@@ -480,22 +220,10 @@
   <div class="modal-backdrop" id="adminModal" onclick="backdropClose(event, 'adminModal')">
     <div class="modal">
       <div class="modal-head">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <div class="hm-badge" style="width:36px; height:36px;">
-            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="60" cy="60" r="58" fill="#0b0b0d" />
-              <path d="M34 28h10v16h16V28h10v34H60V52H44v10H34z" fill="#f8fafc" />
-              <path d="M68 35l9 8 10-10v30H78V49l-6 5-4-4z" fill="#dc2626" />
-              <path d="M34 24c16-6 36-3 53 10-15-7-34-8-53-5z" fill="#dc2626" />
-              <text x="60" y="88" text-anchor="middle" fill="#f8fafc"
-                    font-size="25" font-weight="900" font-family="Tahoma, system-ui, sans-serif">حكاية</text>
-              <line x1="22" y1="96" x2="98" y2="96" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round" />
-            </svg>
-          </div>
-          <h3>إدارة المتجر</h3>
-        </div>
+        <h3>إدارة المتجر</h3>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="save-btn" onclick="saveStoreExplicit()">حفظ المتجر</button>
+          <button class="save-btn" onclick="saveStoreExplicit()">حفظ محلي</button>
+          <button class="primary" onclick="exportProductsJson()">تصدير products.json</button>
           <button onclick="lockAdmin()">قفل</button>
           <button onclick="closeModal('adminModal')">إغلاق</button>
         </div>
@@ -505,30 +233,25 @@
         <button class="tab-btn active" id="tabProductsBtn" onclick="switchAdminTab('products')">المنتجات</button>
         <button class="tab-btn" id="tabHeroBtn" onclick="switchAdminTab('hero')">الحصريات</button>
         <button class="tab-btn" id="tabCategoriesBtn" onclick="switchAdminTab('categories')">صور المصنفات</button>
-        <button class="tab-btn" id="tabTrashBtn" onclick="switchAdminTab('trash')">سلة المهملات (<span id="trashCount">0</span>)</button>
+        <button class="tab-btn" id="tabTrashBtn" onclick="switchAdminTab('trash')">المهملات (<span id="trashCount">0</span>)</button>
         <button class="tab-btn" id="tabSettingsBtn" onclick="switchAdminTab('settings')">الإعدادات</button>
       </div>
 
       <div id="adminTabProducts">
-        <div class="edit-banner" id="editBanner">
-          <span id="editBannerText">وضع تعديل منتج</span>
-          <button type="button" onclick="cancelEditProduct()">إلغاء التعديل</button>
-        </div>
+        <div class="edit-banner" id="editBanner"><span id="editBannerText"></span><button type="button" onclick="cancelEditProduct()">إلغاء</button></div>
         <div class="field"><label>اسم المنتج</label><input id="pTitle" /></div>
         <div class="field"><label>السعر (ج.م)</label><input id="pPrice" type="number" /></div>
         <div class="field"><label>المصنف</label><select id="pCat"></select></div>
         <div class="field">
-          <label>صور المنتج من جهازك</label>
+          <label>صور من الجهاز</label>
           <input id="pFiles" type="file" accept="image/*" multiple style="display:none;" onchange="onFilesPicked(this)" />
-          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <button type="button" class="primary" onclick="document.getElementById('pFiles').click()">اختر صور</button>
-            <span id="pFilesName" style="font-size:0.78rem; color:var(--muted);">لم يتم اختيار صور</span>
-          </div>
+          <button type="button" class="primary" onclick="document.getElementById('pFiles').click()">اختر صور</button>
+          <span id="pFilesName" style="font-size:0.78rem; color:var(--muted);">لم يتم اختيار صور</span>
           <div class="preview-strip" id="pPreviewStrip"></div>
         </div>
-        <div class="field"><label>روابط صور إضافية (كل رابط في سطر)</label><textarea id="pImgs" rows="2"></textarea></div>
-        <div class="field"><label>المميزات (كل ميزة في سطر)</label><textarea id="pFeatures" rows="3"></textarea></div>
-        <div class="field"><label>المواصفات (مفتاح: قيمة في كل سطر)</label><textarea id="pSpecs" rows="3"></textarea></div>
+        <div class="field"><label>روابط صور إضافية</label><textarea id="pImgs" rows="2"></textarea></div>
+        <div class="field"><label>المميزات</label><textarea id="pFeatures" rows="3"></textarea></div>
+        <div class="field"><label>المواصفات</label><textarea id="pSpecs" rows="3"></textarea></div>
         <div class="field"><label>الوصف</label><textarea id="pDesc" rows="2"></textarea></div>
         <button class="wa-btn" id="saveProductBtn" onclick="saveProduct()">إضافة المنتج</button>
         <hr style="border:0; border-top:1px solid var(--line); margin:16px 0;" />
@@ -536,742 +259,54 @@
       </div>
 
       <div id="adminTabHero" style="display:none;">
-        <div class="edit-banner" id="heroEditBanner">
-          <span id="heroEditBannerText">وضع تعديل بانر</span>
-          <button type="button" onclick="cancelEditHero()">إلغاء التعديل</button>
-        </div>
-        <div class="field"><label>الشارة (مثال: حصري HM / وصل حديثاً)</label><input id="hTag" placeholder="حصري HM" /></div>
-        <div class="field"><label>العنوان</label><input id="hTitle" placeholder="إصدارات صوتيات وصبات جديدة" /></div>
-        <div class="field"><label>الوصف القصير</label><input id="hSub" placeholder="قوة صوت وتصميم عصري متوفر الآن" /></div>
-        <div class="field"><label>المصنف المرتبط عند الضغط</label><select id="hCat"></select></div>
+        <div class="edit-banner" id="heroEditBanner"><span id="heroEditBannerText"></span><button type="button" onclick="cancelEditHero()">إلغاء</button></div>
+        <div class="field"><label>الشارة</label><input id="hTag" /></div>
+        <div class="field"><label>العنوان</label><input id="hTitle" /></div>
+        <div class="field"><label>الوصف</label><input id="hSub" /></div>
+        <div class="field"><label>المصنف</label><select id="hCat"></select></div>
         <div class="field">
-          <label>صورة البانر من جهازك</label>
+          <label>صورة البانر</label>
           <input id="hFile" type="file" accept="image/*" style="display:none;" onchange="onHeroFilePicked(this)" />
-          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <button type="button" class="primary" onclick="document.getElementById('hFile').click()">اختر صورة</button>
-            <span id="hFileName" style="font-size:0.78rem; color:var(--muted);">لم يتم اختيار صورة</span>
-          </div>
+          <button type="button" class="primary" onclick="document.getElementById('hFile').click()">اختر صورة</button>
+          <span id="hFileName" style="font-size:0.78rem; color:var(--muted);">لم يتم اختيار صورة</span>
           <div class="preview-strip" id="hPreviewStrip"></div>
         </div>
-        <div class="field"><label>أو رابط صورة للبانر</label><input id="hImg" placeholder="https://..." /></div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <div class="field"><label>أو رابط صورة</label><input id="hImg" /></div>
+        <div style="display:flex; gap:8px;">
           <button class="wa-btn" id="saveHeroBtn" onclick="saveHeroSlide()">إضافة بانر</button>
-          <button type="button" onclick="resetHeroSlides()">استعادة الافتراضي</button>
+          <button type="button" onclick="resetHeroSlides()">استعادة</button>
         </div>
         <hr style="border:0; border-top:1px solid var(--line); margin:16px 0;" />
         <div id="adminHeroList"></div>
       </div>
 
       <div id="adminTabCategories" style="display:none;">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-          <p style="font-size:0.82rem; color:var(--muted); margin:0; flex:1;">
-            عدّل الصورة الخارجية لكل مصنف من جهازك أو حط رابط صورة، ولما العميل يضغط عليه هيلاقي كل منتجاته.
-          </p>
-          <button type="button" onclick="resetCategoryImages()">استعادة الصور الافتراضية</button>
+        <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:10px;">
+          <p style="font-size:0.82rem; color:var(--muted); margin:0;">عدّل صور المصنفات.</p>
+          <button type="button" onclick="resetCategoryImages()">استعادة</button>
         </div>
         <div id="adminCategoriesList"></div>
       </div>
 
-      <div id="adminTabTrash" style="display:none;">
-        <p style="font-size:0.8rem; color:var(--muted); margin-top:0;">يُحذف تلقائياً بعد 30 يوماً.</p>
-        <div id="trashList"></div>
-      </div>
+      <div id="adminTabTrash" style="display:none;"><div id="trashList"></div></div>
 
       <div id="adminTabSettings" style="display:none;">
-        <div class="field"><label>رقم واتساب (مع كود الدولة مثل 2010...)</label><input id="cfgWa" /></div>
-        <button class="save-btn" onclick="saveConfigAndStore()">حفظ الإعدادات</button>
-        <button class="danger" onclick="resetStore()">إعادة ضبط المتجر</button>
+        <div class="field"><label>رقم واتساب</label><input id="cfgWa" /></div>
+        <button class="save-btn" onclick="saveConfigAndStore()">حفظ</button>
+        <button class="danger" onclick="resetStore()">مزامنة مع products.json</button>
       </div>
     </div>
   </div>
 
   <nav class="bottom-nav">
-    <button class="nav-item active" id="navHome" onclick="goHome()">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-      </svg>
-      <span>الرئيسية</span>
-    </button>
-    <button class="nav-item" id="navCats" onclick="openCatsModal()">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
-        <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
-      </svg>
-      <span>مصنفات</span>
-    </button>
-    <a class="nav-item" id="navSupport" href="#" target="_blank" rel="noopener" style="text-decoration:none;">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-      </svg>
-      <span>الدعم الفني</span>
-    </a>
+    <button class="nav-item active" id="navHome" onclick="goHome()"><span>الرئيسية</span></button>
+    <button class="nav-item" id="navCats" onclick="openCatsModal()"><span>مصنفات</span></button>
+    <a class="nav-item" id="navSupport" href="#" target="_blank" rel="noopener" style="text-decoration:none;"><span>الدعم الفني</span></a>
   </nav>
 
-  <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="واتساب">
-    <svg width="28" height="28" viewBox="0 0 32 32" fill="currentColor">
-      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.67-1.72A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.54 18.42c-.32.9-1.85 1.72-2.58 1.83-.66.1-1.5.14-2.43-.15-.56-.18-1.28-.42-2.2-.82-3.87-1.67-6.4-5.57-6.6-5.83-.2-.26-1.58-2.1-1.58-4 0-1.9 1-2.83 1.35-3.22.35-.39.77-.49 1.03-.49.26 0 .52 0 .75.01.24.01.56-.09.88.67.32.78 1.1 2.68 1.2 2.88.1.2.16.43.03.69-.13.26-.2.42-.39.65-.2.23-.41.51-.59.69-.2.2-.4.41-.17.8.23.39 1.02 1.68 2.19 2.72 1.5 1.34 2.77 1.76 3.16 1.96.39.2.62.16.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.33.88-.2.36.13 2.29 1.08 2.68 1.28.39.2.65.29.75.46.1.16.1.95-.22 1.85z"/>
-    </svg>
-  </a>
-
+  <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener">WA</a>
   <div class="toast" id="toast"></div>
 
-  <script>
-    const ADMIN_PIN = "2026";
-    const TRASH_TTL_MS = 30 * 24 * 60 * 60 * 1000;
-    const CATEGORIES = [
-      "شواحن وكابلات", "صبات كهرباء", "صبات شحن",
-      "الراديوهات", "أدوات تصوير", "جيمينج",
-      "بلايستيشن", "شنط", "باور بانك", "سماعات", "إكسسوارات"
-    ];
-    const SUB_CATEGORIES = {
-      "شواحن وكابلات": ["شواحن سريعة", "كابلات Type-C", "كابلات Lightning"],
-      "صبات كهرباء": ["صبات غرف", "صبات بصوت جهير", "صبات تحكم كامل"],
-      "صبات شحن": ["صبات محمولة", "صبات بلوتوث", "صبات رحلات"],
-      "الراديوهات": ["راديو FM/AM", "راديو بشحن", "راديو كلاسيكي"],
-      "أدوات تصوير": ["حوامل 360°", "ترايبود", "إضاءة تصوير"],
-      "جيمينج": ["ماوس وكيبورد", "إكسسوارات RGB", "حوامل تحكم"],
-      "بلايستيشن": ["أذرع تحكم", "قواعد شحن", "إكسسوارات PS4/PS5"],
-      "شنط": ["شنط لابتوب", "شنط سفر", "منظمات إكسسوار"],
-      "باور بانك": ["10000mAh", "20000mAh", "شحن سريع"],
-      "سماعات": ["سماعات رأس", "سماعات بلوتوث", "سماعات ألعاب"],
-      "إكسسوارات": ["قواعد موبايل", "محولات", "حافظات"]
-    };
-    const DEFAULT_HERO_SLIDES = [
-      { id: 101, tag: "حصري HM", title: "إصدارات صوتيات وصبات جديدة", sub: "قوة صوت وتصميم عصري متوفر الآن", cat: "صبات كهرباء", img: "https://placehold.co/900x400/3f2328/f8fafc?text=HM+Exclusive+Audio" },
-      { id: 102, tag: "وصل حديثاً", title: "أدوات تصوير وجيمينج", sub: "تجهيزات كاملة للمحتوى والألعاب", cat: "أدوات تصوير", img: "https://placehold.co/900x400/5a1d24/fee2e2?text=New+Arrivals+HM" },
-      { id: 103, tag: "الأكثر طلباً", title: "شواحن سريعة وباور بانك", sub: "اعتمادية يومية بأفضل سعر", cat: "شواحن وكابلات", img: "https://placehold.co/900x400/2d2429/f8fafc?text=Fast+Power+HM" }
-    ];
-    const DEFAULT_CATEGORY_IMAGES = {
-      "شواحن وكابلات": "https://placehold.co/900x420/3f2328/f8fafc?text=Chargers+%26+Cables",
-      "صبات كهرباء": "https://placehold.co/900x420/2d2429/f8fafc?text=AC+Speakers",
-      "صبات شحن": "https://placehold.co/900x420/4a252b/f8fafc?text=Portable+Speakers",
-      "الراديوهات": "https://placehold.co/900x420/36282c/f8fafc?text=Radios",
-      "أدوات تصوير": "https://placehold.co/900x420/2b2629/f8fafc?text=Photography+Gear",
-      "جيمينج": "https://placehold.co/900x420/5a1d24/fee2e2?text=Gaming",
-      "بلايستيشن": "https://placehold.co/900x420/2e262b/f8fafc?text=PlayStation",
-      "شنط": "https://placehold.co/900x420/3d2a30/f8fafc?text=Bags",
-      "باور بانك": "https://placehold.co/900x420/33252a/f8fafc?text=Power+Banks",
-      "سماعات": "https://placehold.co/900x420/2a2529/f8fafc?text=Headsets",
-      "إكسسوارات": "https://placehold.co/900x420/44262c/f8fafc?text=Accessories"
-    };
-    const KEY = "hykaya_store_hm_v8";
-    const DEFAULT_DATA = {
-      config: { whatsapp: "201000000000" },
-      heroSlides: DEFAULT_HERO_SLIDES.map(s => ({ ...s })),
-      categoryImages: { ...DEFAULT_CATEGORY_IMAGES },
-      products: [
-        { id: 1, title: "شاحن سريع 65W", price: 550, category: "شواحن وكابلات", images: ["https://placehold.co/900x520/f4f1f1/141418?text=Charger+1", "https://placehold.co/900x520/ece6e6/141418?text=Charger+2"], features: ["شحن سريع آمن", "حماية من الحرارة"], specs: { "القدرة": "65W", "المنافذ": "USB-C + USB-A" }, desc: "شاحن عملي متوافق مع أغلب الهواتف الحديثة." },
-        { id: 2, title: "كابل Type-C مضفر", price: 220, category: "شواحن وكابلات", images: ["https://placehold.co/900x520/f4f1f1/141418?text=Cable"], features: ["مقاوم للقطع", "نقل بيانات سريع"], specs: { "الطول": "1.2 متر", "الخامة": "نايلون مضفر" }, desc: "كابل متين للاستخدام اليومي." },
-        { id: 3, title: "صب كهرباء صوت قوي", price: 1450, category: "صبات كهرباء", images: ["https://placehold.co/900x520/f4f1f1/141418?text=Speaker"], features: ["بيس عميق", "تحكم كامل في الصوت"], specs: { "التشغيل": "كهرباء", "الاستخدام": "غرف وجلسات" }, desc: "مناسب للغرف والجلسات." },
-        { id: 4, title: "صب شحن محمول", price: 1150, category: "صبات شحن", images: ["https://placehold.co/900x520/f4f1f1/141418?text=Portable"], features: ["بطارية مدمجة", "بلوتوث مستقر"], specs: { "الاتصال": "Bluetooth", "الحمل": "سهل التنقل" }, desc: "سهل الحمل في الرحلات." },
-        { id: 5, title: "ذراع بلايستيشن لاسلكي", price: 1850, category: "بلايستيشن", images: ["https://placehold.co/900x520/f4f1f1/141418?text=PS"], features: ["استجابة سريعة", "اهتزاز واقعي"], specs: { "الاتصال": "لاسلكي", "التوافق": "PS4 / PS5" }, desc: "أداء ممتاز للألعاب التنافسية." },
-        { id: 6, title: "شنطة لابتوب وإكسسوارات", price: 690, category: "شنط", images: ["https://placehold.co/900x520/f4f1f1/141418?text=Bag"], features: ["مقاومة للرذاذ", "جيوب منظمة"], specs: { "المقاس": "حتى 15.6 بوصة", "البطانة": "مضادة للصدمات" }, desc: "تحمي أجهزتك أثناء التنقل." },
-        { id: 7, title: "باور بانك 20000mAh", price: 1250, category: "باور بانك", images: ["https://placehold.co/900x520/f4f1f1/141418?text=PowerBank"], features: ["يشحن أكثر من مرة", "منافذ متعددة"], specs: { "السعة": "20000mAh", "الشحن": "سريع" }, desc: "رفيقك في السفر واليوم الطويل." },
-        { id: 8, title: "سماعة رأس عازلة", price: 950, category: "سماعات", images: ["https://placehold.co/900x520/f4f1f1/141418?text=Headset"], features: ["وسائد مريحة", "مايك واضح"], specs: { "النوع": "Over-Ear", "الاستخدام": "مكالمات وموسيقى" }, desc: "مناسبة للمكالمات والموسيقى." }
-      ],
-      trash: [], deletedIds: [], cart: []
-    };
-
-    let activeCat = null, selectedSidebarCat = CATEGORIES[0], searchQuery = "", editingProductId = null, editingHeroId = null;
-    let pickedImages = [], pickedHeroImage = "";
-    let currentGallery = { images: [], idx: 0 };
-    let adminUnlocked = sessionStorage.getItem("hykaya_admin_ok") === "1";
-    let state = loadState(), _taps = 0, _tapTimer = null;
-
-    const revealObserver = ("IntersectionObserver" in window)
-      ? new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const delay = Math.min(Number(entry.target.dataset.stagger || 0) * 55, 280);
-              entry.target.style.transitionDelay = `${delay}ms`;
-              entry.target.classList.add("in-view");
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.08, rootMargin: "0px 0px 40px 0px" })
-      : null;
-
-    function observeCards() {
-      const cards = document.querySelectorAll("#productsGrid .card");
-      cards.forEach((card, i) => {
-        card.dataset.stagger = String(i % 4);
-        if (!revealObserver) { card.classList.add("in-view"); return; }
-        revealObserver.observe(card);
-      });
-    }
-
-    function cloneDefault() { return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
-    function purgeExpiredTrash() {
-      const now = Date.now();
-      state.trash = (state.trash || []).filter(item => (now - (item.deletedAt || now)) < TRASH_TTL_MS);
-    }
-    function loadState() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(KEY));
-        const deletedIds = Array.isArray(raw?.deletedIds) ? raw.deletedIds : [];
-        const base = Array.isArray(raw?.products) ? raw.products : cloneDefault().products;
-        const products = base.filter(p => !deletedIds.includes(p.id)).map(p => ({
-          ...p, images: Array.isArray(p.images) && p.images.length ? p.images : [p.image || "https://placehold.co/900x520/f4f1f1/141418?text=hykaya"]
-        }));
-        const heroSlides = Array.isArray(raw?.heroSlides) && raw.heroSlides.length
-          ? raw.heroSlides
-          : DEFAULT_HERO_SLIDES.map(s => ({ ...s }));
-        const categoryImages = { ...DEFAULT_CATEGORY_IMAGES, ...(raw?.categoryImages || {}) };
-        return {
-          config: { ...DEFAULT_DATA.config, ...(raw?.config || {}) },
-          heroSlides,
-          categoryImages,
-          products,
-          trash: Array.isArray(raw?.trash) ? raw.trash : [],
-          deletedIds,
-          cart: Array.isArray(raw?.cart) ? raw.cart : []
-        };
-      } catch { return cloneDefault(); }
-    }
-    function saveState() { purgeExpiredTrash(); localStorage.setItem(KEY, JSON.stringify(state)); }
-    function saveStoreExplicit() { saveState(); toast("تم حفظ المتجر"); }
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg; el.style.display = "none";
-      void el.offsetWidth;
-      el.style.display = "block";
-      clearTimeout(window._t); window._t = setTimeout(() => (el.style.display = "none"), 1800);
-    }
-    function openModal(id) {
-      if (id === "cartModal") { renderCart(); renderCartSummary(); }
-      if (id === "catsModal") { renderCatsSplit(); }
-      document.getElementById(id).classList.add("open");
-    }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-    function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
-
-    function brandTap() {
-      _taps++; clearTimeout(_tapTimer);
-      _tapTimer = setTimeout(() => (_taps = 0), 1200);
-      if (_taps >= 5) { _taps = 0; openAdminGate(); }
-    }
-    function openAdminGate() {
-      if (adminUnlocked) { refreshAdminUI(); openModal("adminModal"); return; }
-      document.getElementById("pinInput").value = ""; openModal("pinModal");
-    }
-    function verifyAdminPin() {
-      if (document.getElementById("pinInput").value.trim() !== ADMIN_PIN) return toast("الرقم السري غير صحيح");
-      adminUnlocked = true; sessionStorage.setItem("hykaya_admin_ok", "1");
-      closeModal("pinModal"); refreshAdminUI(); openModal("adminModal"); toast("تم فتح الإدارة");
-    }
-    function lockAdmin() { adminUnlocked = false; sessionStorage.removeItem("hykaya_admin_ok"); cancelEditProduct(); cancelEditHero(); closeModal("adminModal"); }
-
-    function onSearchInput(v) {
-      searchQuery = v.trim().toLowerCase();
-      document.getElementById("searchClear").style.display = searchQuery ? "block" : "none";
-      renderProducts();
-    }
-    function clearSearch() { document.getElementById("searchInput").value = ""; onSearchInput(""); }
-
-    function renderHeroSlider() {
-      const wrap = document.querySelector(".hero-wrap");
-      const list = state.heroSlides || [];
-      wrap.style.display = list.length ? "block" : "none";
-      document.getElementById("heroSlider").innerHTML = list.map(s => `
-        <article class="hero-slide" onclick="selectCat('${s.cat}')">
-          <img src="${s.img}" alt="${s.title}" onerror="this.src='${DEFAULT_HERO_SLIDES[0].img}'" />
-          <div class="hero-overlay">
-            <span class="hero-tag">${s.tag || "حصري HM"}</span>
-            <h4 class="hero-title">${s.title}</h4>
-            <p class="hero-sub">${s.sub || ""}</p>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function goHome() {
-      activeCat = null; clearSearch(); updateFilterBar(); renderProducts();
-      document.getElementById("navHome").classList.add("active");
-      document.getElementById("navCats").classList.remove("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-    function openCatsModal() {
-      document.getElementById("navHome").classList.remove("active");
-      document.getElementById("navCats").classList.add("active");
-      openModal("catsModal");
-    }
-    function renderCatsSplit() {
-      if (!CATEGORIES.includes(selectedSidebarCat)) selectedSidebarCat = CATEGORIES[0];
-      document.getElementById("catsSidebar").innerHTML = CATEGORIES.map(cat =>
-        `<button type="button" class="cats-tab ${cat === selectedSidebarCat ? "active" : ""}" onclick="selectSidebarCat('${cat}')">${cat}</button>`
-      ).join("");
-      renderCatsPanel(selectedSidebarCat);
-    }
-    function selectSidebarCat(cat) { selectedSidebarCat = cat; renderCatsSplit(); }
-    function renderCatsPanel(cat) {
-      const cover = state.categoryImages[cat] || DEFAULT_CATEGORY_IMAGES[cat];
-      const count = state.products.filter(p => p.category === cat).length;
-      const subs = SUB_CATEGORIES[cat] || [];
-      const panel = document.getElementById("catsPanel");
-      panel.style.animation = "none";
-      void panel.offsetWidth;
-      panel.style.animation = "";
-      panel.innerHTML = `
-        <div class="cat-banner">
-          <img src="${cover}" alt="${cat}" onerror="this.src='${DEFAULT_CATEGORY_IMAGES[cat]}'" />
-          <div class="cat-banner-overlay">
-            <div>
-              <div style="font-size:1.08rem; font-weight:900;">${cat}</div>
-              <div style="font-size:0.78rem; color:#fee2e2;">${count} منتج متاح</div>
-            </div>
-            <button type="button" class="primary" onclick="selectCat('${cat}'); closeModal('catsModal');">عرض الكل</button>
-          </div>
-        </div>
-        <div class="sub-group">
-          <div class="sub-group-head"><span>أنواع داخل ${cat}</span><span>⌄</span></div>
-          <div class="sub-links">
-            ${subs.map(sub => `<button type="button" class="sub-chip" onclick="filterBySub('${cat}', '${sub}')">${sub}</button>`).join("")}
-          </div>
-        </div>
-      `;
-    }
-    function filterBySub(cat, sub) {
-      activeCat = cat;
-      document.getElementById("searchInput").value = sub;
-      searchQuery = sub.toLowerCase();
-      document.getElementById("searchClear").style.display = "block";
-      updateFilterBar(); renderProducts(); closeModal("catsModal");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function updateFilterBar() {
-      const bar = document.getElementById("activeFilterBar");
-      if (activeCat) {
-        bar.classList.add("show");
-        document.getElementById("activeFilterLabel").textContent = `المصنف: ${activeCat}`;
-      } else {
-        bar.classList.remove("show");
-      }
-    }
-    function renderCatSelects() {
-      const opts = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join("");
-      document.getElementById("pCat").innerHTML = opts;
-      document.getElementById("hCat").innerHTML = opts;
-    }
-    function selectCat(cat) {
-      activeCat = cat; selectedSidebarCat = cat;
-      updateFilterBar(); renderProducts();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function renderProducts() {
-      const list = state.products.filter(p => {
-        const matchCat = !activeCat || p.category === activeCat;
-        const hay = `${p.title} ${p.category} ${p.desc || ""} ${(p.features || []).join(" ")}`.toLowerCase();
-        return matchCat && (!searchQuery || hay.includes(searchQuery));
-      });
-      document.getElementById("productsGrid").innerHTML = list.length ? list.map(p => {
-        const imgs = p.images || [p.image];
-        return `
-          <article class="card">
-            <div class="card-media" onclick="openDetail(${p.id})">
-              <img src="${imgs[0]}" alt="${p.title}" onerror="this.src='https://placehold.co/900x520/f4f1f1/141418?text=hykaya'" />
-              ${imgs.length > 1 ? `<span class="photo-badge">${imgs.length} صور</span>` : ""}
-            </div>
-            <div class="card-body">
-              <div class="cat-tag">${p.category}</div>
-              <div class="title" onclick="openDetail(${p.id})">${p.title}</div>
-              <div class="price">${Number(p.price).toLocaleString("ar-EG")} ج.م</div>
-              <div class="card-foot">
-                <button class="primary" onclick="addToCart(${p.id})">أضف</button>
-                <button onclick="openDetail(${p.id})">عرض</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("") : `<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:28px;">لا توجد منتجات مطابقة.</p>`;
-      observeCards();
-    }
-
-    function openDetail(id) {
-      const p = state.products.find(x => x.id === id);
-      if (!p) return;
-      currentGallery = { images: p.images || [p.image], idx: 0 };
-      const feats = (p.features || []).map(f => `<li>${f}</li>`).join("");
-      const specsRows = Object.entries(p.specs || {}).map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
-      document.getElementById("detailContent").innerHTML = `
-        <div class="modal-head"><h3>${p.title}</h3><button onclick="closeModal('detailModal')">إغلاق</button></div>
-        <div class="gallery-stage">
-          <img id="galMainImg" src="${currentGallery.images[0]}" alt="${p.title}" />
-          ${currentGallery.images.length > 1 ? `
-            <button type="button" class="gal-nav gal-prev" onclick="moveGallery(-1)">›</button>
-            <button type="button" class="gal-nav gal-next" onclick="moveGallery(1)">‹</button>
-          ` : ""}
-        </div>
-        <div class="thumbs" id="galThumbs">
-          ${currentGallery.images.map((src, i) => `<img src="${src}" class="${i === 0 ? "active" : ""}" onclick="setGallery(${i})" />`).join("")}
-        </div>
-        <p class="price" style="font-size:1.2rem; margin:12px 0 4px;">${Number(p.price).toLocaleString("ar-EG")} ج.م • <span style="color:var(--muted); font-size:0.86rem;">${p.category}</span></p>
-        <p style="font-size:0.9rem; color:#334155; line-height:1.6;">${p.desc || ""}</p>
-        ${feats ? `<strong>المميزات:</strong><ul class="features">${feats}</ul>` : ""}
-        ${specsRows ? `<strong>المواصفات:</strong><table class="spec-table">${specsRows}</table>` : ""}
-        <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
-          <button class="primary" style="flex:1; padding:12px;" onclick="addToCart(${p.id}); closeModal('detailModal');">أضف إلى السلة</button>
-        </div>
-      `;
-      openModal("detailModal");
-    }
-    function setGallery(idx) {
-      const imgs = currentGallery.images;
-      currentGallery.idx = (idx + imgs.length) % imgs.length;
-      const mainImg = document.getElementById("galMainImg");
-      mainImg.classList.remove("swapping");
-      void mainImg.offsetWidth;
-      mainImg.src = imgs[currentGallery.idx];
-      mainImg.classList.add("swapping");
-      document.querySelectorAll("#galThumbs img").forEach((el, i) => el.classList.toggle("active", i === currentGallery.idx));
-    }
-    function moveGallery(delta) { setGallery(currentGallery.idx + delta); }
-
-    function addToCart(id) {
-      const item = state.cart.find(i => i.id === id);
-      if (item) item.qty += 1; else state.cart.push({ id, qty: 1 });
-      saveState(); updateCartBadge(true); toast("تمت الإضافة للسلة");
-    }
-    function changeQty(id, delta) {
-      const idx = state.cart.findIndex(i => i.id === id);
-      if (idx === -1) return;
-      state.cart[idx].qty += delta;
-      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
-      saveState(); updateCartBadge(true); renderCart(); renderCartSummary();
-    }
-    function updateCartBadge(animate = false) {
-      const el = document.getElementById("cartCount");
-      el.textContent = state.cart.reduce((s, i) => s + i.qty, 0);
-      if (animate) {
-        el.classList.remove("cart-pop");
-        void el.offsetWidth;
-        el.classList.add("cart-pop");
-      }
-    }
-    function getSubtotal() {
-      return state.cart.reduce((sum, item) => {
-        const p = state.products.find(x => x.id === item.id);
-        return sum + (p ? p.price * item.qty : 0);
-      }, 0);
-    }
-    function renderCart() {
-      const box = document.getElementById("cartList");
-      if (!state.cart.length) { box.innerHTML = `<p style="color:var(--muted);">السلة فارغة.</p>`; return; }
-      box.innerHTML = state.cart.map(item => {
-        const p = state.products.find(x => x.id === item.id);
-        if (!p) return "";
-        return `<div class="cart-row"><div><strong>${p.title}</strong><br><span style="color:var(--muted); font-size:0.78rem;">${(p.price * item.qty).toLocaleString("ar-EG")} ج.م</span></div><div class="qty-box"><button onclick="changeQty(${p.id}, -1)">-</button><span>${item.qty}</span><button onclick="changeQty(${p.id}, 1)">+</button></div></div>`;
-      }).join("");
-    }
-    function renderCartSummary() {
-      document.getElementById("cartSummary").innerHTML = `<span>إجمالي المنتجات</span><strong>${getSubtotal().toLocaleString("ar-EG")} ج.م</strong>`;
-    }
-    function checkoutWhatsApp() {
-      if (!state.cart.length) return toast("أضف منتجاً أولاً");
-      const name = document.getElementById("custName").value.trim();
-      const address = document.getElementById("custAddress").value.trim();
-      const phone = document.getElementById("custPhone").value.trim();
-      if (!name || !address || !phone) return toast("أكمل الاسم الثلاثي والعنوان ورقم التواصل");
-      const itemsText = state.cart.map(item => {
-        const p = state.products.find(x => x.id === item.id);
-        return p ? `- ${p.title} × ${item.qty} = ${p.price * item.qty} ج.م` : "";
-      }).filter(Boolean).join("\n");
-      const msg = [
-        "طلب جديد - hykaya store (HM)",
-        `الاسم الثلاثي: ${name}`, `العنوان: ${address}`, `رقم التواصل: ${phone}`,
-        "المنتجات:", itemsText, `الإجمالي: ${getSubtotal()} ج.م`,
-        "ملاحظة: الاتفاق على الشحن يتم على واتساب."
-      ].join("\n");
-      window.open(`https://wa.me/${state.config.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
-
-    function switchAdminTab(tab) {
-      ["products", "hero", "categories", "trash", "settings"].forEach(t => {
-        const cap = t[0].toUpperCase() + t.slice(1);
-        const panel = document.getElementById("adminTab" + cap);
-        const active = t === tab;
-        panel.style.display = active ? "block" : "none";
-        if (active) { panel.style.animation = "fadeSlideUp 0.22s var(--ease-out)"; }
-        document.getElementById("tab" + cap + "Btn").classList.toggle("active", active);
-      });
-    }
-    function refreshAdminUI() {
-      document.getElementById("cfgWa").value = state.config.whatsapp;
-      renderAdminProducts(); renderAdminHero(); renderAdminCategories(); renderTrash();
-    }
-    function saveConfigAndStore() {
-      if (!adminUnlocked) return;
-      state.config.whatsapp = document.getElementById("cfgWa").value.replace(/\D/g, "") || DEFAULT_DATA.config.whatsapp;
-      saveState(); syncWaFloat(); toast("تم حفظ الإعدادات");
-    }
-    function resetStore() {
-      if (!adminUnlocked) return;
-      const kept = [...state.deletedIds];
-      state = cloneDefault(); state.deletedIds = kept;
-      state.products = state.products.filter(p => !kept.includes(p.id));
-      cancelEditProduct(); cancelEditHero(); saveState(); renderHeroSlider(); renderProducts(); refreshAdminUI(); updateCartBadge(); syncWaFloat();
-      toast("تمت إعادة الضبط مع الحفاظ على المحذوفات");
-    }
-    function compressImage(file, maxW = 900, quality = 0.74) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxW / img.width);
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
-            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.onerror = reject; img.src = reader.result;
-        };
-        reader.onerror = reject; reader.readAsDataURL(file);
-      });
-    }
-    async function onFilesPicked(input) {
-      pickedImages = [];
-      const files = Array.from(input.files || []);
-      document.getElementById("pFilesName").textContent = files.length ? `${files.length} صورة مختارة` : "لم يتم اختيار صور";
-      for (const f of files.slice(0, 6)) { try { pickedImages.push(await compressImage(f)); } catch {} }
-      document.getElementById("pPreviewStrip").innerHTML = pickedImages.map(src => `<img src="${src}" />`).join("");
-    }
-    async function onHeroFilePicked(input) {
-      pickedHeroImage = "";
-      const file = input.files && input.files[0];
-      if (!file) return;
-      try {
-        pickedHeroImage = await compressImage(file, 960, 0.76);
-        document.getElementById("hFileName").textContent = file.name;
-        document.getElementById("hPreviewStrip").innerHTML = `<img src="${pickedHeroImage}" />`;
-      } catch { toast("تعذر قراءة الصورة"); }
-    }
-    function startEditHero(id) {
-      if (!adminUnlocked) return;
-      const s = state.heroSlides.find(x => x.id === id);
-      if (!s) return;
-      switchAdminTab("hero"); editingHeroId = id; pickedHeroImage = "";
-      document.getElementById("hTag").value = s.tag || "";
-      document.getElementById("hTitle").value = s.title || "";
-      document.getElementById("hSub").value = s.sub || "";
-      document.getElementById("hCat").value = s.cat || CATEGORIES[0];
-      document.getElementById("hImg").value = (s.img || "").startsWith("data:") ? "" : (s.img || "");
-      document.getElementById("hFile").value = "";
-      document.getElementById("hFileName").textContent = "الصورة الحالية محفوظة";
-      document.getElementById("hPreviewStrip").innerHTML = s.img ? `<img src="${s.img}" />` : "";
-      document.getElementById("heroEditBanner").style.display = "flex";
-      document.getElementById("heroEditBannerText").textContent = `تعديل بانر: ${s.title}`;
-      document.getElementById("saveHeroBtn").textContent = "حفظ التعديلات";
-    }
-    function cancelEditHero() {
-      editingHeroId = null; pickedHeroImage = "";
-      document.getElementById("heroEditBanner").style.display = "none";
-      document.getElementById("saveHeroBtn").textContent = "إضافة بانر";
-      ["hTag","hTitle","hSub","hImg"].forEach(id => (document.getElementById(id).value = ""));
-      document.getElementById("hFile").value = "";
-      document.getElementById("hFileName").textContent = "لم يتم اختيار صورة";
-      document.getElementById("hPreviewStrip").innerHTML = "";
-    }
-    function saveHeroSlide() {
-      if (!adminUnlocked) return;
-      const title = document.getElementById("hTitle").value.trim();
-      if (!title) return toast("اكتب عنوان البانر");
-      const tag = document.getElementById("hTag").value.trim() || "حصري HM";
-      const sub = document.getElementById("hSub").value.trim();
-      const cat = document.getElementById("hCat").value;
-      const urlVal = document.getElementById("hImg").value.trim();
-      const existing = editingHeroId ? state.heroSlides.find(x => x.id === editingHeroId) : null;
-      const img = pickedHeroImage || urlVal || existing?.img || DEFAULT_HERO_SLIDES[0].img;
-      const payload = { tag, title, sub, cat, img };
-      if (existing) { Object.assign(existing, payload); toast("تم تعديل البانر"); }
-      else { state.heroSlides.unshift({ id: Date.now(), ...payload }); toast("تمت إضافة البانر"); }
-      saveState(); renderHeroSlider(); renderAdminHero(); cancelEditHero();
-    }
-    function deleteHeroSlide(id) {
-      if (!adminUnlocked) return;
-      state.heroSlides = state.heroSlides.filter(x => x.id !== id);
-      if (editingHeroId === id) cancelEditHero();
-      saveState(); renderHeroSlider(); renderAdminHero(); toast("تم حذف البانر");
-    }
-    function resetHeroSlides() {
-      if (!adminUnlocked) return;
-      state.heroSlides = DEFAULT_HERO_SLIDES.map(s => ({ ...s }));
-      cancelEditHero(); saveState(); renderHeroSlider(); renderAdminHero(); toast("تمت استعادة بانرات الحصريات");
-    }
-    function renderAdminHero() {
-      const box = document.getElementById("adminHeroList");
-      if (!state.heroSlides.length) { box.innerHTML = `<p style="color:var(--muted);">لا توجد بانرات حالياً.</p>`; return; }
-      box.innerHTML = state.heroSlides.map(s => `
-        <div class="admin-item">
-          <div style="display:flex; align-items:center; gap:9px;">
-            <img class="admin-thumb" style="width:76px; height:48px;" src="${s.img}" alt="${s.title}" />
-            <div><strong>${s.title}</strong><br><span style="color:var(--muted); font-size:0.76rem;">${s.tag} • ${s.cat}</span></div>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button onclick="startEditHero(${s.id})">تعديل</button>
-            <button class="danger" onclick="deleteHeroSlide(${s.id})">حذف</button>
-          </div>
-        </div>
-      `).join("");
-    }
-    function parseSpecs(text) {
-      const specs = {};
-      text.split("\n").map(s => s.trim()).filter(Boolean).forEach(line => {
-        const [k, ...rest] = line.split(/[:：]/);
-        if (k && rest.length) specs[k.trim()] = rest.join(":").trim();
-      });
-      return specs;
-    }
-    function startEditProduct(id) {
-      if (!adminUnlocked) return;
-      const p = state.products.find(x => x.id === id);
-      if (!p) return;
-      switchAdminTab("products"); editingProductId = id; pickedImages = [];
-      document.getElementById("pTitle").value = p.title;
-      document.getElementById("pPrice").value = p.price;
-      document.getElementById("pCat").value = p.category;
-      document.getElementById("pImgs").value = (p.images || []).filter(u => !u.startsWith("data:")).join("\n");
-      document.getElementById("pFiles").value = "";
-      document.getElementById("pFilesName").textContent = `${(p.images || []).length} صورة حالية`;
-      document.getElementById("pPreviewStrip").innerHTML = (p.images || []).map(src => `<img src="${src}" />`).join("");
-      document.getElementById("pFeatures").value = (p.features || []).join("\n");
-      document.getElementById("pSpecs").value = Object.entries(p.specs || {}).map(([k, v]) => `${k}: ${v}`).join("\n");
-      document.getElementById("pDesc").value = p.desc || "";
-      document.getElementById("editBanner").style.display = "flex";
-      document.getElementById("editBannerText").textContent = `تعديل المنتج: ${p.title}`;
-      document.getElementById("saveProductBtn").textContent = "حفظ التعديلات";
-    }
-    function cancelEditProduct() {
-      editingProductId = null; pickedImages = [];
-      document.getElementById("editBanner").style.display = "none";
-      document.getElementById("saveProductBtn").textContent = "إضافة المنتج";
-      ["pTitle","pPrice","pImgs","pFeatures","pSpecs","pDesc"].forEach(id => (document.getElementById(id).value = ""));
-      document.getElementById("pFiles").value = "";
-      document.getElementById("pFilesName").textContent = "لم يتم اختيار صور";
-      document.getElementById("pPreviewStrip").innerHTML = "";
-    }
-    async function saveProduct() {
-      if (!adminUnlocked) return;
-      const title = document.getElementById("pTitle").value.trim();
-      const price = Number(document.getElementById("pPrice").value);
-      if (!title || !price) return toast("اكتب اسم المنتج والسعر");
-      const urlList = document.getElementById("pImgs").value.split("\n").map(s => s.trim()).filter(Boolean);
-      const existing = editingProductId ? state.products.find(x => x.id === editingProductId) : null;
-      let images = [...pickedImages, ...urlList];
-      if (!images.length) images = existing?.images || ["https://placehold.co/900x520/f4f1f1/141418?text=hykaya"];
-      const payload = {
-        title, price, category: document.getElementById("pCat").value, images,
-        features: document.getElementById("pFeatures").value.split("\n").map(s => s.trim()).filter(Boolean),
-        specs: parseSpecs(document.getElementById("pSpecs").value),
-        desc: document.getElementById("pDesc").value.trim()
-      };
-      if (existing) { Object.assign(existing, payload); toast("تم تعديل المنتج"); }
-      else { state.products.unshift({ id: Date.now(), ...payload }); toast("تمت إضافة المنتج"); }
-      saveState(); renderProducts(); renderAdminProducts(); cancelEditProduct();
-    }
-    function deleteProduct(id) {
-      if (!adminUnlocked) return;
-      const p = state.products.find(x => x.id === id);
-      if (!p) return;
-      state.products = state.products.filter(x => x.id !== id);
-      state.cart = state.cart.filter(i => i.id !== id);
-      if (!state.deletedIds.includes(id)) state.deletedIds.push(id);
-      state.trash.unshift({ ...p, deletedAt: Date.now() });
-      if (editingProductId === id) cancelEditProduct();
-      saveState(); renderProducts(); refreshAdminUI(); updateCartBadge(); toast("اتنقل لسلة المهملات");
-    }
-    function restoreFromTrash(id) {
-      if (!adminUnlocked) return;
-      const item = state.trash.find(x => x.id === id);
-      if (!item) return;
-      state.trash = state.trash.filter(x => x.id !== id);
-      state.deletedIds = state.deletedIds.filter(x => x !== id);
-      const { deletedAt, ...product } = item;
-      state.products.unshift(product);
-      saveState(); renderProducts(); refreshAdminUI(); toast("تمت الاستعادة");
-    }
-    function deleteTrashForever(id) {
-      if (!adminUnlocked) return;
-      state.trash = state.trash.filter(x => x.id !== id);
-      saveState(); renderTrash(); toast("تم الحذف نهائياً");
-    }
-    function renderAdminProducts() {
-      document.getElementById("adminProductsList").innerHTML = state.products.map(p => `
-        <div class="admin-item">
-          <div style="display:flex; align-items:center; gap:9px;">
-            <img class="admin-thumb" src="${(p.images || [])[0]}" alt="${p.title}" />
-            <div><strong>${p.title}</strong><br><span style="color:var(--muted); font-size:0.76rem;">${Number(p.price).toLocaleString("ar-EG")} ج.م • ${p.category}</span></div>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button onclick="startEditProduct(${p.id})">تعديل</button>
-            <button class="danger" onclick="deleteProduct(${p.id})">حذف</button>
-          </div>
-        </div>
-      `).join("");
-    }
-    function renderAdminCategories() {
-      const encoded = CATEGORIES.map(cat => {
-        const key = encodeURIComponent(cat);
-        const img = state.categoryImages[cat] || DEFAULT_CATEGORY_IMAGES[cat];
-        return `
-          <div class="admin-item" style="flex-direction:column; align-items:stretch; gap:8px;">
-            <div style="display:flex; align-items:center; gap:10px;">
-              <img class="admin-thumb" style="width:84px; height:52px;" src="${img}" alt="${cat}" onerror="this.src='${DEFAULT_CATEGORY_IMAGES[cat]}'" />
-              <div style="flex:1;"><strong>${cat}</strong></div>
-              <input type="file" accept="image/*" id="catFile_${key}" style="display:none;" onchange="onCategoryFilePicked('${key}', this)" />
-              <button type="button" class="primary" onclick="document.getElementById('catFile_${key}').click()">تغيير الصورة</button>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <input id="catUrl_${key}" placeholder="أو ضع رابط صورة للمصنف..." value="${img.startsWith("data:") ? "" : img}" />
-              <button type="button" class="save-btn" onclick="saveCategoryUrl('${key}')">حفظ</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-      document.getElementById("adminCategoriesList").innerHTML = encoded;
-    }
-    function resetCategoryImages() {
-      if (!adminUnlocked) return;
-      state.categoryImages = { ...DEFAULT_CATEGORY_IMAGES };
-      saveState(); renderAdminCategories(); toast("تمت استعادة الصور الافتراضية للمصنفات");
-    }
-    async function onCategoryFilePicked(encodedCat, input) {
-      if (!adminUnlocked) return;
-      const cat = decodeURIComponent(encodedCat);
-      const file = input.files && input.files[0];
-      if (!file) return;
-      try {
-        state.categoryImages[cat] = await compressImage(file, 960, 0.76);
-        saveState(); renderAdminCategories(); toast(`تم تحديث صورة ${cat}`);
-      } catch { toast("تعذر قراءة الصورة"); }
-    }
-    function saveCategoryUrl(encodedCat) {
-      if (!adminUnlocked) return;
-      const cat = decodeURIComponent(encodedCat);
-      const val = document.getElementById("catUrl_" + encodedCat).value.trim();
-      state.categoryImages[cat] = val || DEFAULT_CATEGORY_IMAGES[cat];
-      saveState(); renderAdminCategories(); toast(`تم حفظ صورة ${cat}`);
-    }
-    function renderTrash() {
-      purgeExpiredTrash();
-      document.getElementById("trashCount").textContent = state.trash.length;
-      const box = document.getElementById("trashList");
-      if (!state.trash.length) { box.innerHTML = `<p style="color:var(--muted);">سلة المهملات فارغة.</p>`; return; }
-      box.innerHTML = state.trash.map(p => {
-        const daysLeft = Math.max(1, Math.ceil((TRASH_TTL_MS - (Date.now() - (p.deletedAt || Date.now()))) / (24*60*60*1000)));
-        return `<div class="admin-item"><div><strong>${p.title}</strong><br><span style="color:var(--muted); font-size:0.76rem;">يُحذف خلال ${daysLeft} يوم</span></div><div style="display:flex; gap:6px;"><button class="primary" onclick="restoreFromTrash(${p.id})">استعادة</button><button class="danger" onclick="deleteTrashForever(${p.id})">حذف نهائي</button></div></div>`;
-      }).join("");
-    }
-    function syncWaFloat() {
-      const url = `https://wa.me/${state.config.whatsapp}`;
-      document.getElementById("waFloat").href = url;
-      document.getElementById("navSupport").href = url;
-    }
-
-    purgeExpiredTrash(); saveState(); renderHeroSlider(); renderCatSelects(); updateFilterBar(); renderProducts(); updateCartBadge(); syncWaFloat();
-    if (new URLSearchParams(location.search).get("admin") === ADMIN_PIN) openAdminGate();
-  </script>
+  <script src="./app.js"></script>
 </body>
 </html>
