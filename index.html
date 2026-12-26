@@ -7,148 +7,221 @@
   <style>
     :root {
       --bg: #ffffff;
-      --surface: #f7f8fa;
-      --ink: #111827;
-      --muted: #6b7280;
-      --line: #e5e7eb;
-      --accent: #111827;
+      --surface: #f5f7fa;
+      --surface-2: #eef2f6;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --accent: #0f172a;
+      --accent-soft: #fef08a;
       --wa: #16a34a;
       --danger: #dc2626;
+      --ok: #0f766e;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 84px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 92px; }
 
     header {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
-      padding: 10px 12px; display: flex; gap: 8px; align-items: center; justify-content: space-between;
+      padding: 12px 14px; display: flex; gap: 10px; align-items: center; justify-content: space-between;
     }
-    .brand { font-weight: 800; font-size: 1rem; white-space: nowrap; cursor: pointer; user-select: none; }
+    .brand {
+      font-weight: 900; font-size: 1.08rem; letter-spacing: -0.2px;
+      cursor: pointer; user-select: none; display: flex; align-items: center; gap: 8px;
+    }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--wa); display: inline-block; }
+
     button {
       border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-      padding: 7px 12px; border-radius: 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      padding: 9px 13px; border-radius: 11px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
+    button:active { transform: scale(0.97); }
     button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     button.wa-btn { background: var(--wa); color: #fff; border-color: var(--wa); }
     button.danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
+    button.save-btn { background: #0f766e; color: #fff; border-color: #0f766e; }
 
-    .note-bar {
-      background: var(--surface); border-bottom: 1px solid var(--line);
-      padding: 7px 12px; font-size: 0.76rem; color: var(--muted); text-align: center;
+    .hero-strip {
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 8px;
+      align-items: center; justify-content: center; font-size: 0.78rem; color: #334155; font-weight: 600;
+    }
+    .pill {
+      background: #fff; border: 1px solid var(--line); border-radius: 999px;
+      padding: 4px 10px; box-shadow: 0 2px 8px rgba(15,23,42,0.03);
     }
 
     .cats {
-      display: flex; gap: 6px; overflow-x: auto; padding: 10px 12px;
-      border-bottom: 1px solid var(--line); scrollbar-width: none;
+      display: flex; gap: 7px; overflow-x: auto; padding: 11px 14px;
+      border-bottom: 1px solid var(--line); scrollbar-width: none; background: #fff;
     }
     .cats::-webkit-scrollbar { display: none; }
-    .cat-btn { white-space: nowrap; border-radius: 999px; padding: 6px 11px; font-size: 0.75rem; }
+    .cat-btn { white-space: nowrap; border-radius: 999px; padding: 7px 13px; font-size: 0.78rem; }
     .cat-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
+    /* شبكة أكبر وأوضح (2 عمود في الموبايل، 4 في الديسكتوب) */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      padding: 10px;
-      max-width: 980px;
+      gap: 11px;
+      padding: 12px;
+      max-width: 1120px;
       margin: 0 auto;
     }
     @media (min-width: 768px) {
-      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     }
 
     .card {
-      border: 1px solid var(--line); border-radius: 12px; background: #fff;
+      border: 1px solid var(--line); border-radius: 16px; background: #fff;
       overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: var(--shadow); transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .card img {
-      width: 100%; height: 92px; object-fit: cover; background: var(--surface); cursor: pointer;
+    .card:hover { transform: translateY(-2px); border-color: #cbd5e1; }
+    .card-media { position: relative; background: var(--surface); cursor: pointer; }
+    .card-media img { width: 100%; height: 138px; object-fit: cover; display: block; }
+    .photo-badge {
+      position: absolute; left: 8px; bottom: 8px;
+      background: rgba(15,23,42,0.78); color: #fff; font-size: 0.68rem; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
     }
-    .card-body { padding: 7px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-    .title { font-size: 0.76rem; font-weight: 700; line-height: 1.25; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .price { font-size: 0.8rem; font-weight: 800; color: #0f766e; }
-    .card-foot { display: flex; gap: 4px; margin-top: auto; }
-    .card-foot button { flex: 1; padding: 5px 6px; font-size: 0.7rem; border-radius: 7px; }
+    .card-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .cat-tag { font-size: 0.68rem; color: var(--muted); font-weight: 700; }
+    .title {
+      font-size: 0.88rem; font-weight: 800; line-height: 1.3; cursor: pointer;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .price { font-size: 0.96rem; font-weight: 900; color: var(--ok); }
+    .card-foot { display: flex; gap: 6px; margin-top: auto; padding-top: 4px; }
+    .card-foot button { flex: 1; padding: 8px 8px; font-size: 0.76rem; border-radius: 10px; }
 
+    /* نوافذ منبثقة / صفحة منتج شبيهة بنون */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(17,24,39,0.5);
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55); backdrop-filter: blur(4px);
       display: none; align-items: flex-end; justify-content: center; z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
-      background: #fff; border-radius: 18px 18px 0 0; padding: 16px; border-top: 1px solid var(--line);
+      width: 100%; max-width: 740px; max-height: 92vh; overflow-y: auto;
+      background: #fff; border-radius: 22px 22px 0 0; padding: 18px; border-top: 1px solid var(--line);
+      box-shadow: 0 -12px 40px rgba(15,23,42,0.18);
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .modal-head h3 { margin: 0; font-size: 1rem; }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; position: sticky; top: -18px; background: #fff;
+      padding: 6px 0 10px; z-index: 5; border-bottom: 1px solid var(--surface-2);
+    }
+    .modal-head h3 { margin: 0; font-size: 1.05rem; font-weight: 900; }
 
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; }
+    /* معرض صور المنتج */
+    .gallery-stage { position: relative; border-radius: 16px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+    .gallery-stage img { width: 100%; height: 270px; object-fit: cover; display: block; }
+    .gal-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.92);
+      border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1rem;
+    }
+    .gal-prev { right: 10px; }
+    .gal-next { left: 10px; }
+    .thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 4px; }
+    .thumbs img {
+      width: 62px; height: 62px; object-fit: cover; border-radius: 10px;
+      border: 2px solid transparent; cursor: pointer; opacity: 0.72; flex-shrink: 0;
+    }
+    .thumbs img.active { border-color: var(--accent); opacity: 1; }
+
+    .spec-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.85rem; }
+    .spec-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    .spec-table td:first-child { color: var(--muted); font-weight: 700; width: 34%; background: var(--surface); }
+
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 800; margin-bottom: 5px; }
     input, select, textarea {
-      width: 100%; padding: 9px 11px; border: 1px solid var(--line);
-      border-radius: 10px; font-size: 0.86rem; background: #fff; color: var(--ink);
+      width: 100%; padding: 10px 12px; border: 1px solid var(--line);
+      border-radius: 11px; font-size: 0.88rem; background: #fff; color: var(--ink);
     }
     .upload-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .preview-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .preview-strip img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+
     .radio-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .radio-card {
-      border: 1px solid var(--line); border-radius: 10px; padding: 9px;
-      font-size: 0.78rem; cursor: pointer; display: flex; gap: 6px; align-items: flex-start;
+      border: 1px solid var(--line); border-radius: 12px; padding: 10px;
+      font-size: 0.8rem; cursor: pointer; display: flex; gap: 7px; align-items: flex-start;
     }
     .radio-card input { width: auto; margin-top: 2px; }
 
     .cart-row, .admin-item {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.84rem;
+      padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.85rem;
     }
-    .admin-thumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--surface); flex-shrink: 0; }
-    .qty-box { display: flex; align-items: center; gap: 6px; }
+    .admin-thumb { width: 50px; height: 50px; border-radius: 10px; object-fit: cover; background: var(--surface); flex-shrink: 0; }
+    .qty-box { display: flex; align-items: center; gap: 7px; }
     .summary-box {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-      padding: 12px; margin: 12px 0; font-size: 0.84rem;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 13px; margin: 12px 0; font-size: 0.86rem;
     }
-    .summary-line { display: flex; justify-content: space-between; margin-bottom: 5px; gap: 8px; }
+    .summary-line { display: flex; justify-content: space-between; margin-bottom: 6px; gap: 8px; }
     .pay-info {
-      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px;
-      padding: 9px 11px; font-size: 0.78rem; margin-bottom: 10px;
+      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px;
+      padding: 10px 12px; font-size: 0.8rem; margin-bottom: 10px;
     }
-    ul.features { margin: 8px 0; padding-right: 18px; font-size: 0.86rem; }
+    ul.features { margin: 8px 0; padding-right: 18px; font-size: 0.88rem; line-height: 1.6; }
+
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
     .edit-banner {
       background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8;
-      padding: 8px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 700;
+      padding: 9px 12px; border-radius: 11px; font-size: 0.8rem; font-weight: 800;
       margin-bottom: 10px; display: none; justify-content: space-between; align-items: center; gap: 8px;
     }
 
     .wa-float {
       position: fixed; left: 16px; bottom: 16px; z-index: 40;
-      width: 54px; height: 54px; border-radius: 50%;
+      width: 58px; height: 58px; border-radius: 50%;
       background: var(--wa); color: #fff; border: none;
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem; box-shadow: 0 8px 24px rgba(22,163,74,0.35);
+      font-size: 1.25rem; font-weight: 900; box-shadow: 0 10px 26px rgba(22,163,74,0.35);
       text-decoration: none;
     }
     .toast {
-      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%);
-      background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 999px;
-      font-size: 0.8rem; display: none; z-index: 70;
+      position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; display: none; z-index: 80;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand" id="brandName" onclick="brandTap()">hykaya store</div>
+    <div class="brand" id="brandName" onclick="brandTap()">
+      <span class="brand-dot"></span>
+      <span>hykaya store</span>
+    </div>
     <button class="primary" onclick="openModal('cartModal')">السلة (<span id="cartCount">0</span>)</button>
   </header>
 
-  <div class="note-bar">التوصيل خلال 3 أيام • اختيار الدفع: كامل أونلاين أو مصاريف الشحن فقط والدفع عند الاستلام</div>
+  <div class="hero-strip">
+    <span class="pill">توصيل خلال 3 أيام</span>
+    <span class="pill">شحن 75 ج.م للصغير • صبات 160–320 ج.م</span>
+    <span class="pill">شحن فقط + استلام أو دفع كامل</span>
+  </div>
 
   <nav class="cats" id="catsBar"></nav>
   <main class="grid" id="productsGrid"></main>
 
+  <!-- صفحة تفاصيل المنتج بأسلوب نون -->
   <div class="modal-backdrop" id="detailModal" onclick="backdropClose(event, 'detailModal')">
     <div class="modal" id="detailContent"></div>
   </div>
 
+  <!-- السلة -->
   <div class="modal-backdrop" id="cartModal" onclick="backdropClose(event, 'cartModal')">
     <div class="modal">
       <div class="modal-head">
@@ -203,12 +276,13 @@
       </div>
 
       <div class="summary-box" id="cartSummary"></div>
-      <button class="wa-btn" style="width:100%; padding:12px; font-size:0.95rem;" onclick="checkoutWhatsApp()">
+      <button class="wa-btn" style="width:100%; padding:13px; font-size:0.96rem;" onclick="checkoutWhatsApp()">
         إرسال الطلب والبيانات على واتساب
       </button>
     </div>
   </div>
 
+  <!-- قفل الإدارة -->
   <div class="modal-backdrop" id="pinModal" onclick="backdropClose(event, 'pinModal')">
     <div class="modal">
       <div class="modal-head">
@@ -219,57 +293,77 @@
         <label>الرقم السري الخاص بالمالك</label>
         <input id="pinInput" type="password" inputmode="numeric" placeholder="أدخل الرقم السري" onkeydown="if(event.key==='Enter') verifyAdminPin()" />
       </div>
-      <button class="primary" style="width:100%; padding:11px;" onclick="verifyAdminPin()">فتح الإدارة</button>
+      <button class="primary" style="width:100%; padding:12px;" onclick="verifyAdminPin()">فتح الإدارة</button>
     </div>
   </div>
 
+  <!-- الإدارة -->
   <div class="modal-backdrop" id="adminModal" onclick="backdropClose(event, 'adminModal')">
     <div class="modal">
       <div class="modal-head">
-        <h3>إدارة المتجر والمنتجات</h3>
-        <div style="display:flex; gap:6px;">
+        <h3>إدارة المتجر</h3>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="save-btn" onclick="saveStoreExplicit()">حفظ المتجر</button>
           <button onclick="lockAdmin()">قفل</button>
           <button onclick="closeModal('adminModal')">إغلاق</button>
         </div>
       </div>
 
-      <div class="field"><label>رقم واتساب (مع كود الدولة مثل 2010...)</label><input id="cfgWa" /></div>
-      <div class="field"><label>رقم فودافون كاش</label><input id="cfgVf" /></div>
-      <div class="field"><label>حساب إنستاباي</label><input id="cfgInsta" /></div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="primary" onclick="saveConfig()">حفظ بيانات التواصل والدفع</button>
-        <button class="danger" onclick="resetStore()">إعادة ضبط المتجر</button>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabProductsBtn" onclick="switchAdminTab('products')">المنتجات</button>
+        <button class="tab-btn" id="tabTrashBtn" onclick="switchAdminTab('trash')">سلة المهملات (<span id="trashCount">0</span>)</button>
+        <button class="tab-btn" id="tabSettingsBtn" onclick="switchAdminTab('settings')">الإعدادات</button>
       </div>
 
-      <hr style="border:0; border-top:1px solid var(--line); margin:16px 0;" />
+      <div id="adminTabProducts">
+        <div class="edit-banner" id="editBanner">
+          <span id="editBannerText">وضع تعديل منتج</span>
+          <button type="button" onclick="cancelEditProduct()">إلغاء التعديل</button>
+        </div>
 
-      <div class="edit-banner" id="editBanner">
-        <span id="editBannerText">وضع تعديل منتج</span>
-        <button type="button" onclick="cancelEditProduct()">إلغاء التعديل</button>
+        <div class="field"><label>اسم المنتج</label><input id="pTitle" placeholder="مثال: سماعة بلوتوث..." /></div>
+        <div class="field"><label>السعر (ج.م)</label><input id="pPrice" type="number" placeholder="750" /></div>
+        <div class="field">
+          <label>القسم</label>
+          <select id="pCat"></select>
+        </div>
+        <div class="field">
+          <label>صور المنتج من جهازك (يمكن اختيار أكثر من صورة)</label>
+          <input id="pFiles" type="file" accept="image/*" multiple style="display:none;" onchange="onFilesPicked(this)" />
+          <div class="upload-row">
+            <button type="button" class="primary" onclick="document.getElementById('pFiles').click()">اختر صور من جهازك</button>
+            <span id="pFilesName" style="font-size:0.78rem; color:var(--muted);">لم يتم اختيار صور</span>
+          </div>
+          <div class="preview-strip" id="pPreviewStrip"></div>
+        </div>
+        <div class="field"><label>أو روابط صور إضافية (كل رابط في سطر - اختياري)</label><textarea id="pImgs" rows="2" placeholder="https://..."></textarea></div>
+        <div class="field"><label>المميزات (كل ميزة في سطر)</label><textarea id="pFeatures" rows="3" placeholder="بطارية قوية&#10;صوت نقي"></textarea></div>
+        <div class="field"><label>المواصفات (مفتاح: قيمة في كل سطر)</label><textarea id="pSpecs" rows="3" placeholder="اللون: أسود&#10;الضمان: سنة"></textarea></div>
+        <div class="field"><label>الوصف</label><textarea id="pDesc" rows="2" placeholder="وصف تفصيلي للمنتج"></textarea></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="wa-btn" id="saveProductBtn" onclick="saveProduct()">إضافة المنتج</button>
+          <button class="save-btn" onclick="saveStoreExplicit()">حفظ المتجر</button>
+        </div>
+
+        <hr style="border:0; border-top:1px solid var(--line); margin:16px 0;" />
+        <h4 style="margin:0 0 8px;">المنتجات الحالية</h4>
+        <div id="adminProductsList"></div>
       </div>
 
-      <div class="field"><label>اسم المنتج</label><input id="pTitle" placeholder="مثال: سماعة بلوتوث..." /></div>
-      <div class="field"><label>السعر (ج.م)</label><input id="pPrice" type="number" placeholder="750" /></div>
-      <div class="field">
-        <label>القسم</label>
-        <select id="pCat"></select>
+      <div id="adminTabTrash" style="display:none;">
+        <p style="font-size:0.8rem; color:var(--muted); margin-top:0;">أي منتج في سلة المهملات يُحذف نهائياً تلقائياً بعد 30 يوماً.</p>
+        <div id="trashList"></div>
       </div>
-      <div class="field">
-        <label>صورة المنتج من جهازك</label>
-        <input id="pFile" type="file" accept="image/*" style="display:none;" onchange="onFilePicked(this)" />
-        <div class="upload-row">
-          <button type="button" class="primary" onclick="document.getElementById('pFile').click()">اختر صورة من جهازك</button>
-          <span id="pFileName" style="font-size:0.78rem; color:var(--muted);">لم يتم اختيار صورة</span>
+
+      <div id="adminTabSettings" style="display:none;">
+        <div class="field"><label>رقم واتساب (مع كود الدولة مثل 2010...)</label><input id="cfgWa" /></div>
+        <div class="field"><label>رقم فودافون كاش</label><input id="cfgVf" /></div>
+        <div class="field"><label>حساب إنستاباي</label><input id="cfgInsta" /></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="save-btn" onclick="saveConfigAndStore()">حفظ الإعدادات</button>
+          <button class="danger" onclick="resetStore()">إعادة ضبط المتجر</button>
         </div>
       </div>
-      <div class="field"><label>أو رابط صورة (اختياري)</label><input id="pImg" placeholder="https://..." /></div>
-      <div class="field"><label>المميزات (كل ميزة في سطر)</label><textarea id="pFeatures" rows="3" placeholder="بطارية قوية&#10;صوت نقي"></textarea></div>
-      <div class="field"><label>الوصف</label><textarea id="pDesc" rows="2" placeholder="وصف تفصيلي للمنتج"></textarea></div>
-      <button class="wa-btn" id="saveProductBtn" onclick="saveProduct()">إضافة المنتج</button>
-
-      <hr style="border:0; border-top:1px solid var(--line); margin:16px 0;" />
-      <h4 style="margin:0 0 8px;">المنتجات الحالية</h4>
-      <div id="adminProductsList"></div>
     </div>
   </div>
 
@@ -278,6 +372,7 @@
 
   <script>
     const ADMIN_PIN = "2026";
+    const TRASH_TTL_MS = 30 * 24 * 60 * 60 * 1000;
     const CATEGORIES = [
       "الكل",
       "شواحن وكابلات",
@@ -290,7 +385,7 @@
       "إكسسوارات"
     ];
 
-    const KEY = "hykaya_store_white_v5";
+    const KEY = "hykaya_store_white_v6";
     const DEFAULT_DATA = {
       config: {
         whatsapp: "201000000000",
@@ -298,35 +393,50 @@
         instapay: "hykaya@instapay"
       },
       products: [
-        { id: 1, title: "شاحن سريع 65W", price: 550, category: "شواحن وكابلات", image: "https://placehold.co/400x300/f7f8fa/111827?text=Charger", features: ["شحن سريع آمن", "حماية من الحرارة"], desc: "شاحن عملي متوافق مع أغلب الهواتف الحديثة." },
-        { id: 2, title: "كابل Type-C مضفر", price: 220, category: "شواحن وكابلات", image: "https://placehold.co/400x300/f7f8fa/111827?text=Cable", features: ["مقاوم للقطع", "نقل بيانات سريع"], desc: "كابل متين للاستخدام اليومي." },
-        { id: 3, title: "صب كهرباء صوت قوي", price: 1450, category: "صبات كهرباء", image: "https://placehold.co/400x300/f7f8fa/111827?text=Speaker", features: ["بيس عميق", "تحكم كامل في الصوت"], desc: "مناسب للغرف والجلسات." },
-        { id: 4, title: "صب شحن محمول", price: 1150, category: "صبات شحن", image: "https://placehold.co/400x300/f7f8fa/111827?text=Portable", features: ["بطارية مدمجة", "بلوتوث مستقر"], desc: "سهل الحمل في الرحلات." },
-        { id: 5, title: "ذراع بلايستيشن لاسلكي", price: 1850, category: "بلايستيشن", image: "https://placehold.co/400x300/f7f8fa/111827?text=PS", features: ["استجابة سريعة", "اهتزاز واقعي"], desc: "أداء ممتاز للألعاب التنافسية." },
-        { id: 6, title: "شنطة لابتوب وإكسسوارات", price: 690, category: "شنط", image: "https://placehold.co/400x300/f7f8fa/111827?text=Bag", features: ["مقاومة للرذاذ", "جيوب منظمة"], desc: "تحمي أجهزتك أثناء التنقل." },
-        { id: 7, title: "باور بانك 20000mAh", price: 1250, category: "باور بانك", image: "https://placehold.co/400x300/f7f8fa/111827?text=PowerBank", features: ["يشحن أكثر من مرة", "منافذ متعددة"], desc: "رفيقك في السفر واليوم الطويل." },
-        { id: 8, title: "سماعة رأس عازلة", price: 950, category: "سماعات", image: "https://placehold.co/400x300/f7f8fa/111827?text=Headset", features: ["وسائد مريحة", "مايك واضح"], desc: "مناسبة للمكالمات والموسيقى." }
+        { id: 1, title: "شاحن سريع 65W", price: 550, category: "شواحن وكابلات", images: ["https://placehold.co/600x450/f5f7fa/0f172a?text=Charger+1", "https://placehold.co/600x450/eef2ff/0f172a?text=Charger+2"], features: ["شحن سريع آمن", "حماية من الحرارة"], specs: { "القدرة": "65W", "المنافذ": "USB-C + USB-A" }, desc: "شاحن عملي متوافق مع أغلب الهواتف الحديثة." },
+        { id: 2, title: "كابل Type-C مضفر", price: 220, category: "شواحن وكابلات", images: ["https://placehold.co/600x450/f5f7fa/0f172a?text=Cable"], features: ["مقاوم للقطع", "نقل بيانات سريع"], specs: { "الطول": "1.2 متر", "الخامة": "نايلون مضفر" }, desc: "كابل متين للاستخدام اليومي." },
+        { id: 3, title: "صب كهرباء صوت قوي", price: 1450, category: "صبات كهرباء", images: ["https://placehold.co/600x450/f5f7fa/0f172a?text=Speaker"], features: ["بيس عميق", "تحكم كامل في الصوت"], specs: { "التشغيل": "كهرباء", "الاستخدام": "غرف وجلسات" }, desc: "مناسب للغرف والجلسات." },
+        { id: 4, title: "صب شحن محمول", price: 1150, category: "صبات شحن", images: ["https://placehold.co/600x450/f5f7fa/0f172a?text=Portable"], features: ["بطارية مدمجة", "بلوتوث مستقر"], specs: { "الاتصال": "Bluetooth", "الحمل": "سهل التنقل" }, desc: "سهل الحمل في الرحلات." },
+        { id: 5, title: "ذراع بلايستيشن لاسلكي", price: 1850, category: "بلايستيشن", images: ["https://placehold.co/600x450/f5f7fa/0f172a?text=PS"], features: ["استجابة سريعة", "اهتزاز واقعي"], specs: { "الاتصال": "لاسلكي", "التوافق": "PS4 / PS5" }, desc: "أداء ممتاز للألعاب التنافسية." },
+        { id: 6, title: "شنطة لابتوب وإكسسوارات", price: 690, category: "شنط", images: ["https://placehold.co/600x450/f5f7fa/0f172a?text=Bag"], features: ["مقاومة للرذاذ", "جيوب منظمة"], specs: { "المقاس": "حتى 15.6 بوصة", "البطانة": "مضادة للصدمات" }, desc: "تحمي أجهزتك أثناء التنقل." },
+        { id: 7, title: "باور بانك 20000mAh", price: 1250, category: "باور بانك", images: ["https://placehold.co/600x450/f5f7fa/0f172a?text=PowerBank"], features: ["يشحن أكثر من مرة", "منافذ متعددة"], specs: { "السعة": "20000mAh", "الشحن": "سريع" }, desc: "رفيقك في السفر واليوم الطويل." },
+        { id: 8, title: "سماعة رأس عازلة", price: 950, category: "سماعات", images: ["https://placehold.co/600x450/f5f7fa/0f172a?text=Headset"], features: ["وسائد مريحة", "مايك واضح"], specs: { "النوع": "Over-Ear", "الاستخدام": "مكالمات وموسيقى" }, desc: "مناسبة للمكالمات والموسيقى." }
       ],
+      trash: [],
+      deletedIds: [],
       cart: []
     };
 
     let activeCat = "الكل";
     let editingProductId = null;
+    let pickedImages = [];
+    let currentGallery = { images: [], idx: 0 };
     let adminUnlocked = sessionStorage.getItem("hykaya_admin_ok") === "1";
     let state = loadState();
-    let _taps = 0;
-    let _tapTimer = null;
+    let _taps = 0, _tapTimer = null;
 
     function cloneDefault() {
       return JSON.parse(JSON.stringify(DEFAULT_DATA));
     }
 
+    function purgeExpiredTrash() {
+      const now = Date.now();
+      state.trash = (state.trash || []).filter(item => (now - (item.deletedAt || now)) < TRASH_TTL_MS);
+    }
+
     function loadState() {
       try {
         const raw = JSON.parse(localStorage.getItem(KEY));
+        const deletedIds = Array.isArray(raw?.deletedIds) ? raw.deletedIds : [];
+        const baseProducts = Array.isArray(raw?.products) ? raw.products : cloneDefault().products;
+        const products = baseProducts
+          .filter(p => !deletedIds.includes(p.id))
+          .map(p => ({ ...p, images: Array.isArray(p.images) && p.images.length ? p.images : [p.image || "https://placehold.co/600x450/f5f7fa/0f172a?text=hykaya"] }));
         return {
           config: { ...DEFAULT_DATA.config, ...(raw?.config || {}) },
-          products: Array.isArray(raw?.products) && raw.products.length ? raw.products : cloneDefault().products,
+          products,
+          trash: Array.isArray(raw?.trash) ? raw.trash : [],
+          deletedIds,
           cart: Array.isArray(raw?.cart) ? raw.cart : []
         };
       } catch {
@@ -335,7 +445,13 @@
     }
 
     function saveState() {
+      purgeExpiredTrash();
       localStorage.setItem(KEY, JSON.stringify(state));
+    }
+
+    function saveStoreExplicit() {
+      saveState();
+      toast("تم حفظ المتجر بنجاح");
     }
 
     function toast(msg) {
@@ -343,7 +459,7 @@
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(window._t);
-      window._t = setTimeout(() => (el.style.display = "none"), 1800);
+      window._t = setTimeout(() => (el.style.display = "none"), 1900);
     }
 
     function openModal(id) {
@@ -357,31 +473,21 @@
       _taps++;
       clearTimeout(_tapTimer);
       _tapTimer = setTimeout(() => (_taps = 0), 1200);
-      if (_taps >= 5) {
-        _taps = 0;
-        openAdminGate();
-      }
+      if (_taps >= 5) { _taps = 0; openAdminGate(); }
     }
 
     function openAdminGate() {
-      if (adminUnlocked) {
-        fillAdmin();
-        renderAdminProducts();
-        openModal("adminModal");
-        return;
-      }
+      if (adminUnlocked) { refreshAdminUI(); openModal("adminModal"); return; }
       document.getElementById("pinInput").value = "";
       openModal("pinModal");
     }
 
     function verifyAdminPin() {
-      const pin = document.getElementById("pinInput").value.trim();
-      if (pin !== ADMIN_PIN) return toast("الرقم السري غير صحيح");
+      if (document.getElementById("pinInput").value.trim() !== ADMIN_PIN) return toast("الرقم السري غير صحيح");
       adminUnlocked = true;
       sessionStorage.setItem("hykaya_admin_ok", "1");
       closeModal("pinModal");
-      fillAdmin();
-      renderAdminProducts();
+      refreshAdminUI();
       openModal("adminModal");
       toast("تم فتح الإدارة");
     }
@@ -394,88 +500,112 @@
       toast("تم قفل الإدارة");
     }
 
+    function switchAdminTab(tab) {
+      document.getElementById("adminTabProducts").style.display = tab === "products" ? "block" : "none";
+      document.getElementById("adminTabTrash").style.display = tab === "trash" ? "block" : "none";
+      document.getElementById("adminTabSettings").style.display = tab === "settings" ? "block" : "none";
+      document.getElementById("tabProductsBtn").classList.toggle("active", tab === "products");
+      document.getElementById("tabTrashBtn").classList.toggle("active", tab === "trash");
+      document.getElementById("tabSettingsBtn").classList.toggle("active", tab === "settings");
+    }
+
+    function refreshAdminUI() {
+      fillAdmin();
+      renderAdminProducts();
+      renderTrash();
+    }
+
     function renderCats() {
-      const bar = document.getElementById("catsBar");
-      bar.innerHTML = CATEGORIES.map(c =>
+      document.getElementById("catsBar").innerHTML = CATEGORIES.map(c =>
         `<button class="cat-btn ${c === activeCat ? "active" : ""}" onclick="selectCat('${c}')">${c}</button>`
       ).join("");
-
       document.getElementById("pCat").innerHTML = CATEGORIES.filter(c => c !== "الكل")
         .map(c => `<option value="${c}">${c}</option>`).join("");
     }
 
-    function selectCat(cat) {
-      activeCat = cat;
-      renderCats();
-      renderProducts();
-    }
+    function selectCat(cat) { activeCat = cat; renderCats(); renderProducts(); }
 
     function renderProducts() {
-      const list = activeCat === "الكل"
-        ? state.products
-        : state.products.filter(p => p.category === activeCat);
-
-      document.getElementById("productsGrid").innerHTML = list.map(p => `
-        <article class="card">
-          <img src="${p.image}" alt="${p.title}" onclick="openDetail(${p.id})" onerror="this.src='https://placehold.co/400x300/f7f8fa/111827?text=hykaya'" />
-          <div class="card-body">
-            <div class="title" onclick="openDetail(${p.id})">${p.title}</div>
-            <div class="price">${Number(p.price).toLocaleString("ar-EG")} ج.م</div>
-            <div class="card-foot">
-              <button class="primary" onclick="addToCart(${p.id})">أضف</button>
-              <button onclick="openDetail(${p.id})">تفاصيل</button>
+      const list = activeCat === "الكل" ? state.products : state.products.filter(p => p.category === activeCat);
+      document.getElementById("productsGrid").innerHTML = list.map(p => {
+        const imgs = p.images || [p.image];
+        return `
+          <article class="card">
+            <div class="card-media" onclick="openDetail(${p.id})">
+              <img src="${imgs[0]}" alt="${p.title}" onerror="this.src='https://placehold.co/600x450/f5f7fa/0f172a?text=hykaya'" />
+              ${imgs.length > 1 ? `<span class="photo-badge">${imgs.length} صور</span>` : ""}
             </div>
-          </div>
-        </article>
-      `).join("");
+            <div class="card-body">
+              <div class="cat-tag">${p.category}</div>
+              <div class="title" onclick="openDetail(${p.id})">${p.title}</div>
+              <div class="price">${Number(p.price).toLocaleString("ar-EG")} ج.م</div>
+              <div class="card-foot">
+                <button class="primary" onclick="addToCart(${p.id})">أضف</button>
+                <button onclick="openDetail(${p.id})">عرض</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
     function openDetail(id) {
       const p = state.products.find(x => x.id === id);
       if (!p) return;
+      currentGallery = { images: p.images || [p.image], idx: 0 };
       const feats = (p.features || []).map(f => `<li>${f}</li>`).join("");
+      const specsEntries = Object.entries(p.specs || {});
+      const specsRows = specsEntries.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
+
       document.getElementById("detailContent").innerHTML = `
         <div class="modal-head">
           <h3>${p.title}</h3>
           <button onclick="closeModal('detailModal')">إغلاق</button>
         </div>
-        <img src="${p.image}" style="width:100%; height:200px; object-fit:cover; border-radius:12px; background:#f7f8fa;" />
-        <p class="price" style="font-size:1.1rem; margin:10px 0 4px;">${Number(p.price).toLocaleString("ar-EG")} ج.م • ${p.category}</p>
-        <p style="font-size:0.88rem; color:#374151;">${p.desc || ""}</p>
-        ${feats ? `<strong style="font-size:0.86rem;">المميزات:</strong><ul class="features">${feats}</ul>` : ""}
-        <div style="display:flex; gap:8px; margin-top:12px;">
-          <button class="primary" style="flex:1; padding:11px;" onclick="addToCart(${p.id}); closeModal('detailModal');">أضف إلى السلة</button>
-          <a class="wa-btn" style="padding:11px 14px; border-radius:9px; text-decoration:none; font-weight:700; font-size:0.82rem;"
+        <div class="gallery-stage">
+          <img id="galMainImg" src="${currentGallery.images[0]}" alt="${p.title}" />
+          ${currentGallery.images.length > 1 ? `
+            <button type="button" class="gal-nav gal-prev" onclick="moveGallery(-1)">›</button>
+            <button type="button" class="gal-nav gal-next" onclick="moveGallery(1)">‹</button>
+          ` : ""}
+        </div>
+        <div class="thumbs" id="galThumbs">
+          ${currentGallery.images.map((src, i) => `<img src="${src}" class="${i === 0 ? "active" : ""}" onclick="setGallery(${i})" />`).join("")}
+        </div>
+        <p class="price" style="font-size:1.22rem; margin:12px 0 4px;">${Number(p.price).toLocaleString("ar-EG")} ج.م • <span style="color:var(--muted); font-size:0.86rem;">${p.category}</span></p>
+        <p style="font-size:0.9rem; color:#334155; line-height:1.6;">${p.desc || ""}</p>
+        ${feats ? `<strong style="font-size:0.9rem;">المميزات:</strong><ul class="features">${feats}</ul>` : ""}
+        ${specsRows ? `<strong style="font-size:0.9rem;">المواصفات:</strong><table class="spec-table">${specsRows}</table>` : ""}
+        <div style="display:flex; gap:8px; margin-top:14px;">
+          <button class="primary" style="flex:1; padding:12px;" onclick="addToCart(${p.id}); closeModal('detailModal');">أضف إلى السلة</button>
+          <a class="wa-btn" style="padding:12px 16px; border-radius:11px; text-decoration:none; font-weight:800; font-size:0.84rem;"
              href="https://wa.me/${state.config.whatsapp}?text=${encodeURIComponent("استفسار بخصوص: " + p.title)}" target="_blank">استفسر واتس</a>
         </div>
       `;
       openModal("detailModal");
     }
 
+    function setGallery(idx) {
+      const imgs = currentGallery.images;
+      currentGallery.idx = (idx + imgs.length) % imgs.length;
+      document.getElementById("galMainImg").src = imgs[currentGallery.idx];
+      document.querySelectorAll("#galThumbs img").forEach((el, i) => el.classList.toggle("active", i === currentGallery.idx));
+    }
+    function moveGallery(delta) { setGallery(currentGallery.idx + delta); }
+
     function addToCart(id) {
       const item = state.cart.find(i => i.id === id);
-      if (item) item.qty += 1;
-      else state.cart.push({ id, qty: 1 });
-      saveState();
-      updateCartBadge();
-      toast("تمت الإضافة للسلة");
+      if (item) item.qty += 1; else state.cart.push({ id, qty: 1 });
+      saveState(); updateCartBadge(); toast("تمت الإضافة للسلة");
     }
-
     function changeQty(id, delta) {
       const idx = state.cart.findIndex(i => i.id === id);
       if (idx === -1) return;
       state.cart[idx].qty += delta;
       if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
-      saveState();
-      updateCartBadge();
-      renderCart();
-      renderCartSummary();
+      saveState(); updateCartBadge(); renderCart(); renderCartSummary();
     }
-
-    function updateCartBadge() {
-      document.getElementById("cartCount").textContent = state.cart.reduce((s, i) => s + i.qty, 0);
-    }
-
+    function updateCartBadge() { document.getElementById("cartCount").textContent = state.cart.reduce((s, i) => s + i.qty, 0); }
     function getSubtotal() {
       return state.cart.reduce((sum, item) => {
         const p = state.products.find(x => x.id === item.id);
@@ -485,52 +615,26 @@
 
     function getShippingInfo() {
       if (!state.cart.length) return { shipping: 0, isRemote: false, gov: "", tierLabel: "", hasBigSub: false };
-
       const [gov, extraStr, remoteFlag] = document.getElementById("governorate").value.split("|");
       const tierSelect = document.getElementById("shippingTier");
       const [, baseShipStr] = tierSelect.value.split("|");
       const tierLabel = tierSelect.options[tierSelect.selectedIndex]?.text || "";
       const isRemote = remoteFlag === "1";
-      const baseShip = Number(baseShipStr);
-      const extra = Number(extraStr);
-
       const hasBigSub = state.cart.some(item => {
         const p = state.products.find(x => x.id === item.id);
         return p && (p.category === "صبات كهرباء" || p.category === "صبات شحن");
       });
-
-      const effectiveBase = hasBigSub && baseShip < 160 ? 160 : baseShip;
-      return {
-        gov,
-        tierLabel,
-        shipping: effectiveBase + (isRemote ? extra : 0),
-        isRemote,
-        hasBigSub
-      };
+      const effectiveBase = hasBigSub && Number(baseShipStr) < 160 ? 160 : Number(baseShipStr);
+      return { gov, tierLabel, shipping: effectiveBase + (isRemote ? Number(extraStr) : 0), isRemote, hasBigSub };
     }
 
     function renderCart() {
       const box = document.getElementById("cartList");
-      if (!state.cart.length) {
-        box.innerHTML = `<p style="color:var(--muted); font-size:0.85rem;">السلة فارغة.</p>`;
-        return;
-      }
+      if (!state.cart.length) { box.innerHTML = `<p style="color:var(--muted); font-size:0.86rem;">السلة فارغة.</p>`; return; }
       box.innerHTML = state.cart.map(item => {
         const p = state.products.find(x => x.id === item.id);
         if (!p) return "";
-        return `
-          <div class="cart-row">
-            <div>
-              <strong>${p.title}</strong><br>
-              <span style="color:var(--muted); font-size:0.78rem;">${(p.price * item.qty).toLocaleString("ar-EG")} ج.م</span>
-            </div>
-            <div class="qty-box">
-              <button onclick="changeQty(${p.id}, -1)">-</button>
-              <span>${item.qty}</span>
-              <button onclick="changeQty(${p.id}, 1)">+</button>
-            </div>
-          </div>
-        `;
+        return `<div class="cart-row"><div><strong>${p.title}</strong><br><span style="color:var(--muted); font-size:0.78rem;">${(p.price * item.qty).toLocaleString("ar-EG")} ج.م</span></div><div class="qty-box"><button onclick="changeQty(${p.id}, -1)">-</button><span>${item.qty}</span><button onclick="changeQty(${p.id}, 1)">+</button></div></div>`;
       }).join("");
     }
 
@@ -541,14 +645,11 @@
       const total = subtotal + shipping;
       const payNow = mode === "shipping_only" ? shipping : total;
       const codRest = mode === "shipping_only" ? subtotal : 0;
-
-      document.getElementById("payDetailsBox").innerHTML =
-        `فودافون كاش: <strong>${state.config.vodafone}</strong> | إنستاباي: <strong>${state.config.instapay}</strong>`;
-
+      document.getElementById("payDetailsBox").innerHTML = `فودافون كاش: <strong>${state.config.vodafone}</strong> | إنستاباي: <strong>${state.config.instapay}</strong>`;
       document.getElementById("cartSummary").innerHTML = `
         <div class="summary-line"><span>قيمة المنتجات</span><strong>${subtotal.toLocaleString("ar-EG")} ج.م</strong></div>
         <div class="summary-line"><span>مصاريف الشحن (3 أيام)</span><strong>${shipping.toLocaleString("ar-EG")} ج.م${isRemote ? " (تأكيد للمناطق البعيدة)" : ""}</strong></div>
-        ${hasBigSub ? `<div class="summary-line" style="color:#0f766e;"><span>ملاحظة</span><strong>تم ضبط شحن الصبات تلقائياً</strong></div>` : ""}
+        ${hasBigSub ? `<div class="summary-line" style="color:var(--ok);"><span>ملاحظة</span><strong>تم ضبط شحن الصبات تلقائياً</strong></div>` : ""}
         <div class="summary-line"><span>الإجمالي الكلي</span><strong>${total.toLocaleString("ar-EG")} ج.م</strong></div>
         <div class="summary-line"><span>المطلوب تحويله الآن</span><strong>${payNow.toLocaleString("ar-EG")} ج.م</strong></div>
         <div class="summary-line"><span>عند الاستلام</span><strong>${codRest.toLocaleString("ar-EG")} ج.م</strong></div>
@@ -561,34 +662,25 @@
       const address = document.getElementById("custAddress").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       if (!name || !address || !phone) return toast("أكمل الاسم الثلاثي والعنوان ورقم التواصل");
-
       const { gov, tierLabel, shipping, isRemote } = getShippingInfo();
       const subtotal = getSubtotal();
       const mode = document.querySelector('input[name="payMode"]:checked').value;
       const modeLabel = mode === "shipping_only"
         ? `مصاريف الشحن فقط (${shipping} ج.م) والباقي عند الاستلام (${subtotal} ج.م)`
         : `دفع المبلغ كامل أونلاين (${subtotal + shipping} ج.م)`;
-
       const itemsText = state.cart.map(item => {
         const p = state.products.find(x => x.id === item.id);
         return p ? `- ${p.title} × ${item.qty} = ${p.price * item.qty} ج.م` : "";
       }).filter(Boolean).join("\n");
-
       const msg = [
         "طلب جديد - hykaya store",
-        `الاسم الثلاثي: ${name}`,
-        `المحافظة / المنطقة: ${gov}`,
-        `شريحة الشحن: ${tierLabel}`,
-        `العنوان بالتفصيل: ${address}`,
-        `رقم التواصل: ${phone}`,
-        "المنتجات:",
-        itemsText,
+        `الاسم الثلاثي: ${name}`, `المحافظة / المنطقة: ${gov}`, `شريحة الشحن: ${tierLabel}`,
+        `العنوان بالتفصيل: ${address}`, `رقم التواصل: ${phone}`, "المنتجات:", itemsText,
         `الشحن: ${shipping} ج.م (مدة التوصيل 3 أيام)`,
         isRemote ? "تنبيه: الصعيد/سوهاج/المناطق البعيدة — يتم تأكيد الشحن النهائي قبل التحويل." : "",
         `نظام الدفع: ${modeLabel}`,
         `فودافون كاش: ${state.config.vodafone} | إنستاباي: ${state.config.instapay}`
       ].filter(Boolean).join("\n");
-
       window.open(`https://wa.me/${state.config.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
@@ -598,35 +690,25 @@
       document.getElementById("cfgInsta").value = state.config.instapay;
     }
 
-    function saveConfig() {
+    function saveConfigAndStore() {
       if (!adminUnlocked) return;
       state.config.whatsapp = document.getElementById("cfgWa").value.replace(/\D/g, "") || DEFAULT_DATA.config.whatsapp;
       state.config.vodafone = document.getElementById("cfgVf").value.trim() || DEFAULT_DATA.config.vodafone;
       state.config.instapay = document.getElementById("cfgInsta").value.trim() || DEFAULT_DATA.config.instapay;
-      saveState();
-      syncWaFloat();
-      toast("تم حفظ البيانات");
+      saveState(); syncWaFloat(); toast("تم حفظ الإعدادات");
     }
 
     function resetStore() {
       if (!adminUnlocked) return;
+      const keptDeleted = [...state.deletedIds];
       state = cloneDefault();
-      cancelEditProduct();
-      saveState();
-      renderProducts();
-      renderAdminProducts();
-      fillAdmin();
-      updateCartBadge();
-      syncWaFloat();
-      toast("تمت إعادة ضبط المتجر");
+      state.deletedIds = keptDeleted;
+      state.products = state.products.filter(p => !keptDeleted.includes(p.id));
+      cancelEditProduct(); saveState(); renderProducts(); refreshAdminUI(); updateCartBadge(); syncWaFloat();
+      toast("تمت إعادة الضبط مع الحفاظ على المحذوفات");
     }
 
-    function onFilePicked(input) {
-      const label = document.getElementById("pFileName");
-      label.textContent = input.files && input.files[0] ? input.files[0].name : "لم يتم اختيار صورة";
-    }
-
-    function compressImage(file, maxW = 700, quality = 0.72) {
+    function compressImage(file, maxW = 720, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -641,44 +723,62 @@
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
-          img.onerror = reject;
-          img.src = reader.result;
+          img.onerror = reject; img.src = reader.result;
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        reader.onerror = reject; reader.readAsDataURL(file);
       });
+    }
+
+    async function onFilesPicked(input) {
+      pickedImages = [];
+      const files = Array.from(input.files || []);
+      document.getElementById("pFilesName").textContent = files.length ? `${files.length} صورة مختارة` : "لم يتم اختيار صور";
+      for (const f of files.slice(0, 6)) {
+        try { pickedImages.push(await compressImage(f)); } catch {}
+      }
+      document.getElementById("pPreviewStrip").innerHTML = pickedImages.map(src => `<img src="${src}" />`).join("");
+    }
+
+    function parseSpecs(text) {
+      const specs = {};
+      text.split("\n").map(s => s.trim()).filter(Boolean).forEach(line => {
+        const [k, ...rest] = line.split(/[:：]/);
+        if (k && rest.length) specs[k.trim()] = rest.join(":").trim();
+      });
+      return specs;
     }
 
     function startEditProduct(id) {
       if (!adminUnlocked) return;
       const p = state.products.find(x => x.id === id);
       if (!p) return;
+      switchAdminTab("products");
       editingProductId = id;
+      pickedImages = [];
       document.getElementById("pTitle").value = p.title;
       document.getElementById("pPrice").value = p.price;
       document.getElementById("pCat").value = p.category;
-      document.getElementById("pImg").value = p.image.startsWith("data:") ? "" : p.image;
-      document.getElementById("pFile").value = "";
-      document.getElementById("pFileName").textContent = p.image.startsWith("data:") ? "صورة محفوظة حالياً (اختر لتغييرها)" : "لم يتم اختيار صورة";
+      document.getElementById("pImgs").value = (p.images || []).filter(u => !u.startsWith("data:")).join("\n");
+      document.getElementById("pFiles").value = "";
+      document.getElementById("pFilesName").textContent = `${(p.images || []).length} صورة حالية`;
+      document.getElementById("pPreviewStrip").innerHTML = (p.images || []).map(src => `<img src="${src}" />`).join("");
       document.getElementById("pFeatures").value = (p.features || []).join("\n");
+      document.getElementById("pSpecs").value = Object.entries(p.specs || {}).map(([k, v]) => `${k}: ${v}`).join("\n");
       document.getElementById("pDesc").value = p.desc || "";
       document.getElementById("editBanner").style.display = "flex";
       document.getElementById("editBannerText").textContent = `تعديل المنتج: ${p.title}`;
       document.getElementById("saveProductBtn").textContent = "حفظ التعديلات";
-      document.querySelector("#adminModal .modal").scrollTop = 180;
+      document.querySelector("#adminModal .modal").scrollTop = 60;
     }
 
     function cancelEditProduct() {
-      editingProductId = null;
+      editingProductId = null; pickedImages = [];
       document.getElementById("editBanner").style.display = "none";
       document.getElementById("saveProductBtn").textContent = "إضافة المنتج";
-      document.getElementById("pTitle").value = "";
-      document.getElementById("pPrice").value = "";
-      document.getElementById("pFile").value = "";
-      document.getElementById("pFileName").textContent = "لم يتم اختيار صورة";
-      document.getElementById("pImg").value = "";
-      document.getElementById("pFeatures").value = "";
-      document.getElementById("pDesc").value = "";
+      ["pTitle","pPrice","pImgs","pFeatures","pSpecs","pDesc"].forEach(id => (document.getElementById(id).value = ""));
+      document.getElementById("pFiles").value = "";
+      document.getElementById("pFilesName").textContent = "لم يتم اختيار صور";
+      document.getElementById("pPreviewStrip").innerHTML = "";
     }
 
     async function saveProduct() {
@@ -686,66 +786,59 @@
       const title = document.getElementById("pTitle").value.trim();
       const price = Number(document.getElementById("pPrice").value);
       if (!title || !price) return toast("اكتب اسم المنتج والسعر");
-
-      const fileInput = document.getElementById("pFile");
-      const urlInput = document.getElementById("pImg").value.trim();
+      const urlList = document.getElementById("pImgs").value.split("\n").map(s => s.trim()).filter(Boolean);
       const existing = editingProductId ? state.products.find(x => x.id === editingProductId) : null;
-      let image = urlInput || existing?.image || "https://placehold.co/400x300/f7f8fa/111827?text=hykaya";
+      let images = [...pickedImages, ...urlList];
+      if (!images.length) images = existing?.images || ["https://placehold.co/600x450/f5f7fa/0f172a?text=hykaya"];
 
-      if (fileInput.files && fileInput.files[0]) {
-        try {
-          image = await compressImage(fileInput.files[0]);
-        } catch {
-          return toast("تعذر قراءة الصورة، جرّب صورة تانية");
-        }
-      }
-
-      const features = document.getElementById("pFeatures").value.split("\n").map(s => s.trim()).filter(Boolean);
       const payload = {
-        title,
-        price,
-        category: document.getElementById("pCat").value,
-        image,
-        features,
+        title, price, category: document.getElementById("pCat").value, images,
+        features: document.getElementById("pFeatures").value.split("\n").map(s => s.trim()).filter(Boolean),
+        specs: parseSpecs(document.getElementById("pSpecs").value),
         desc: document.getElementById("pDesc").value.trim()
       };
 
-      if (existing) {
-        Object.assign(existing, payload);
-        toast("تم تعديل المنتج");
-      } else {
-        state.products.unshift({ id: Date.now(), ...payload });
-        toast("تمت إضافة المنتج");
-      }
+      if (existing) { Object.assign(existing, payload); toast("تم تعديل المنتج"); }
+      else { state.products.unshift({ id: Date.now(), ...payload }); toast("تمت إضافة المنتج"); }
 
-      saveState();
-      renderProducts();
-      renderAdminProducts();
-      cancelEditProduct();
+      saveState(); renderProducts(); renderAdminProducts(); cancelEditProduct();
     }
 
     function deleteProduct(id) {
       if (!adminUnlocked) return;
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
       state.products = state.products.filter(x => x.id !== id);
       state.cart = state.cart.filter(i => i.id !== id);
+      if (!state.deletedIds.includes(id)) state.deletedIds.push(id);
+      state.trash.unshift({ ...p, deletedAt: Date.now() });
       if (editingProductId === id) cancelEditProduct();
-      saveState();
-      renderProducts();
-      renderAdminProducts();
-      updateCartBadge();
-      toast("تم حذف المنتج");
+      saveState(); renderProducts(); refreshAdminUI(); updateCartBadge(); toast("اتنقل لسلة المهملات (30 يوم)");
+    }
+
+    function restoreFromTrash(id) {
+      if (!adminUnlocked) return;
+      const item = state.trash.find(x => x.id === id);
+      if (!item) return;
+      state.trash = state.trash.filter(x => x.id !== id);
+      state.deletedIds = state.deletedIds.filter(x => x !== id);
+      const { deletedAt, ...product } = item;
+      state.products.unshift(product);
+      saveState(); renderProducts(); refreshAdminUI(); toast("تمت استعادة المنتج");
+    }
+
+    function deleteTrashForever(id) {
+      if (!adminUnlocked) return;
+      state.trash = state.trash.filter(x => x.id !== id);
+      saveState(); renderTrash(); toast("تم الحذف نهائياً");
     }
 
     function renderAdminProducts() {
-      const box = document.getElementById("adminProductsList");
-      box.innerHTML = state.products.map(p => `
+      document.getElementById("adminProductsList").innerHTML = state.products.map(p => `
         <div class="admin-item">
-          <div style="display:flex; align-items:center; gap:8px;">
-            <img class="admin-thumb" src="${p.image}" alt="${p.title}" onerror="this.src='https://placehold.co/400x300/f7f8fa/111827?text=hykaya'" />
-            <div>
-              <strong>${p.title}</strong><br>
-              <span style="color:var(--muted); font-size:0.76rem;">${Number(p.price).toLocaleString("ar-EG")} ج.م • ${p.category}</span>
-            </div>
+          <div style="display:flex; align-items:center; gap:9px;">
+            <img class="admin-thumb" src="${(p.images || [])[0]}" alt="${p.title}" onerror="this.src='https://placehold.co/600x450/f5f7fa/0f172a?text=hykaya'" />
+            <div><strong>${p.title}</strong><br><span style="color:var(--muted); font-size:0.76rem;">${Number(p.price).toLocaleString("ar-EG")} ج.م • ${p.category}</span></div>
           </div>
           <div style="display:flex; gap:6px;">
             <button onclick="startEditProduct(${p.id})">تعديل</button>
@@ -755,18 +848,36 @@
       `).join("");
     }
 
-    function syncWaFloat() {
-      document.getElementById("waFloat").href = `https://wa.me/${state.config.whatsapp}`;
+    function renderTrash() {
+      purgeExpiredTrash();
+      document.getElementById("trashCount").textContent = state.trash.length;
+      const box = document.getElementById("trashList");
+      if (!state.trash.length) { box.innerHTML = `<p style="color:var(--muted); font-size:0.85rem;">سلة المهملات فارغة.</p>`; return; }
+      box.innerHTML = state.trash.map(p => {
+        const daysLeft = Math.max(1, Math.ceil((TRASH_TTL_MS - (Date.now() - (p.deletedAt || Date.now()))) / (24*60*60*1000)));
+        return `
+          <div class="admin-item">
+            <div><strong>${p.title}</strong><br><span style="color:var(--muted); font-size:0.76rem;">يُحذف تلقائياً خلال ${daysLeft} يوم</span></div>
+            <div style="display:flex; gap:6px;">
+              <button class="primary" onclick="restoreFromTrash(${p.id})">استعادة</button>
+              <button class="danger" onclick="deleteTrashForever(${p.id})">حذف نهائي</button>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
+    function syncWaFloat() { document.getElementById("waFloat").href = `https://wa.me/${state.config.whatsapp}`; }
+
+    purgeExpiredTrash();
+    saveState();
     renderCats();
     renderProducts();
     updateCartBadge();
+    
     syncWaFloat();
 
-    if (new URLSearchParams(location.search).get("admin") === ADMIN_PIN) {
-      openAdminGate();
-    }
+    if (new URLSearchParams(location.search).get("admin") === ADMIN_PIN) openAdminGate();
   </script>
 </body>
 </html>
