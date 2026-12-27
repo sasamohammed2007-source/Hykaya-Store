@@ -562,3 +562,295 @@ function compressImage(file, maxW = 800, quality = 0.68) {
         canvas.width = Math.max(1, Math.round(img.width * scale));
         canvas.height = Math.max(1, Math.round(img.height * scale));
         canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ---------- Product Image Picking ---------- */
+async function onFilesPicked(input) {
+  pickedImages = [];
+  const files = Array.from(input.files || []);
+  document.getElementById("pFilesName").textContent = files.length ? `${files.length} صورة مختارة` : "لم يتم اختيار صور";
+  for (const f of files.slice(0, 6)) {
+    try { pickedImages.push(await compressImage(f)); } catch {}
+  }
+  document.getElementById("pPreviewStrip").innerHTML = pickedImages.map(src => `<img src="${src}" />`).join("");
+}
+
+/* ---------- Hero Image Picking ---------- */
+async function onHeroFilePicked(input) {
+  pickedHeroImage = "";
+  const file = input.files && input.files[0];
+  if (!file) return;
+  try {
+    pickedHeroImage = await compressImage(file, 960, 0.72);
+    document.getElementById("hFileName").textContent = file.name;
+    document.getElementById("hPreviewStrip").innerHTML = `<img src="${pickedHeroImage}" />`;
+  } catch { toast("تعذر قراءة الصورة"); }
+}
+
+/* ---------- Hero CRUD ---------- */
+function startEditHero(id) {
+  if (!adminUnlocked) return;
+  const s = state.heroSlides.find(x => x.id === id);
+  if (!s) return;
+  switchAdminTab("hero");
+  editingHeroId = id;
+  pickedHeroImage = "";
+  document.getElementById("hTag").value = s.tag || "";
+  document.getElementById("hTitle").value = s.title || "";
+  document.getElementById("hSub").value = s.sub || "";
+  document.getElementById("hCat").value = s.cat || CATEGORIES[0];
+  document.getElementById("hImg").value = (s.img || "").startsWith("data:") ? "" : (s.img || "");
+  document.getElementById("hFile").value = "";
+  document.getElementById("hFileName").textContent = "الصورة الحالية محفوظة";
+  document.getElementById("hPreviewStrip").innerHTML = s.img ? `<img src="${s.img}" />` : "";
+  document.getElementById("heroEditBanner").style.display = "flex";
+  document.getElementById("heroEditBannerText").textContent = `تعديل بانر: ${s.title}`;
+  document.getElementById("saveHeroBtn").textContent = "حفظ التعديلات";
+}
+
+function cancelEditHero() {
+  editingHeroId = null;
+  pickedHeroImage = "";
+  document.getElementById("heroEditBanner").style.display = "none";
+  document.getElementById("saveHeroBtn").textContent = "إضافة بانر";
+  ["hTag", "hTitle", "hSub", "hImg"].forEach(id => (document.getElementById(id).value = ""));
+  document.getElementById("hFile").value = "";
+  document.getElementById("hFileName").textContent = "لم يتم اختيار صورة";
+  document.getElementById("hPreviewStrip").innerHTML = "";
+}
+
+function saveHeroSlide() {
+  if (!adminUnlocked) return;
+  const title = document.getElementById("hTitle").value.trim();
+  if (!title) return toast("اكتب عنوان البانر");
+  const tag = document.getElementById("hTag").value.trim() || "حكاية HM";
+  const sub = document.getElementById("hSub").value.trim();
+  const cat = document.getElementById("hCat").value;
+  const urlVal = document.getElementById("hImg").value.trim();
+  const existing = editingHeroId ? state.heroSlides.find(x => x.id === editingHeroId) : null;
+  const img = pickedHeroImage || urlVal || existing?.img || DEFAULT_HERO_SLIDES[0].img;
+  const payload = { tag, title, sub, cat, img };
+  if (existing) { Object.assign(existing, payload); toast("تم تعديل البانر"); }
+  else { state.heroSlides.unshift({ id: Date.now(), ...payload }); toast("تمت إضافة البانر"); }
+  saveState();
+  renderHeroSlider();
+  renderAdminHero();
+  cancelEditHero();
+}
+
+function deleteHeroSlide(id) {
+  if (!adminUnlocked) return;
+  state.heroSlides = state.heroSlides.filter(x => x.id !== id);
+  if (editingHeroId === id) cancelEditHero();
+  saveState();
+  renderHeroSlider();
+  renderAdminHero();
+  toast("تم حذف البانر");
+}
+
+function resetHeroSlides() {
+  if (!adminUnlocked) return;
+  state.heroSlides = DEFAULT_HERO_SLIDES.map(s => ({ ...s }));
+  cancelEditHero();
+  saveState();
+  renderHeroSlider();
+  renderAdminHero();
+  toast("تمت استعادة البانرات");
+}
+
+function renderAdminHero() {
+  const box = document.getElementById("adminHeroList");
+  if (!state.heroSlides.length) { box.innerHTML = `<p style="color:var(--muted);">لا توجد بانرات حالياً.</p>`; return; }
+  box.innerHTML = state.heroSlides.map(s => `<div class="admin-item"><div style="display:flex; align-items:center; gap:9px;"><img class="admin-thumb" style="width:76px; height:48px;" src="${s.img}" alt="${s.title}" /><div><strong>${s.title}</strong><br><span style="color:var(--muted); font-size:0.76rem;">${s.tag} • ${s.cat}</span></div></div><div style="display:flex; gap:6px;"><button onclick="startEditHero(${s.id})">تعديل</button><button class="danger" onclick="deleteHeroSlide(${s.id})">حذف</button></div></div>`).join("");
+}
+
+/* ---------- Product CRUD ---------- */
+function parseSpecs(text) {
+  const specs = {};
+  text.split("\n").map(s => s.trim()).filter(Boolean).forEach(line => {
+    const [k, ...rest] = line.split(/[:：]/);
+    if (k && rest.length) specs[k.trim()] = rest.join(":").trim();
+  });
+  return specs;
+}
+
+function startEditProduct(id) {
+  if (!adminUnlocked) return;
+  const p = state.products.find(x => x.id === id);
+  if (!p) return;
+  switchAdminTab("products");
+  editingProductId = id;
+  pickedImages = [];
+  document.getElementById("pTitle").value = p.title;
+  document.getElementById("pPrice").value = p.price;
+  document.getElementById("pCat").value = p.category;
+  document.getElementById("pImgs").value = (p.images || []).filter(u => !u.startsWith("data:")).join("\n");
+  document.getElementById("pFiles").value = "";
+  document.getElementById("pFilesName").textContent = `${(p.images || []).length} صورة حالية`;
+  document.getElementById("pPreviewStrip").innerHTML = (p.images || []).map(src => `<img src="${src}" />`).join("");
+  document.getElementById("pFeatures").value = (p.features || []).join("\n");
+  document.getElementById("pSpecs").value = Object.entries(p.specs || {}).map(([k, v]) => `${k}: ${v}`).join("\n");
+  document.getElementById("pDesc").value = p.desc || "";
+  document.getElementById("editBanner").style.display = "flex";
+  document.getElementById("editBannerText").textContent = `تعديل المنتج: ${p.title}`;
+  document.getElementById("saveProductBtn").textContent = "حفظ التعديلات";
+}
+
+function cancelEditProduct() {
+  editingProductId = null;
+  pickedImages = [];
+  document.getElementById("editBanner").style.display = "none";
+  document.getElementById("saveProductBtn").textContent = "إضافة المنتج";
+  ["pTitle", "pPrice", "pImgs", "pFeatures", "pSpecs", "pDesc"].forEach(id => (document.getElementById(id).value = ""));
+  document.getElementById("pFiles").value = "";
+  document.getElementById("pFilesName").textContent = "لم يتم اختيار صور";
+  document.getElementById("pPreviewStrip").innerHTML = "";
+}
+
+async function saveProduct() {
+  if (!adminUnlocked) return;
+  const title = document.getElementById("pTitle").value.trim();
+  const price = Number(document.getElementById("pPrice").value);
+  if (!title || !price) return toast("اكتب اسم المنتج والسعر");
+  const urlList = document.getElementById("pImgs").value.split("\n").map(s => s.trim()).filter(Boolean);
+  const existing = editingProductId ? state.products.find(x => x.id === editingProductId) : null;
+  let images = [...pickedImages, ...urlList];
+  if (!images.length) images = existing?.images || ["https://placehold.co/900x520/efecec/16161a?text=hykaya"];
+  const payload = {
+    title, price,
+    category: document.getElementById("pCat").value,
+    images,
+    features: document.getElementById("pFeatures").value.split("\n").map(s => s.trim()).filter(Boolean),
+    specs: parseSpecs(document.getElementById("pSpecs").value),
+    desc: document.getElementById("pDesc").value.trim()
+  };
+  if (existing) { Object.assign(existing, payload); toast("تم تعديل المنتج"); }
+  else { state.products.unshift({ id: Date.now(), ...payload }); toast("تمت إضافة المنتج"); }
+  saveState();
+  renderProducts();
+  renderAdminProducts();
+  cancelEditProduct();
+}
+
+function deleteProduct(id) {
+  if (!adminUnlocked) return;
+  const p = state.products.find(x => x.id === id);
+  if (!p) return;
+  state.products = state.products.filter(x => x.id !== id);
+  state.cart = state.cart.filter(i => i.id !== id);
+  if (!state.deletedIds.includes(id)) state.deletedIds.push(id);
+  state.trash.unshift({ ...p, deletedAt: Date.now() });
+  if (editingProductId === id) cancelEditProduct();
+  saveState();
+  renderProducts();
+  refreshAdminUI();
+  updateCartBadge();
+  toast("اتنقل لسلة المهملات");
+}
+
+function restoreFromTrash(id) {
+  if (!adminUnlocked) return;
+  const item = state.trash.find(x => x.id === id);
+  if (!item) return;
+  state.trash = state.trash.filter(x => x.id !== id);
+  state.deletedIds = state.deletedIds.filter(x => x !== id);
+  const { deletedAt, ...product } = item;
+  state.products.unshift(product);
+  saveState();
+  renderProducts();
+  refreshAdminUI();
+  toast("تمت الاستعادة");
+}
+
+function deleteTrashForever(id) {
+  if (!adminUnlocked) return;
+  state.trash = state.trash.filter(x => x.id !== id);
+  saveState();
+  renderTrash();
+  toast("تم الحذف نهائياً");
+}
+
+function renderAdminProducts() {
+  document.getElementById("adminProductsList").innerHTML = state.products.map(p => `<div class="admin-item"><div style="display:flex; align-items:center; gap:9px;"><img class="admin-thumb" src="${(p.images || [])[0]}" alt="${p.title}" /><div><strong>${p.title}</strong><br><span style="color:var(--muted); font-size:0.76rem;">${Number(p.price).toLocaleString("ar-EG")} ج.م • ${p.category}</span></div></div><div style="display:flex; gap:6px;"><button onclick="startEditProduct(${p.id})">تعديل</button><button class="danger" onclick="deleteProduct(${p.id})">حذف</button></div></div>`).join("");
+}
+
+/* ---------- Categories Images ---------- */
+function renderAdminCategories() {
+  document.getElementById("adminCategoriesList").innerHTML = CATEGORIES.map(cat => {
+    const key = encodeURIComponent(cat);
+    const img = state.categoryImages[cat] || DEFAULT_CATEGORY_IMAGES[cat];
+    return `<div class="admin-item" style="flex-direction:column; align-items:stretch; gap:8px;"><div style="display:flex; align-items:center; gap:10px;"><img class="admin-thumb" style="width:84px; height:52px;" src="${img}" alt="${cat}" onerror="this.src='${DEFAULT_CATEGORY_IMAGES[cat]}'" /><div style="flex:1;"><strong>${cat}</strong></div><input type="file" accept="image/*" id="catFile_${key}" style="display:none;" onchange="onCategoryFilePicked('${key}', this)" /><button type="button" class="primary" onclick="document.getElementById('catFile_${key}').click()">تغيير الصورة</button></div><div style="display:flex; gap:6px;"><input id="catUrl_${key}" placeholder="أو ضع رابط صورة للمصنف..." value="${img.startsWith("data:") ? "" : img}" /><button type="button" class="save-btn" onclick="saveCategoryUrl('${key}')">حفظ</button></div></div>`;
+  }).join("");
+}
+
+function resetCategoryImages() {
+  if (!adminUnlocked) return;
+  state.categoryImages = { ...DEFAULT_CATEGORY_IMAGES };
+  saveState();
+  renderAdminCategories();
+  toast("تمت استعادة الصور");
+}
+
+async function onCategoryFilePicked(encodedCat, input) {
+  if (!adminUnlocked) return;
+  const cat = decodeURIComponent(encodedCat);
+  const file = input.files && input.files[0];
+  if (!file) return;
+  try {
+    state.categoryImages[cat] = await compressImage(file, 960, 0.72);
+    saveState();
+    renderAdminCategories();
+    toast(`تم تحديث صورة ${cat}`);
+  } catch { toast("تعذر قراءة الصورة"); }
+}
+
+function saveCategoryUrl(encodedCat) {
+  if (!adminUnlocked) return;
+  const cat = decodeURIComponent(encodedCat);
+  const val = document.getElementById("catUrl_" + encodedCat).value.trim();
+  state.categoryImages[cat] = val || DEFAULT_CATEGORY_IMAGES[cat];
+  saveState();
+  renderCatsPanel(selectedSidebarCat);
+  renderAdminCategories();
+  toast(`تم حفظ صورة ${cat}`);
+}
+
+/* ---------- Trash ---------- */
+function renderTrash() {
+  purgeExpiredTrash();
+  document.getElementById("trashCount").textContent = state.trash.length;
+  const box = document.getElementById("trashList");
+  if (!state.trash.length) { box.innerHTML = `<p style="color:var(--muted);">سلة المهملات فارغة.</p>`; return; }
+  box.innerHTML = state.trash.map(p => {
+    const daysLeft = Math.max(1, Math.ceil((TRASH_TTL_MS - (Date.now() - (p.deletedAt || Date.now()))) / (24 * 60 * 60 * 1000)));
+    return `<div class="admin-item"><div><strong>${p.title}</strong><br><span style="color:var(--muted); font-size:0.76rem;">يُحذف خلال ${daysLeft} يوم</span></div><div style="display:flex; gap:6px;"><button class="primary" onclick="restoreFromTrash(${p.id})">استعادة</button><button class="danger" onclick="deleteTrashForever(${p.id})">حذف نهائي</button></div></div>`;
+  }).join("");
+}
+
+/* ---------- WhatsApp ---------- */
+function syncWaFloat() {
+  const url = `https://wa.me/${state.config.whatsapp}`;
+  document.getElementById("waFloat").href = url;
+  document.getElementById("navSupport").href = url;
+}
+
+/* ---------- Init ---------- */
+purgeExpiredTrash();
+saveState();
+renderQuickCats();
+renderHeroSlider();
+renderCatSelects();
+updateFilterBar();
+renderProducts();
+updateCartBadge();
+syncWaFloat();
+
+if (new URLSearchParams(location.search).get("admin") === ADMIN_PIN) openAdminGate();
