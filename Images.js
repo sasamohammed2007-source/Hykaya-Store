@@ -13,7 +13,7 @@ const IMAGE_ASSETS = {
   /* ---------- صور المنتجات ---------- */
   "charger_1": "https://placehold.co/900x520/efecec/16161a?text=Charger+1",
   "charger_2": "https://placehold.co/900x520/e5e0e1/16161a?text=Charger+2",
-  "cable_1": "https://placehold.co/900x520/efecec/16161a?text=Cable",
+  "cable_1": "https://i.top4top.io/p_4013dtp350.jpeg
   "speaker_1": "https://placehold.co/900x520/efecec/16161a?text=Speaker",
   "speaker_2": "https://placehold.co/900x520/efecec/16161a?text=Portable",
   "ps_1": "https://placehold.co/900x520/efecec/16161a?text=PS",
