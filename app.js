@@ -1,5 +1,5 @@
 /* ============================================================
-   hykaya store - app.js
+   hykaya store - app.js (النسخة النهائية)
    ============================================================ */
 
 const ADMIN_PIN = "2026";
@@ -25,30 +25,38 @@ const SUB_CATEGORIES = {
   "إكسسوارات": ["قواعد موبايل", "محولات", "حافظات"]
 };
 
-/* الصور من images.js — لو مش موجودة استخدم fallback */
+/* الصور من images.js */
 const IMG = (key, fallback) => (window.IMAGE_ASSETS && window.IMAGE_ASSETS[key]) || fallback;
 
-/* ⭐ البانرات — البانر بتاعك هنا */
+/* ⭐ البانرات — الصورة الجديدة أول بانر */
 const DEFAULT_HERO_SLIDES = [
   {
     id: 100,
+    tag: "إصدار خاص",
+    title: "Porsche 911 GT3 RS",
+    sub: "أداء أسطوري",
+    cat: "جيمينج",
+    img: IMG("hero_car", "https://g.top4top.io/s_40132iaa30.jpeg")
+  },
+  {
+    id: 101,
     tag: "حصري HM",
     title: "عرض خاص",
     sub: "لفترة محدودة",
     cat: "صبات كهرباء",
     img: IMG("hero_my_banner", "https://res.cloudinary.com/qictcqzs/image/upload/f_auto,q_auto/r07qxo_-_R_Download")
   },
-  { id: 101, tag: "إصدارات HM", title: "صوتيات وصبات بمواصفات رسمية", sub: "تصميم متزن وأداء صوتي واضح", cat: "صبات كهرباء", img: IMG("hero_audio", "https://placehold.co/900x400/2a1619/f8fafc?text=HM+Official+Audio") },
-  { id: 102, tag: "مجموعة مختارة", title: "أدوات تصوير وتجهيزات جيمينج", sub: "حلول عملية للمحتوى والألعاب", cat: "أدوات تصوير", img: IMG("hero_gear", "https://placehold.co/900x400/18181c/f3e8e9?text=HM+Pro+Gear") },
-  { id: 103, tag: "اعتمادية يومية", title: "شواحن سريعة وباور بانك", sub: "حماية متعددة وجودة مستقرة", cat: "شواحن وكابلات", img: IMG("hero_power", "https://placehold.co/900x400/331c20/f8fafc?text=HM+Power+Series") }
+  { id: 102, tag: "إصدارات HM", title: "صوتيات وصبات بمواصفات رسمية", sub: "تصميم متزن وأداء صوتي واضح", cat: "صبات كهرباء", img: IMG("hero_audio", "https://placehold.co/900x400/2a1619/f8fafc?text=HM+Official+Audio") },
+  { id: 103, tag: "مجموعة مختارة", title: "أدوات تصوير وتجهيزات جيمينج", sub: "حلول عملية للمحتوى والألعاب", cat: "أدوات تصوير", img: IMG("hero_gear", "https://placehold.co/900x400/18181c/f3e8e9?text=HM+Pro+Gear") },
+  { id: 104, tag: "اعتمادية يومية", title: "شواحن سريعة وباور بانك", sub: "حماية متعددة وجودة مستقرة", cat: "شواحن وكابلات", img: IMG("hero_power", "https://placehold.co/900x400/331c20/f8fafc?text=HM+Power+Series") }
 ];
 
 const DEFAULT_CATEGORY_IMAGES = Object.fromEntries(
   CATEGORIES.map(c => [c, `https://placehold.co/900x420/2a1619/f8fafc?text=${encodeURIComponent(c)}`])
 );
 
-/* ⭐ KEY متغير لـ v11 عشان البانر يظهر للكل */
-const KEY = "hykaya_store_hm_v11";
+/* ⭐ KEY متغير لـ v12 عشان الصورة تظهر للكل */
+const KEY = "hykaya_store_hm_v12";
 
 const DEFAULT_DATA = {
   config: { whatsapp: "201000000000" },
