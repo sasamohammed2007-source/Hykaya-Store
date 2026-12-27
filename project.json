@@ -1,19 +1,74 @@
 {
-  "name": "hykaya-store",
-  "version": "1.0.0",
-  "description": "متجر hykaya store - إكسسوارات وصوتيات وجيمينج",
-  "main": "index.html",
-  "scripts": {
-    "start": "npx serve .",
-    "dev": "npx serve ."
-  },
-  "keywords": ["store", "ecommerce", "arabic", "hykaya", "hm"],
-  "author": "hykaya store",
-  "license": "MIT",
   "config": {
-    "adminPin": "2026",
-    "storageKey": "hykaya_store_hm_v10",
-    "trashTTLDays": 30,
-    "defaultWhatsapp": "201000000000"
-  }
-}
+    "whatsapp": "201000000000"
+  },
+  "heroSlides": [
+    {
+      "id": 100,
+      "tag": "إصدار خاص",
+      "title": "Porsche 911 GT3 RS",
+      "sub": "أداء أسطوري",
+      "cat": "جيمينج",
+      "img": "https://g.top4top.io/s_40132iaa30.jpeg"
+    },
+    {
+      "id": 99,
+      "tag": "جديد",
+      "title": "عرض جديد",
+      "sub": "لفترة محدودة",
+      "cat": "إكسسوارات",
+      "img": "https://i.top4top.io/p_4013dtp350.jpeg"
+    },
+    {
+      "id": 101,
+      "tag": "حصري HM",
+      "title": "عرض خاص",
+      "sub": "لفترة محدودة",
+      "cat": "صبات كهرباء",
+      "img": "https://res.cloudinary.com/qictcqzs/image/upload/f_auto,q_auto/r07qxo_-_R_Download"
+    },
+    {
+      "id": 102,
+      "tag": "إصدارات HM",
+      "title": "صوتيات وصبات بمواصفات رسمية",
+      "sub": "تصميم متزن وأداء صوتي واضح",
+      "cat": "صبات كهرباء",
+      "img": "https://placehold.co/900x400/2a1619/f8fafc?text=HM+Official+Audio"
+    },
+    {
+      "id": 103,
+      "tag": "مجموعة مختارة",
+      "title": "أدوات تصوير وتجهيزات جيمينج",
+      "sub": "حلول عملية للمحتوى والألعاب",
+      "cat": "أدوات تصوير",
+      "img": "https://placehold.co/900x400/18181c/f3e8e9?text=HM+Pro+Gear"
+    },
+    {
+      "id": 104,
+      "tag": "اعتمادية يومية",
+      "title": "شواحن سريعة وباور بانك",
+      "sub": "حماية متعددة وجودة مستقرة",
+      "cat": "شواحن وكابلات",
+      "img": "https://placehold.co/900x400/331c20/f8fafc?text=HM+Power+Series"
+    }
+  ],
+  "categoryImages": {
+    "شواحن وكابلات": "https://placehold.co/900x420/2a1619/f8fafc?text=%D8%B4%D9%88%D8%A7%D8%AD%D9%86%20%D9%88%D9%83%D8%A7%D8%A8%D9%84%D8%A7%D8%AA",
+    "صبات كهرباء": "https://placehold.co/900x420/2a1619/f8fafc?text=%D8%B5%D8%A8%D8%A7%D8%AA%20%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1",
+    "صبات شحن": "https://placehold.co/900x420/2a1619/f8fafc?text=%D8%B5%D8%A8%D8%A7%D8%AA%20%D8%B4%D8%AD%D9%86",
+    "الراديوهات": "https://placehold.co/900x420/2a1619/f8fafc?text=%D8%A7%D9%84%D8%B1%D8%A7%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA",
+    "أدوات تصوير": "https://placehold.co/900x420/2a1619/f8fafc?text=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%AA%D8%B5%D9%88%D9%8A%D8%B1",
+    "جيمينج": "https://placehold.co/900x420/2a1619/f8fafc?text=%D8%AC%D9%8A%D9%85%D9%8A%D9%86%D8%AC",
+    "بلايستيشن": "https://placehold.co/900x420/2a1619/f8fafc?text=%D8%A8%D9%84%D8%A7%D9%8A%D8%B3%D8%AA%D9%8A%D8%B4%D9%86",
+    "شنط": "https://placehold.co/900x420/2a1619/f8fafc?text=%D8%B4%D9%86%D8%B7",
+    "باور بانك": "https://placehold.co/900x420/2a1619/f8fafc?text=%D8%A8%D8%A7%D9%88%D8%B1%20%D8%A8%D8%A7%D9%86%D9%83",
+    "سماعات": "https://placehold.co/900x420/2a1619/f8fafc?text=%D8%B3%D9%85%D8%A7%D8%B9%D8%A7%D8%AA",
+    "إكسسوارات": "https://placehold.co/900x420/2a1619/f8fafc?text=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA"
+  },
+  "products": [
+    {
+      "id": 1798403701259,
+      "title": "الزاني",
+      "price": 600,
+      "category": "شواحن وكابلات",
+      "images": [
