@@ -1,0 +1,19 @@
+{
+  "name": "hykaya-store",
+  "version": "1.0.0",
+  "description": "متجر hykaya store - إكسسوارات وصوتيات وجيمينج",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  },
+  "keywords": ["store", "ecommerce", "arabic", "hykaya", "hm"],
+  "author": "hykaya store",
+  "license": "MIT",
+  "config": {
+    "adminPin": "2026",
+    "storageKey": "hykaya_store_hm_v10",
+    "trashTTLDays": 30,
+    "defaultWhatsapp": "201000000000"
+  }
+}
