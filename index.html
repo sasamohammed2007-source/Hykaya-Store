@@ -6,57 +6,55 @@
   <title>hykaya store</title>
   <style>
     :root {
-      --bg: #f7f7fa;
+      --bg: #f6f4f4;
       --card: #ffffff;
-      --surface: #f1f2f6;
-      --surface-2: #e7e8ee;
-      --ink: #181920;
-      --muted: #676a78;
-      --line: #e4e5ec;
-      --noon-yellow: #feee00;
-      --hm-red: #dc2626;
-      --hm-red-dark: #b91c1c;
-      --hm-soft: #fef2f2;
-      --hm-dark: #18181c;
-      --wa: #16a34a;
-      --danger: #dc2626;
-      --ok: #0f766e;
-      --shadow: 0 8px 24px rgba(24, 25, 32, 0.06);
-      --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
+      --surface: #efecec;
+      --surface-2: #e5e0e1;
+      --ink: #16161a;
+      --muted: #66636d;
+      --line: #e2dcdd;
+      --hm-crimson: #8f1d24;
+      --hm-red: #b91c1c;
+      --hm-soft: #f9f1f2;
+      --hm-dark: #141418;
+      --wa: #15803d;
+      --danger: #b91c1c;
+      --ok: #115e59;
+      --shadow: 0 10px 28px rgba(22, 22, 26, 0.05);
+      --ease-corp: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 92px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 94px; -webkit-font-smoothing: antialiased; }
 
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(22px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     @keyframes panelReveal {
-      from { opacity: 0; transform: translateX(-18px); }
+      from { opacity: 0; transform: translateX(-16px); }
       to { opacity: 1; transform: translateX(0); }
     }
     @keyframes galleryGlide {
-      from { opacity: 0.15; transform: translateX(14px) scale(0.985); }
-      to { opacity: 1; transform: translateX(0) scale(1); }
+      from { opacity: 0.18; transform: translateX(12px); }
+      to { opacity: 1; transform: translateX(0); }
     }
     @keyframes sheetRise {
-      from { opacity: 0; transform: translateY(44px); }
+      from { opacity: 0; transform: translateY(42px); }
       to { opacity: 1; transform: translateY(0); }
     }
     @keyframes badgePulse {
       0% { transform: scale(1); }
-      40% { transform: scale(1.32); }
-      70% { transform: scale(0.95); }
+      45% { transform: scale(1.25); }
       100% { transform: scale(1); }
     }
     @keyframes toastGlide {
-      from { opacity: 0; transform: translate(-50%, 18px) scale(0.95); }
-      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
     }
     @keyframes floatSoft {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-5px); }
+      50% { transform: translateY(-4px); }
     }
 
     header {
@@ -64,201 +62,202 @@
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
-      padding: 10px 12px 8px; display: flex; flex-direction: column; gap: 8px;
-      box-shadow: 0 4px 18px rgba(24, 25, 32, 0.04);
+      padding: 12px 14px 10px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 4px 20px rgba(22, 22, 26, 0.04);
     }
-    .header-top { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+    .header-top { display: flex; gap: 10px; align-items: center; justify-content: space-between; max-width: 1160px; width: 100%; margin: 0 auto; }
     .brand {
-      font-weight: 900; font-size: 1.02rem; cursor: pointer; user-select: none;
-      display: flex; align-items: center; gap: 9px;
-      transition: transform 0.35s var(--ease-smooth);
+      font-weight: 900; font-size: 1.04rem; cursor: pointer; user-select: none;
+      display: flex; align-items: center; gap: 10px;
+      transition: transform 0.35s var(--ease-corp);
     }
-    .brand:active { transform: scale(0.96); }
+    .brand:active { transform: scale(0.97); }
     .hm-badge {
       width: 44px; height: 44px; border-radius: 50%;
-      background: #0b0b0d; border: 1.5px solid var(--hm-red);
-      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.2);
+      background: #0b0b0d; border: 1.5px solid var(--hm-crimson);
+      box-shadow: 0 6px 16px rgba(143, 29, 36, 0.18);
       display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
-      transition: transform 0.55s var(--ease-spring);
+      transition: transform 0.55s var(--ease-glide), border-color 0.35s ease;
     }
-    .brand:hover .hm-badge { transform: rotate(-7deg) scale(1.06); }
+    .brand:hover .hm-badge { transform: rotate(-5deg) scale(1.04); border-color: var(--hm-red); }
     .hm-badge svg { width: 100%; height: 100%; display: block; }
-    .brand-meta { display: flex; flex-direction: column; line-height: 1.15; }
-    .brand-meta small { font-size: 0.68rem; color: var(--hm-red-dark); font-weight: 800; }
+    .brand-meta { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-meta small { font-size: 0.69rem; color: var(--hm-crimson); font-weight: 700; letter-spacing: 0.2px; }
 
-    .search-wrap { position: relative; display: flex; align-items: center; }
+    .search-wrap { position: relative; display: flex; align-items: center; max-width: 1160px; width: 100%; margin: 0 auto; }
     .search-input {
-      width: 100%; padding: 10px 38px 10px 36px; border: 1.5px solid var(--line);
-      border-radius: 12px; background: var(--surface); font-size: 0.86rem; color: var(--ink);
-      transition: border-color 0.3s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth), background-color 0.3s ease;
+      width: 100%; padding: 10px 38px 10px 36px; border: 1px solid var(--line);
+      border-radius: 11px; background: var(--surface); font-size: 0.86rem; color: var(--ink);
+      transition: border-color 0.35s var(--ease-corp), box-shadow 0.35s var(--ease-corp), background-color 0.3s ease;
     }
     .search-input:focus {
-      outline: none; background: #fff; border-color: var(--hm-dark);
-      box-shadow: 0 0 0 4px rgba(254, 238, 0, 0.45);
+      outline: none; background: #fff; border-color: var(--hm-crimson);
+      box-shadow: 0 0 0 3px rgba(143, 29, 36, 0.12);
     }
     .search-ico { position: absolute; right: 12px; color: var(--muted); pointer-events: none; display: flex; }
     .search-clear {
       position: absolute; left: 8px; border: none; background: transparent;
       color: var(--muted); padding: 4px 6px; font-size: 0.8rem;
-      transition: transform 0.28s var(--ease-smooth), color 0.25s ease;
     }
 
     .quick-cats {
       display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding: 2px 0;
+      max-width: 1160px; width: 100%; margin: 0 auto;
     }
     .quick-cats::-webkit-scrollbar { display: none; }
     .q-chip {
       flex-shrink: 0; border-radius: 999px; padding: 6px 13px; font-size: 0.76rem;
-      background: var(--surface); border: 1px solid var(--line); color: var(--ink);
-      transition: transform 0.32s var(--ease-spring), background-color 0.28s ease, border-color 0.28s ease;
+      background: #fff; border: 1px solid var(--line); color: var(--muted); font-weight: 700;
+      transition: transform 0.35s var(--ease-corp), background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
     }
     .q-chip.active {
-      background: var(--noon-yellow); color: var(--ink); border-color: #e6d600; font-weight: 900;
-      transform: translateY(-1px);
+      background: var(--hm-dark); color: #fff; border-color: var(--hm-dark);
     }
 
     button {
       border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-      padding: 8px 12px; border-radius: 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      padding: 8px 13px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: transform 0.32s var(--ease-spring), background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.32s var(--ease-smooth);
+      transition: transform 0.32s var(--ease-corp), background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.32s var(--ease-corp);
     }
-    button:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(24, 25, 32, 0.08); }
-    button:active { transform: scale(0.96); }
-    button.primary { background: var(--hm-red-dark); color: #fff; border-color: var(--hm-red-dark); }
-    button.primary:hover { background: var(--hm-red); box-shadow: 0 8px 18px rgba(220, 38, 38, 0.25); }
-    button.noon-btn { background: var(--noon-yellow); color: var(--ink); border-color: #e5d500; font-weight: 900; }
+    button:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(22, 22, 26, 0.08); }
+    button:active { transform: scale(0.97); }
+    button.primary { background: var(--hm-dark); color: #fff; border-color: var(--hm-dark); }
+    button.primary:hover { background: var(--hm-crimson); border-color: var(--hm-crimson); }
+    button.accent-btn { background: var(--hm-crimson); color: #fff; border-color: var(--hm-crimson); }
+    button.accent-btn:hover { background: var(--hm-red); border-color: var(--hm-red); }
     button.wa-btn { background: var(--wa); color: #fff; border-color: var(--wa); }
-    button.danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
+    button.danger { background: var(--hm-soft); color: var(--danger); border-color: #e6c6c8; }
     button.save-btn { background: var(--ok); color: #fff; border-color: var(--ok); }
-    .cart-pop { animation: badgePulse 0.6s var(--ease-spring); display: inline-block; }
+    .cart-pop { animation: badgePulse 0.55s var(--ease-glide); display: inline-block; }
 
-    .hero-wrap { max-width: 1140px; margin: 12px auto 0; padding: 0 12px; }
+    .hero-wrap { max-width: 1160px; margin: 14px auto 0; padding: 0 14px; }
     .hero-slider {
       display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
       scroll-behavior: smooth; scrollbar-width: none; padding-bottom: 4px;
     }
     .hero-slider::-webkit-scrollbar { display: none; }
     .hero-slide {
-      position: relative; flex: 0 0 86%; height: 164px; border-radius: 18px;
+      position: relative; flex: 0 0 86%; height: 170px; border-radius: 16px;
       overflow: hidden; scroll-snap-align: start; cursor: pointer;
-      border: 1.5px solid var(--line); background: #18181c;
-      animation: fadeSlideUp 0.65s var(--ease-smooth) both;
-      transition: transform 0.48s var(--ease-smooth), box-shadow 0.48s var(--ease-smooth), border-color 0.35s ease;
+      border: 1px solid var(--line); background: var(--hm-dark);
+      animation: fadeSlideUp 0.72s var(--ease-glide) both;
+      transition: transform 0.55s var(--ease-glide), box-shadow 0.55s var(--ease-glide), border-color 0.35s ease;
     }
-    @media (min-width: 768px) { .hero-slide { flex: 0 0 49%; height: 196px; } }
-    .hero-slide:hover { transform: translateY(-4px); border-color: rgba(220, 38, 38, 0.42); box-shadow: 0 16px 32px rgba(24, 25, 32, 0.14); }
-    .hero-slide img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; display: block; transition: transform 0.75s var(--ease-smooth); }
-    .hero-slide:hover img { transform: scale(1.06); }
+    @media (min-width: 768px) { .hero-slide { flex: 0 0 49%; height: 204px; } }
+    .hero-slide:hover { transform: translateY(-4px); border-color: rgba(143, 29, 36, 0.38); box-shadow: 0 18px 34px rgba(22, 22, 26, 0.14); }
+    .hero-slide img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; display: block; transition: transform 0.85s var(--ease-glide); }
+    .hero-slide:hover img { transform: scale(1.05); }
     .hero-overlay {
-      position: absolute; inset: 0; padding: 16px;
-      background: linear-gradient(90deg, rgba(20, 20, 24, 0.16) 0%, rgba(153, 27, 27, 0.72) 60%, rgba(20, 20, 24, 0.9) 100%);
+      position: absolute; inset: 0; padding: 18px;
+      background: linear-gradient(90deg, rgba(20, 20, 24, 0.18) 0%, rgba(143, 29, 36, 0.68) 62%, rgba(20, 20, 24, 0.92) 100%);
       display: flex; flex-direction: column; justify-content: flex-end; color: #fff;
     }
     .hero-tag {
-      align-self: flex-start; background: var(--noon-yellow); color: var(--ink);
-      font-size: 0.7rem; font-weight: 900; padding: 4px 10px; border-radius: 999px; margin-bottom: 7px;
-      transition: transform 0.45s var(--ease-smooth);
+      align-self: flex-start; background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.28); color: #fff;
+      font-size: 0.69rem; font-weight: 800; padding: 4px 11px; border-radius: 999px; margin-bottom: 8px;
+      transition: transform 0.45s var(--ease-corp);
     }
-    .hero-slide:hover .hero-tag { transform: translateX(-5px); }
+    .hero-slide:hover .hero-tag { transform: translateX(-4px); }
     .hero-title { font-size: 1.08rem; font-weight: 900; margin: 0; }
-    .hero-sub { font-size: 0.8rem; color: #fef9c3; margin-top: 3px; }
+    .hero-sub { font-size: 0.8rem; color: #f3e8e9; margin-top: 3px; }
 
     .section-head {
-      max-width: 1140px; margin: 14px auto 2px; padding: 0 12px;
+      max-width: 1160px; margin: 18px auto 4px; padding: 0 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .section-head h2 { margin: 0; font-size: 1rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
-    .section-bar { width: 5px; height: 18px; border-radius: 999px; background: var(--noon-yellow); border: 1px solid #e5d500; }
+    .section-head h2 { margin: 0; font-size: 1.02rem; font-weight: 900; display: flex; align-items: center; gap: 9px; }
+    .section-bar { width: 4px; height: 18px; border-radius: 999px; background: var(--hm-crimson); }
 
     .active-filter-bar {
-      max-width: 1140px; margin: 10px auto 0; padding: 0 12px;
+      max-width: 1160px; margin: 12px auto 0; padding: 0 14px;
       display: none; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .active-filter-bar.show { display: flex; animation: fadeSlideUp 0.45s var(--ease-smooth); }
+    .active-filter-bar.show { display: flex; animation: fadeSlideUp 0.5s var(--ease-glide); }
     .filter-pill {
-      background: var(--hm-soft); border: 1px solid #fecaca; color: var(--hm-red-dark);
-      border-radius: 999px; padding: 6px 13px; font-size: 0.8rem; font-weight: 800;
+      background: var(--hm-soft); border: 1px solid #e6c6c8; color: var(--hm-crimson);
+      border-radius: 999px; padding: 6px 14px; font-size: 0.8rem; font-weight: 800;
       display: inline-flex; align-items: center; gap: 8px;
     }
-    .filter-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hm-red); }
+    .filter-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--hm-crimson); }
 
     .feed {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px; padding: 10px 12px; max-width: 1140px; margin: 0 auto;
+      gap: 12px; padding: 10px 14px; max-width: 1160px; margin: 0 auto;
     }
     @media (min-width: 820px) { .feed { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
 
     .card {
       border: 1px solid var(--line); border-radius: 14px; background: var(--card);
       overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow);
-      opacity: 0; transform: translateY(24px) scale(0.975);
-      transition: opacity 0.68s var(--ease-smooth), transform 0.72s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth), border-color 0.35s ease;
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.72s var(--ease-glide), transform 0.76s var(--ease-glide), box-shadow 0.45s var(--ease-corp), border-color 0.35s ease;
       will-change: transform, opacity;
     }
-    .card.in-view { opacity: 1; transform: translateY(0) scale(1); }
-    .card:hover { transform: translateY(-5px); border-color: rgba(24, 25, 32, 0.22); box-shadow: 0 16px 32px rgba(24, 25, 32, 0.11); }
+    .card.in-view { opacity: 1; transform: translateY(0); }
+    .card:hover { transform: translateY(-5px); border-color: rgba(143, 29, 36, 0.28); box-shadow: 0 18px 34px rgba(22, 22, 26, 0.1); }
     .card-media { position: relative; background: var(--surface); cursor: pointer; overflow: hidden; }
-    .card-media img { width: 100%; height: 158px; object-fit: cover; display: block; transition: transform 0.7s var(--ease-smooth); }
-    .card:hover .card-media img { transform: scale(1.06); }
+    .card-media img { width: 100%; height: 160px; object-fit: cover; display: block; transition: transform 0.8s var(--ease-glide); }
+    .card:hover .card-media img { transform: scale(1.05); }
     .photo-badge {
       position: absolute; left: 8px; bottom: 8px;
-      background: rgba(24, 25, 32, 0.84); color: #fff; font-size: 0.68rem; font-weight: 700;
+      background: rgba(20, 20, 24, 0.84); color: #fff; font-size: 0.68rem; font-weight: 700;
       padding: 3px 8px; border-radius: 999px;
     }
-    .noon-pill {
+    .corp-pill {
       position: absolute; right: 8px; top: 8px;
-      background: var(--noon-yellow); color: var(--ink); font-size: 0.66rem; font-weight: 900;
-      padding: 3px 8px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.94); color: var(--hm-crimson); border: 1px solid var(--line);
+      font-size: 0.66rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
     }
-    .card-body { padding: 10px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-    .cat-tag { font-size: 0.68rem; color: var(--muted); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-body { padding: 11px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .cat-tag { font-size: 0.68rem; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .title {
-      font-size: 0.86rem; font-weight: 800; line-height: 1.35; cursor: pointer;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.3em;
+      font-size: 0.86rem; font-weight: 800; line-height: 1.38; cursor: pointer;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.35em;
     }
     .price { font-size: 0.98rem; font-weight: 900; color: var(--ink); margin-top: 2px; }
-    .card-foot { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .card-foot { display: flex; gap: 6px; margin-top: auto; padding-top: 7px; }
     .card-foot button { flex: 1; padding: 8px 6px; font-size: 0.76rem; border-radius: 9px; }
 
     .cats-modal-card {
       width: 100%; max-width: 820px; height: 84vh; max-height: 84vh;
-      background: #fff; border-radius: 24px 24px 0 0; overflow: hidden;
-      display: flex; flex-direction: column; animation: sheetRise 0.56s var(--ease-smooth);
+      background: #fff; border-radius: 22px 22px 0 0; overflow: hidden;
+      display: flex; flex-direction: column; animation: sheetRise 0.58s var(--ease-glide);
     }
     .cats-split { display: flex; flex: 1; min-height: 0; }
-    .cats-sidebar { width: 126px; flex-shrink: 0; overflow-y: auto; background: var(--surface); border-left: 1px solid var(--line); }
+    .cats-sidebar { width: 128px; flex-shrink: 0; overflow-y: auto; background: var(--surface); border-left: 1px solid var(--line); }
     .cats-tab {
       width: 100%; border: none; border-bottom: 1px solid var(--line); border-radius: 0;
       background: transparent; padding: 14px 10px; font-size: 0.8rem; font-weight: 800;
       color: var(--muted); text-align: right; justify-content: flex-start;
-      transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.35s var(--ease-smooth);
+      transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.35s var(--ease-corp);
     }
-    .cats-tab.active { background: #fff; color: var(--ink); box-shadow: inset -4px 0 0 var(--noon-yellow); }
-    .cats-panel { flex: 1; overflow-y: auto; padding: 14px; background: #fff; animation: panelReveal 0.45s var(--ease-smooth); }
-    .cat-banner { position: relative; width: 100%; height: 152px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 14px; }
-    .cat-banner img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s var(--ease-smooth); }
-    .cat-banner:hover img { transform: scale(1.05); }
+    .cats-tab.active { background: #fff; color: var(--hm-crimson); box-shadow: inset -3px 0 0 var(--hm-crimson); }
+    .cats-panel { flex: 1; overflow-y: auto; padding: 14px; background: #fff; animation: panelReveal 0.48s var(--ease-glide); }
+    .cat-banner { position: relative; width: 100%; height: 154px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 14px; }
+    .cat-banner img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.75s var(--ease-glide); }
+    .cat-banner:hover img { transform: scale(1.04); }
     .cat-banner-overlay {
       position: absolute; inset: 0; padding: 14px;
-      background: linear-gradient(90deg, rgba(20, 20, 24, 0.14) 0%, rgba(153, 27, 27, 0.72) 65%, rgba(20, 20, 24, 0.9) 100%);
+      background: linear-gradient(90deg, rgba(20, 20, 24, 0.14) 0%, rgba(143, 29, 36, 0.68) 65%, rgba(20, 20, 24, 0.9) 100%);
       display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; color: #fff;
     }
     .sub-group { border-bottom: 1px solid var(--line); padding: 12px 0; }
     .sub-group-head { width: 100%; border: none; background: transparent; padding: 0; display: flex; justify-content: space-between; font-size: 0.92rem; font-weight: 900; }
     .sub-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .sub-chip { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; font-size: 0.78rem; font-weight: 800; }
+    .sub-chip { background: var(--hm-soft); color: var(--hm-crimson); border: 1px solid #e6c6c8; border-radius: 999px; padding: 6px 13px; font-size: 0.78rem; font-weight: 800; }
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(20, 20, 24, 0); backdrop-filter: blur(0px);
       display: none; align-items: flex-end; justify-content: center; z-index: 50;
-      transition: background-color 0.4s var(--ease-smooth), backdrop-filter 0.4s var(--ease-smooth);
+      transition: background-color 0.42s var(--ease-corp), backdrop-filter 0.42s var(--ease-corp);
     }
-    .modal-backdrop.open { display: flex; background: rgba(20, 20, 24, 0.56); backdrop-filter: blur(5px); }
+    .modal-backdrop.open { display: flex; background: rgba(20, 20, 24, 0.55); backdrop-filter: blur(5px); }
     .modal {
       width: 100%; max-width: 760px; max-height: 92vh; overflow-y: auto;
-      background: #fff; border-radius: 24px 24px 0 0; padding: 16px;
-      animation: sheetRise 0.56s var(--ease-smooth);
+      background: #fff; border-radius: 22px 22px 0 0; padding: 16px;
+      animation: sheetRise 0.58s var(--ease-glide);
     }
     .modal-head {
       display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
@@ -268,8 +267,8 @@
     .modal-head h3 { margin: 0; font-size: 1.04rem; font-weight: 900; }
 
     .gallery-stage { position: relative; border-radius: 16px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
-    .gallery-stage img { width: 100%; height: 276px; object-fit: cover; display: block; }
-    .gallery-stage img.swapping { animation: galleryGlide 0.52s var(--ease-smooth); }
+    .gallery-stage img { width: 100%; height: 278px; object-fit: cover; display: block; }
+    .gallery-stage img.swapping { animation: galleryGlide 0.55s var(--ease-glide); }
     .gal-nav {
       position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px;
       border-radius: 50%; background: rgba(255, 255, 255, 0.95); border: 1px solid var(--line); font-weight: 900;
@@ -279,9 +278,9 @@
     .thumbs img {
       width: 64px; height: 64px; object-fit: cover; border-radius: 11px; border: 2px solid transparent;
       cursor: pointer; opacity: 0.72; flex-shrink: 0;
-      transition: transform 0.36s var(--ease-spring), opacity 0.3s ease, border-color 0.3s ease;
+      transition: transform 0.38s var(--ease-corp), opacity 0.3s ease, border-color 0.3s ease;
     }
-    .thumbs img.active { border-color: var(--noon-yellow); opacity: 1; transform: scale(1.06); box-shadow: 0 0 0 2px var(--ink); }
+    .thumbs img.active { border-color: var(--hm-crimson); opacity: 1; transform: scale(1.05); }
 
     .spec-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.85rem; }
     .spec-table td { padding: 9px 10px; border-bottom: 1px solid var(--line); }
@@ -291,15 +290,15 @@
     .field label { display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 4px; }
     input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 11px; font-size: 0.86rem; background: #fff; }
     .preview-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .preview-strip img { width: 62px; height: 62px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); animation: fadeSlideUp 0.42s var(--ease-smooth); }
+    .preview-strip img { width: 62px; height: 62px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); animation: fadeSlideUp 0.45s var(--ease-glide); }
     .cart-row, .admin-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.84rem; }
     .admin-thumb { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: var(--surface); flex-shrink: 0; }
     .qty-box { display: flex; align-items: center; gap: 8px; }
-    .summary-box { background: #fffdf0; border: 1px solid #f0e36a; border-radius: 12px; padding: 12px 14px; margin: 12px 0; display: flex; justify-content: space-between; font-weight: 800; }
+    .summary-box { background: var(--hm-soft); border: 1px solid #e6c6c8; border-radius: 12px; padding: 12px 14px; margin: 12px 0; display: flex; justify-content: space-between; font-weight: 800; }
     ul.features { margin: 8px 0; padding-right: 18px; font-size: 0.86rem; line-height: 1.7; }
     .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-    .tab-btn.active { background: var(--hm-red-dark); color: #fff; border-color: var(--hm-red-dark); }
-    .edit-banner { background: var(--hm-soft); border: 1px solid #fecaca; color: var(--hm-red-dark); padding: 8px 11px; border-radius: 10px; font-size: 0.78rem; font-weight: 800; margin-bottom: 10px; display: none; justify-content: space-between; align-items: center; gap: 8px; }
+    .tab-btn.active { background: var(--hm-dark); color: #fff; border-color: var(--hm-dark); }
+    .edit-banner { background: var(--hm-soft); border: 1px solid #e6c6c8; color: var(--hm-crimson); padding: 8px 11px; border-radius: 10px; font-size: 0.78rem; font-weight: 800; margin-bottom: 10px; display: none; justify-content: space-between; align-items: center; gap: 8px; }
 
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
@@ -308,18 +307,18 @@
       padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
     }
     .nav-item { border: none; background: transparent; color: var(--muted); flex-direction: column; gap: 3px; padding: 5px 4px; font-size: 0.73rem; }
-    .nav-item.active { color: var(--ink); font-weight: 900; }
+    .nav-item.active { color: var(--hm-crimson); font-weight: 900; }
     .wa-float {
       position: fixed; left: 14px; bottom: 78px; z-index: 40; width: 52px; height: 52px;
       border-radius: 50%; background: var(--wa); color: #fff; display: flex; align-items: center;
-      justify-content: center; text-decoration: none; box-shadow: 0 10px 24px rgba(22, 163, 74, 0.32);
-      animation: floatSoft 4.2s ease-in-out infinite;
+      justify-content: center; text-decoration: none; box-shadow: 0 10px 24px rgba(21, 128, 61, 0.3);
+      animation: floatSoft 4.4s ease-in-out infinite;
     }
     .toast {
       position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
-      background: var(--hm-dark); border: 1.5px solid var(--noon-yellow); color: #fff;
+      background: var(--hm-dark); border: 1px solid var(--hm-crimson); color: #fff;
       padding: 9px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
-      display: none; z-index: 80; animation: toastGlide 0.45s var(--ease-smooth);
+      display: none; z-index: 80; animation: toastGlide 0.48s var(--ease-glide);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -347,7 +346,7 @@
           <small>إكسسوارات • صوتيات • جيمينج</small>
         </div>
       </div>
-      <button class="noon-btn" onclick="openModal('cartModal')">
+      <button class="accent-btn" onclick="openModal('cartModal')">
         <span>السلة (<span id="cartCount">0</span>)</span>
       </button>
     </div>
@@ -358,7 +357,7 @@
           <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
       </span>
-      <input class="search-input" id="searchInput" placeholder="عن إيه بتدور في hykaya store؟" oninput="onSearchInput(this.value)" />
+      <input class="search-input" id="searchInput" placeholder="ابحث عن منتج، مصنف، أو مواصفات..." oninput="onSearchInput(this.value)" />
       <button class="search-clear" id="searchClear" style="display:none;" onclick="clearSearch()">✕</button>
     </div>
 
@@ -373,7 +372,7 @@
   </div>
 
   <div class="section-head">
-    <h2><span class="section-bar"></span><span>الأكثر مبيعاً والمختارة</span></h2>
+    <h2><span class="section-bar"></span><span>كتالوج المنتجات</span></h2>
     <span id="productsCount" style="font-size:0.78rem; color:var(--muted); font-weight:700;"></span>
   </div>
 
@@ -536,27 +535,27 @@
       "إكسسوارات": ["قواعد موبايل", "محولات", "حافظات"]
     };
     const DEFAULT_HERO_SLIDES = [
-      { id: 101, tag: "حصري HM", title: "إصدارات صوتيات وصبات جديدة", sub: "قوة صوت وتصميم عصري متوفر الآن", cat: "صبات كهرباء", img: "https://placehold.co/900x400/3f2328/f8fafc?text=HM+Exclusive+Audio" },
-      { id: 102, tag: "وصل حديثاً", title: "أدوات تصوير وجيمينج", sub: "تجهيزات كاملة للمحتوى والألعاب", cat: "أدوات تصوير", img: "https://placehold.co/900x400/5a1d24/fee2e2?text=New+Arrivals+HM" },
-      { id: 103, tag: "الأكثر طلباً", title: "شواحن سريعة وباور بانك", sub: "اعتمادية يومية بأفضل سعر", cat: "شواحن وكابلات", img: "https://placehold.co/900x400/2d2429/f8fafc?text=Fast+Power+HM" }
+      { id: 101, tag: "إصدارات HM", title: "صوتيات وصبات بمواصفات رسمية", sub: "تصميم متزن وأداء صوتي واضح", cat: "صبات كهرباء", img: "https://placehold.co/900x400/2a1619/f8fafc?text=HM+Official+Audio" },
+      { id: 102, tag: "مجموعة مختارة", title: "أدوات تصوير وتجهيزات جيمينج", sub: "حلول عملية للمحتوى والألعاب", cat: "أدوات تصوير", img: "https://placehold.co/900x400/18181c/f3e8e9?text=HM+Pro+Gear" },
+      { id: 103, tag: "اعتمادية يومية", title: "شواحن سريعة وباور بانك", sub: "حماية متعددة وجودة مستقرة", cat: "شواحن وكابلات", img: "https://placehold.co/900x400/331c20/f8fafc?text=HM+Power+Series" }
     ];
     const DEFAULT_CATEGORY_IMAGES = Object.fromEntries(
-      CATEGORIES.map(c => [c, `https://placehold.co/900x420/3f2328/f8fafc?text=${encodeURIComponent(c)}`])
+      CATEGORIES.map(c => [c, `https://placehold.co/900x420/2a1619/f8fafc?text=${encodeURIComponent(c)}`])
     );
-    const KEY = "hykaya_store_hm_v9";
+    const KEY = "hykaya_store_hm_v10";
     const DEFAULT_DATA = {
       config: { whatsapp: "201000000000" },
       heroSlides: DEFAULT_HERO_SLIDES.map(s => ({ ...s })),
       categoryImages: { ...DEFAULT_CATEGORY_IMAGES },
       products: [
-        { id: 1, title: "شاحن سريع 65W", price: 550, category: "شواحن وكابلات", images: ["https://placehold.co/900x520/f1f2f6/181920?text=Charger+1", "https://placehold.co/900x520/e7e8ee/181920?text=Charger+2"], features: ["شحن سريع آمن", "حماية من الحرارة"], specs: { "القدرة": "65W", "المنافذ": "USB-C + USB-A" }, desc: "شاحن عملي متوافق مع أغلب الهواتف الحديثة." },
-        { id: 2, title: "كابل Type-C مضفر", price: 220, category: "شواحن وكابلات", images: ["https://placehold.co/900x520/f1f2f6/181920?text=Cable"], features: ["مقاوم للقطع", "نقل بيانات سريع"], specs: { "الطول": "1.2 متر", "الخامة": "نايلون مضفر" }, desc: "كابل متين للاستخدام اليومي." },
-        { id: 3, title: "صب كهرباء صوت قوي", price: 1450, category: "صبات كهرباء", images: ["https://placehold.co/900x520/f1f2f6/181920?text=Speaker"], features: ["بيس عميق", "تحكم كامل في الصوت"], specs: { "التشغيل": "كهرباء", "الاستخدام": "غرف وجلسات" }, desc: "مناسب للغرف والجلسات." },
-        { id: 4, title: "صب شحن محمول", price: 1150, category: "صبات شحن", images: ["https://placehold.co/900x520/f1f2f6/181920?text=Portable"], features: ["بطارية مدمجة", "بلوتوث مستقر"], specs: { "الاتصال": "Bluetooth", "الحمل": "سهل التنقل" }, desc: "سهل الحمل في الرحلات." },
-        { id: 5, title: "ذراع بلايستيشن لاسلكي", price: 1850, category: "بلايستيشن", images: ["https://placehold.co/900x520/f1f2f6/181920?text=PS"], features: ["استجابة سريعة", "اهتزاز واقعي"], specs: { "الاتصال": "لاسلكي", "التوافق": "PS4 / PS5" }, desc: "أداء ممتاز للألعاب التنافسية." },
-        { id: 6, title: "شنطة لابتوب وإكسسوارات", price: 690, category: "شنط", images: ["https://placehold.co/900x520/f1f2f6/181920?text=Bag"], features: ["مقاومة للرذاذ", "جيوب منظمة"], specs: { "المقاس": "حتى 15.6 بوصة", "البطانة": "مضادة للصدمات" }, desc: "تحمي أجهزتك أثناء التنقل." },
-        { id: 7, title: "باور بانك 20000mAh", price: 1250, category: "باور بانك", images: ["https://placehold.co/900x520/f1f2f6/181920?text=PowerBank"], features: ["يشحن أكثر من مرة", "منافذ متعددة"], specs: { "السعة": "20000mAh", "الشحن": "سريع" }, desc: "رفيقك في السفر واليوم الطويل." },
-        { id: 8, title: "سماعة رأس عازلة", price: 950, category: "سماعات", images: ["https://placehold.co/900x520/f1f2f6/181920?text=Headset"], features: ["وسائد مريحة", "مايك واضح"], specs: { "النوع": "Over-Ear", "الاستخدام": "مكالمات وموسيقى" }, desc: "مناسبة للمكالمات والموسيقى." }
+        { id: 1, title: "شاحن سريع 65W", price: 550, category: "شواحن وكابلات", images: ["https://placehold.co/900x520/efecec/16161a?text=Charger+1", "https://placehold.co/900x520/e5e0e1/16161a?text=Charger+2"], features: ["شحن سريع آمن", "حماية من الحرارة"], specs: { "القدرة": "65W", "المنافذ": "USB-C + USB-A" }, desc: "شاحن عملي متوافق مع أغلب الهواتف الحديثة." },
+        { id: 2, title: "كابل Type-C مضفر", price: 220, category: "شواحن وكابلات", images: ["https://placehold.co/900x520/efecec/16161a?text=Cable"], features: ["مقاوم للقطع", "نقل بيانات سريع"], specs: { "الطول": "1.2 متر", "الخامة": "نايلون مضفر" }, desc: "كابل متين للاستخدام اليومي." },
+        { id: 3, title: "صب كهرباء صوت قوي", price: 1450, category: "صبات كهرباء", images: ["https://placehold.co/900x520/efecec/16161a?text=Speaker"], features: ["بيس عميق", "تحكم كامل في الصوت"], specs: { "التشغيل": "كهرباء", "الاستخدام": "غرف وجلسات" }, desc: "مناسب للغرف والجلسات." },
+        { id: 4, title: "صب شحن محمول", price: 1150, category: "صبات شحن", images: ["https://placehold.co/900x520/efecec/16161a?text=Portable"], features: ["بطارية مدمجة", "بلوتوث مستقر"], specs: { "الاتصال": "Bluetooth", "الحمل": "سهل التنقل" }, desc: "سهل الحمل في الرحلات." },
+        { id: 5, title: "ذراع بلايستيشن لاسلكي", price: 1850, category: "بلايستيشن", images: ["https://placehold.co/900x520/efecec/16161a?text=PS"], features: ["استجابة سريعة", "اهتزاز واقعي"], specs: { "الاتصال": "لاسلكي", "التوافق": "PS4 / PS5" }, desc: "أداء ممتاز للألعاب التنافسية." },
+        { id: 6, title: "شنطة لابتوب وإكسسوارات", price: 690, category: "شنط", images: ["https://placehold.co/900x520/efecec/16161a?text=Bag"], features: ["مقاومة للرذاذ", "جيوب منظمة"], specs: { "المقاس": "حتى 15.6 بوصة", "البطانة": "مضادة للصدمات" }, desc: "تحمي أجهزتك أثناء التنقل." },
+        { id: 7, title: "باور بانك 20000mAh", price: 1250, category: "باور بانك", images: ["https://placehold.co/900x520/efecec/16161a?text=PowerBank"], features: ["يشحن أكثر من مرة", "منافذ متعددة"], specs: { "السعة": "20000mAh", "الشحن": "سريع" }, desc: "رفيقك في السفر واليوم الطويل." },
+        { id: 8, title: "سماعة رأس عازلة", price: 950, category: "سماعات", images: ["https://placehold.co/900x520/efecec/16161a?text=Headset"], features: ["وسائد مريحة", "مايك واضح"], specs: { "النوع": "Over-Ear", "الاستخدام": "مكالمات وموسيقى" }, desc: "مناسبة للمكالمات والموسيقى." }
       ],
       trash: [], deletedIds: [], cart: []
     };
@@ -571,7 +570,7 @@
       ? new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              const delay = Math.min(Number(entry.target.dataset.stagger || 0) * 95, 380);
+              const delay = Math.min(Number(entry.target.dataset.stagger || 0) * 105, 420);
               entry.target.style.transitionDelay = `${delay}ms`;
               entry.target.classList.add("in-view");
               revealObserver.unobserve(entry.target);
@@ -600,7 +599,7 @@
         const deletedIds = Array.isArray(raw?.deletedIds) ? raw.deletedIds : [];
         const base = Array.isArray(raw?.products) ? raw.products : cloneDefault().products;
         const products = base.filter(p => !deletedIds.includes(p.id)).map(p => ({
-          ...p, images: Array.isArray(p.images) && p.images.length ? p.images : [p.image || "https://placehold.co/900x520/f1f2f6/181920?text=hykaya"]
+          ...p, images: Array.isArray(p.images) && p.images.length ? p.images : [p.image || "https://placehold.co/900x520/efecec/16161a?text=hykaya"]
         }));
         return {
           config: { ...DEFAULT_DATA.config, ...(raw?.config || {}) },
@@ -659,10 +658,10 @@
       const list = state.heroSlides || [];
       wrap.style.display = list.length ? "block" : "none";
       document.getElementById("heroSlider").innerHTML = list.map((s, idx) => `
-        <article class="hero-slide" style="animation-delay:${idx * 90}ms" onclick="selectCat('${s.cat}')">
+        <article class="hero-slide" style="animation-delay:${idx * 100}ms" onclick="selectCat('${s.cat}')">
           <img src="${s.img}" alt="${s.title}" onerror="this.src='${DEFAULT_HERO_SLIDES[0].img}'" />
           <div class="hero-overlay">
-            <span class="hero-tag">${s.tag || "حصري HM"}</span>
+            <span class="hero-tag">${s.tag || "حكاية HM"}</span>
             <h4 class="hero-title">${s.title}</h4>
             <p class="hero-sub">${s.sub || ""}</p>
           </div>
@@ -695,8 +694,8 @@
         <div class="cat-banner">
           <img src="${cover}" alt="${cat}" onerror="this.src='${DEFAULT_CATEGORY_IMAGES[cat]}'" />
           <div class="cat-banner-overlay">
-            <div><div style="font-size:1.08rem; font-weight:900;">${cat}</div><div style="font-size:0.78rem; color:#fef9c3;">${count} منتج متاح</div></div>
-            <button type="button" class="noon-btn" onclick="selectCat('${cat}'); closeModal('catsModal');">عرض الكل</button>
+            <div><div style="font-size:1.08rem; font-weight:900;">${cat}</div><div style="font-size:0.78rem; color:#f3e8e9;">${count} منتج متاح</div></div>
+            <button type="button" class="accent-btn" onclick="selectCat('${cat}'); closeModal('catsModal');">عرض الكل</button>
           </div>
         </div>
         <div class="sub-group">
@@ -733,8 +732,8 @@
         return `
           <article class="card">
             <div class="card-media" onclick="openDetail(${p.id})">
-              <img src="${imgs[0]}" alt="${p.title}" onerror="this.src='https://placehold.co/900x520/f1f2f6/181920?text=hykaya'" />
-              ${idx < 2 ? `<span class="noon-pill">مميز</span>` : ""}
+              <img src="${imgs[0]}" alt="${p.title}" onerror="this.src='https://placehold.co/900x520/efecec/16161a?text=hykaya'" />
+              ${idx < 2 ? `<span class="corp-pill">HM</span>` : ""}
               ${imgs.length > 1 ? `<span class="photo-badge">${imgs.length} صور</span>` : ""}
             </div>
             <div class="card-body">
@@ -742,7 +741,7 @@
               <div class="title" onclick="openDetail(${p.id})">${p.title}</div>
               <div class="price">${Number(p.price).toLocaleString("ar-EG")} ج.م</div>
               <div class="card-foot">
-                <button class="noon-btn" onclick="addToCart(${p.id})">أضف</button>
+                <button class="primary" onclick="addToCart(${p.id})">أضف</button>
                 <button onclick="openDetail(${p.id})">تفاصيل</button>
               </div>
             </div>
@@ -768,7 +767,7 @@
         <p style="font-size:0.9rem; color:#334155; line-height:1.65;">${p.desc || ""}</p>
         ${feats ? `<strong>المميزات:</strong><ul class="features">${feats}</ul>` : ""}
         ${specsRows ? `<strong>المواصفات:</strong><table class="spec-table">${specsRows}</table>` : ""}
-        <div style="display:flex; gap:8px; margin-top:14px;"><button class="noon-btn" style="flex:1; padding:12px;" onclick="addToCart(${p.id}); closeModal('detailModal');">أضف إلى السلة</button></div>
+        <div style="display:flex; gap:8px; margin-top:14px;"><button class="accent-btn" style="flex:1; padding:12px;" onclick="addToCart(${p.id}); closeModal('detailModal');">أضف إلى السلة</button></div>
       `;
       openModal("detailModal");
     }
@@ -802,7 +801,7 @@
     function switchAdminTab(tab) {
       ["products", "hero", "categories", "trash", "settings"].forEach(t => {
         const cap = t[0].toUpperCase() + t.slice(1); const panel = document.getElementById("adminTab" + cap); const active = t === tab;
-        panel.style.display = active ? "block" : "none"; if (active) panel.style.animation = "fadeSlideUp 0.35s var(--ease-smooth)";
+        panel.style.display = active ? "block" : "none"; if (active) panel.style.animation = "fadeSlideUp 0.4s var(--ease-glide)";
         document.getElementById("tab" + cap + "Btn").classList.toggle("active", active);
       });
     }
@@ -842,7 +841,7 @@
       document.getElementById("hPreviewStrip").innerHTML = s.img ? `<img src="${s.img}" />` : ""; document.getElementById("heroEditBanner").style.display = "flex"; document.getElementById("heroEditBannerText").textContent = `تعديل بانر: ${s.title}`; document.getElementById("saveHeroBtn").textContent = "حفظ التعديلات";
     }
     function cancelEditHero() { editingHeroId = null; pickedHeroImage = ""; document.getElementById("heroEditBanner").style.display = "none"; document.getElementById("saveHeroBtn").textContent = "إضافة بانر"; ["hTag","hTitle","hSub","hImg"].forEach(id => (document.getElementById(id).value = "")); document.getElementById("hFile").value = ""; document.getElementById("hFileName").textContent = "لم يتم اختيار صورة"; document.getElementById("hPreviewStrip").innerHTML = ""; }
-    function saveHeroSlide() { if (!adminUnlocked) return; const title = document.getElementById("hTitle").value.trim(); if (!title) return toast("اكتب عنوان البانر"); const tag = document.getElementById("hTag").value.trim() || "حصري HM"; const sub = document.getElementById("hSub").value.trim(); const cat = document.getElementById("hCat").value; const urlVal = document.getElementById("hImg").value.trim(); const existing = editingHeroId ? state.heroSlides.find(x => x.id === editingHeroId) : null; const img = pickedHeroImage || urlVal || existing?.img || DEFAULT_HERO_SLIDES[0].img; const payload = { tag, title, sub, cat, img }; if (existing) { Object.assign(existing, payload); toast("تم تعديل البانر"); } else { state.heroSlides.unshift({ id: Date.now(), ...payload }); toast("تمت إضافة البانر"); } saveState(); renderHeroSlider(); renderAdminHero(); cancelEditHero(); }
+    function saveHeroSlide() { if (!adminUnlocked) return; const title = document.getElementById("hTitle").value.trim(); if (!title) return toast("اكتب عنوان البانر"); const tag = document.getElementById("hTag").value.trim() || "حكاية HM"; const sub = document.getElementById("hSub").value.trim(); const cat = document.getElementById("hCat").value; const urlVal = document.getElementById("hImg").value.trim(); const existing = editingHeroId ? state.heroSlides.find(x => x.id === editingHeroId) : null; const img = pickedHeroImage || urlVal || existing?.img || DEFAULT_HERO_SLIDES[0].img; const payload = { tag, title, sub, cat, img }; if (existing) { Object.assign(existing, payload); toast("تم تعديل البانر"); } else { state.heroSlides.unshift({ id: Date.now(), ...payload }); toast("تمت إضافة البانر"); } saveState(); renderHeroSlider(); renderAdminHero(); cancelEditHero(); }
     function deleteHeroSlide(id) { if (!adminUnlocked) return; state.heroSlides = state.heroSlides.filter(x => x.id !== id); if (editingHeroId === id) cancelEditHero(); saveState(); renderHeroSlider(); renderAdminHero(); toast("تم حذف البانر"); }
     function resetHeroSlides() { if (!adminUnlocked) return; state.heroSlides = DEFAULT_HERO_SLIDES.map(s => ({ ...s })); cancelEditHero(); saveState(); renderHeroSlider(); renderAdminHero(); toast("تمت استعادة البانرات"); }
     function renderAdminHero() { const box = document.getElementById("adminHeroList"); if (!state.heroSlides.length) { box.innerHTML = `<p style="color:var(--muted);">لا توجد بانرات حالياً.</p>`; return; } box.innerHTML = state.heroSlides.map(s => `<div class="admin-item"><div style="display:flex; align-items:center; gap:9px;"><img class="admin-thumb" style="width:76px; height:48px;" src="${s.img}" alt="${s.title}" /><div><strong>${s.title}</strong><br><span style="color:var(--muted); font-size:0.76rem;">${s.tag} • ${s.cat}</span></div></div><div style="display:flex; gap:6px;"><button onclick="startEditHero(${s.id})">تعديل</button><button class="danger" onclick="deleteHeroSlide(${s.id})">حذف</button></div></div>`).join(""); }
@@ -855,7 +854,7 @@
       document.getElementById("editBanner").style.display = "flex"; document.getElementById("editBannerText").textContent = `تعديل المنتج: ${p.title}`; document.getElementById("saveProductBtn").textContent = "حفظ التعديلات";
     }
     function cancelEditProduct() { editingProductId = null; pickedImages = []; document.getElementById("editBanner").style.display = "none"; document.getElementById("saveProductBtn").textContent = "إضافة المنتج"; ["pTitle","pPrice","pImgs","pFeatures","pSpecs","pDesc"].forEach(id => (document.getElementById(id).value = "")); document.getElementById("pFiles").value = ""; document.getElementById("pFilesName").textContent = "لم يتم اختيار صور"; document.getElementById("pPreviewStrip").innerHTML = ""; }
-    async function saveProduct() { if (!adminUnlocked) return; const title = document.getElementById("pTitle").value.trim(); const price = Number(document.getElementById("pPrice").value); if (!title || !price) return toast("اكتب اسم المنتج والسعر"); const urlList = document.getElementById("pImgs").value.split("\n").map(s => s.trim()).filter(Boolean); const existing = editingProductId ? state.products.find(x => x.id === editingProductId) : null; let images = [...pickedImages, ...urlList]; if (!images.length) images = existing?.images || ["https://placehold.co/900x520/f1f2f6/181920?text=hykaya"]; const payload = { title, price, category: document.getElementById("pCat").value, images, features: document.getElementById("pFeatures").value.split("\n").map(s => s.trim()).filter(Boolean), specs: parseSpecs(document.getElementById("pSpecs").value), desc: document.getElementById("pDesc").value.trim() }; if (existing) { Object.assign(existing, payload); toast("تم تعديل المنتج"); } else { state.products.unshift({ id: Date.now(), ...payload }); toast("تمت إضافة المنتج"); } saveState(); renderProducts(); renderAdminProducts(); cancelEditProduct(); }
+    async function saveProduct() { if (!adminUnlocked) return; const title = document.getElementById("pTitle").value.trim(); const price = Number(document.getElementById("pPrice").value); if (!title || !price) return toast("اكتب اسم المنتج والسعر"); const urlList = document.getElementById("pImgs").value.split("\n").map(s => s.trim()).filter(Boolean); const existing = editingProductId ? state.products.find(x => x.id === editingProductId) : null; let images = [...pickedImages, ...urlList]; if (!images.length) images = existing?.images || ["https://placehold.co/900x520/efecec/16161a?text=hykaya"]; const payload = { title, price, category: document.getElementById("pCat").value, images, features: document.getElementById("pFeatures").value.split("\n").map(s => s.trim()).filter(Boolean), specs: parseSpecs(document.getElementById("pSpecs").value), desc: document.getElementById("pDesc").value.trim() }; if (existing) { Object.assign(existing, payload); toast("تم تعديل المنتج"); } else { state.products.unshift({ id: Date.now(), ...payload }); toast("تمت إضافة المنتج"); } saveState(); renderProducts(); renderAdminProducts(); cancelEditProduct(); }
     function deleteProduct(id) { if (!adminUnlocked) return; const p = state.products.find(x => x.id === id); if (!p) return; state.products = state.products.filter(x => x.id !== id); state.cart = state.cart.filter(i => i.id !== id); if (!state.deletedIds.includes(id)) state.deletedIds.push(id); state.trash.unshift({ ...p, deletedAt: Date.now() }); if (editingProductId === id) cancelEditProduct(); saveState(); renderProducts(); refreshAdminUI(); updateCartBadge(); toast("اتنقل لسلة المهملات"); }
     function restoreFromTrash(id) { if (!adminUnlocked) return; const item = state.trash.find(x => x.id === id); if (!item) return; state.trash = state.trash.filter(x => x.id !== id); state.deletedIds = state.deletedIds.filter(x => x !== id); const { deletedAt, ...product } = item; state.products.unshift(product); saveState(); renderProducts(); refreshAdminUI(); toast("تمت الاستعادة"); }
     function deleteTrashForever(id) { if (!adminUnlocked) return; state.trash = state.trash.filter(x => x.id !== id); saveState(); renderTrash(); toast("تم الحذف نهائياً"); }
