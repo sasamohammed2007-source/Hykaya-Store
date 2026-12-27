@@ -28,7 +28,7 @@ const SUB_CATEGORIES = {
 /* الصور من images.js */
 const IMG = (key, fallback) => (window.IMAGE_ASSETS && window.IMAGE_ASSETS[key]) || fallback;
 
-/* ⭐ البانرات — الصورة الجديدة أول بانر */
+/* ⭐ البانرات — صورة العربية + الصورة الجديدة */
 const DEFAULT_HERO_SLIDES = [
   {
     id: 100,
@@ -37,6 +37,14 @@ const DEFAULT_HERO_SLIDES = [
     sub: "أداء أسطوري",
     cat: "جيمينج",
     img: IMG("hero_car", "https://g.top4top.io/s_40132iaa30.jpeg")
+  },
+  {
+    id: 99,
+    tag: "جديد",
+    title: "عرض جديد",
+    sub: "لفترة محدودة",
+    cat: "إكسسوارات",
+    img: IMG("hero_new", "https://i.top4top.io/p_4013dtp350.jpeg")
   },
   {
     id: 101,
@@ -55,8 +63,8 @@ const DEFAULT_CATEGORY_IMAGES = Object.fromEntries(
   CATEGORIES.map(c => [c, `https://placehold.co/900x420/2a1619/f8fafc?text=${encodeURIComponent(c)}`])
 );
 
-/* ⭐ KEY متغير لـ v12 عشان الصورة تظهر للكل */
-const KEY = "hykaya_store_hm_v12";
+/* ⭐ KEY متغير لـ v13 عشان البانر الجديد يظهر للكل */
+const KEY = "hykaya_store_hm_v13";
 
 const DEFAULT_DATA = {
   config: { whatsapp: "201000000000" },
